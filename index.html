@@ -12,6 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>수의 마취 계산기</title>
+  <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- PWA Install Guide Modal -->
   <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
@@ -96,16 +97,15 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+            sans: ['NanumSquareRoundBold', 'sans-serif'],
           }
         }
       }
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body {
-      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    html, body, button, input, select, textarea {
+      font-family: 'NanumSquareRoundBold', sans-serif;
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
