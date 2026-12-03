@@ -832,6 +832,67 @@
           </div>
         </div>
       </section>
+
+      <!-- Premed: Induction Agents (마취 유도제) -->
+      <section id="section-premed-ind" class="hidden order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 rounded-full bg-[#A67022] shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">마취 유도제</h2>
+          </div>
+          <span class="text-[10.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">효과 보며 천천히 적정 (IV)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <!-- Propofol -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Propofol</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">10 mg/mL</span>
+                  <button type="button" data-drug-help="propofol" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Propofol 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1" id="propofol-dose-btns"></div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-propofol-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">2.50 mL</div>
+                <div id="premed-propofol-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">25.00 mg (5 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1 tabular-nums">
+              <span id="premed-propofol-range-label">개 5–6 mpk</span>
+              <strong id="premed-propofol-range" class="text-[#4F3D31] dark:text-[#E5D9CC]">2.50–3.00 mL</strong>
+            </div>
+          </div>
+
+          <!-- Ketamine -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Ketamine</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">50 mg/mL</span>
+                  <button type="button" data-drug-help="ketamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Ketamine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1">
+                <button type="button" data-premed-drug="ketamine" data-dose="2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">2</button>
+                <button type="button" data-premed-drug="ketamine" data-dose="3" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">3</button>
+                <button type="button" data-premed-drug="ketamine" data-dose="5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">5</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-ketamine-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">0.30 mL</div>
+                <div id="premed-ketamine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">15.00 mg (3 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1 tabular-nums">
+              <span>2–5 mpk IV</span>
+              <strong id="premed-ketamine-range" class="text-[#4F3D31] dark:text-[#E5D9CC]">0.20–0.50 mL</strong>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Right Column on Desktop: Sections 3, 4 (or 6) -->
@@ -1259,67 +1320,6 @@
                 </div>
                 <div id="premed-xylazine-ml" class="text-base sm:text-lg font-extrabold text-[#B4533C] dark:text-[#E8927C] tabular-nums whitespace-nowrap">0.13 mL</div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Premed: Induction Agents (마취 유도제) -->
-      <section id="section-premed-ind" class="hidden order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <div class="flex items-center gap-1.5">
-            <span class="w-1.5 h-3.5 rounded-full bg-[#A67022] shrink-0"></span>
-            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">마취 유도제</h2>
-          </div>
-          <span class="text-[10.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">효과 보며 천천히 적정 (IV)</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-1.5">
-          <!-- Propofol -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Propofol</h3>
-                <div class="flex items-center gap-1 shrink-0">
-                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">10 mg/mL</span>
-                  <button type="button" data-drug-help="propofol" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Propofol 약물 정보">?</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-1 mb-1" id="propofol-dose-btns"></div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
-                <div id="premed-propofol-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">2.50 mL</div>
-                <div id="premed-propofol-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">25.00 mg (5 mpk)</div>
-              </div>
-            </div>
-            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1 tabular-nums">
-              <span id="premed-propofol-range-label">개 5–6 mpk</span>
-              <strong id="premed-propofol-range" class="text-[#4F3D31] dark:text-[#E5D9CC]">2.50–3.00 mL</strong>
-            </div>
-          </div>
-
-          <!-- Ketamine -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Ketamine</h3>
-                <div class="flex items-center gap-1 shrink-0">
-                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">50 mg/mL</span>
-                  <button type="button" data-drug-help="ketamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Ketamine 약물 정보">?</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-1 mb-1">
-                <button type="button" data-premed-drug="ketamine" data-dose="2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">2</button>
-                <button type="button" data-premed-drug="ketamine" data-dose="3" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">3</button>
-                <button type="button" data-premed-drug="ketamine" data-dose="5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">5</button>
-              </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
-                <div id="premed-ketamine-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">0.30 mL</div>
-                <div id="premed-ketamine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">15.00 mg (3 mpk)</div>
-              </div>
-            </div>
-            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1 tabular-nums">
-              <span>2–5 mpk IV</span>
-              <strong id="premed-ketamine-range" class="text-[#4F3D31] dark:text-[#E5D9CC]">0.20–0.50 mL</strong>
             </div>
           </div>
         </div>
