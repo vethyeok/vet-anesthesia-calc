@@ -271,11 +271,27 @@
   <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 dark:bg-[#241D18]/95 backdrop-blur border-b border-[#E8DFD1] dark:border-[#3B2F27]">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-5 h-12 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <div class="w-7 h-7 rounded-lg bg-[#7C5233] text-[#FFFDF9] flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        <button id="btn-mode-toggle" type="button" class="w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer" title="마취 모드 (클릭하여 전처치 모드로 전환)" aria-label="전처치/마취 모드 전환">
+          <!-- Image 1: Anesthesia Mode (ECG Waveform) -->
+          <svg id="icon-mode-anesthesia" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M2.5 12h4.7l1.6 2.9 2.4-9.1 2.6 12.4 2-6.4 1.2 0.2h4.5" />
           </svg>
-        </div>
+          <!-- Image 2: Premedication Mode (Syringe) -->
+          <svg id="icon-mode-premed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <g transform="rotate(-45 12 12)">
+              <line x1="3" y1="9.6" x2="3" y2="14.4" stroke-width="1.8" />
+              <line x1="3" y1="12" x2="7.2" y2="12" stroke-width="2.2" />
+              <line x1="7.2" y1="8.6" x2="7.2" y2="15.4" stroke-width="1.8" />
+              <rect x="7.2" y="9.4" width="8.8" height="5.2" rx="0.8" stroke-width="1.6" />
+              <rect x="7.2" y="9.6" width="2.4" height="4.8" fill="currentColor" stroke="none" />
+              <line x1="11.2" y1="14.4" x2="11.2" y2="12.5" stroke-width="1.1" />
+              <line x1="12.8" y1="14.4" x2="12.8" y2="13.2" stroke-width="1.1" />
+              <line x1="14.4" y1="14.4" x2="14.4" y2="12.5" stroke-width="1.1" />
+              <path d="M16 10.6L18 11.1V12.9L16 13.4Z" fill="currentColor" stroke="none" />
+              <line x1="18" y1="12" x2="21.5" y2="12" stroke-width="1.4" />
+            </g>
+          </svg>
+        </button>
         <div class="flex items-baseline gap-2 truncate">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap"><span class="sm:hidden">마취 계산기</span><span class="hidden sm:inline">수의 마취 계산기</span></h1>
         </div>
@@ -289,16 +305,6 @@
           </button>
           <button id="sp-cat" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]">
             고양이
-          </button>
-        </div>
-
-        <!-- Mode Toggle (전처치 / 마취) -->
-        <div class="inline-flex p-0.5 rounded-lg bg-[#EFE7DC] dark:bg-[#332922]" role="group" aria-label="모드 선택">
-          <button id="mode-premed" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]">
-            전처치
-          </button>
-          <button id="mode-anesthesia" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3B2E25] text-[#6B4423] dark:text-[#E8CBB0] shadow-sm">
-            마취
           </button>
         </div>
 
@@ -463,7 +469,7 @@
       </section>
 
       <!-- 5. Compact Heart Rate Reference Section -->
-      <section class="order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-3">
+      <section id="section-hr" class="order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-4 rounded-full bg-[#5A7254] shrink-0"></span>
@@ -1058,14 +1064,23 @@
       spDog.className = state.species === 'dog' ? activeToggle : inactiveToggle;
       spCat.className = state.species === 'cat' ? activeToggle : inactiveToggle;
 
-      const modePremed = document.getElementById('mode-premed');
-      const modeAnesthesia = document.getElementById('mode-anesthesia');
-      modePremed.className = state.mode === 'premed' ? activeToggle : inactiveToggle;
-      modeAnesthesia.className = state.mode === 'anesthesia' ? activeToggle : inactiveToggle;
-
       const isPremed = state.mode === 'premed';
+      const modeBtn = document.getElementById('btn-mode-toggle');
+      const iconAnesthesia = document.getElementById('icon-mode-anesthesia');
+      const iconPremed = document.getElementById('icon-mode-premed');
+      if (isPremed) {
+        modeBtn.className = 'w-8 h-8 rounded-xl bg-[#FAF6F0] dark:bg-[#2C231D] text-[#7C5233] dark:text-[#E6C7A8] border-[1.8px] border-[#7C5233] dark:border-[#B5835A] flex items-center justify-center shrink-0 transition cursor-pointer';
+        modeBtn.title = '전처치 모드 (클릭하여 마취 모드로 전환)';
+      } else {
+        modeBtn.className = 'w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer';
+        modeBtn.title = '마취 모드 (클릭하여 전처치 모드로 전환)';
+      }
+      iconAnesthesia.classList.toggle('hidden', isPremed);
+      iconPremed.classList.toggle('hidden', !isPremed);
+
       document.getElementById('section-drugs').classList.toggle('hidden', isPremed);
       document.getElementById('section-cpcr').classList.toggle('hidden', isPremed);
+      document.getElementById('section-hr').classList.toggle('hidden', isPremed);
       document.getElementById('section-premed').classList.toggle('hidden', !isPremed);
 
       renderWeightPresets();
@@ -1388,8 +1403,12 @@
     // Event Listeners
     document.getElementById('sp-dog').addEventListener('click', () => setSpecies('dog'));
     document.getElementById('sp-cat').addEventListener('click', () => setSpecies('cat'));
-    document.getElementById('mode-premed').addEventListener('click', () => setMode('premed'));
-    document.getElementById('mode-anesthesia').addEventListener('click', () => setMode('anesthesia'));
+    document.getElementById('btn-mode-toggle').addEventListener('click', (e) => {
+      const nextMode = state.mode === 'anesthesia' ? 'premed' : 'anesthesia';
+      setMode(nextMode);
+      e.currentTarget.blur();
+      showToast(nextMode === 'premed' ? '전처치 모드로 전환되었습니다.' : '마취 모드로 전환되었습니다.');
+    });
 
     document.getElementById('input-weight').addEventListener('input', (e) => {
       const clamped = clampTwoDecimals(e.target.value);
