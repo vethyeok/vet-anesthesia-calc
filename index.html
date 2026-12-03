@@ -139,7 +139,7 @@
           </svg>
         </div>
         <div class="flex items-baseline gap-2 truncate">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] truncate">수의 마취 ETT · 약물 · CPCR 계산기</h1>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap"><span class="sm:hidden">마취 계산기</span><span class="hidden sm:inline">수의 마취 ETT · 약물 · CPCR 계산기</span></h1>
         </div>
       </div>
 
@@ -154,24 +154,24 @@
           </button>
         </div>
 
-        <button id="btn-install" type="button" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#7C5233] text-[#FFFDF9] hover:bg-[#664228] dark:bg-[#8C5A3C] dark:hover:bg-[#7A4D32] transition cursor-pointer" title="홈 화면에 웹앱으로 저장">
+        <button id="btn-install" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#7C5233] text-[#FFFDF9] hover:bg-[#664228] dark:bg-[#8C5A3C] dark:hover:bg-[#7A4D32] transition cursor-pointer" title="홈 화면에 웹앱으로 저장">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
           </svg>
           <span class="hidden sm:inline">앱 저장</span>
         </button>
-        <button id="btn-copy" type="button" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F3EAE0] text-[#6B4423] hover:bg-[#E8D9C8] dark:bg-[#38291F] dark:text-[#E6C7A8] dark:hover:bg-[#463326] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer" title="요약 복사">
+        <button id="btn-copy" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F3EAE0] text-[#6B4423] hover:bg-[#E8D9C8] dark:bg-[#38291F] dark:text-[#E6C7A8] dark:hover:bg-[#463326] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer" title="요약 복사">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
           <span class="hidden sm:inline">요약 복사</span>
         </button>
-        <button id="btn-reset" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="초기화">
+        <button id="btn-reset" type="button" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="초기화">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
-        <button id="btn-theme" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="다크/라이트 모드">
+        <button id="btn-theme" type="button" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="다크/라이트 모드">
           <svg id="icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
@@ -194,7 +194,7 @@
             <div id="weight-presets" class="hidden sm:flex flex-wrap gap-1 justify-end"></div>
           </div>
           <div class="relative flex items-center">
-            <input id="input-weight" type="number" step="0.1" min="0.1" max="120" value="5.0" placeholder="5.0"
+            <input id="input-weight" type="number" step="0.1" min="0.1" max="100" value="5.0" placeholder="5.0"
               class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 sm:px-2.5 py-1 pr-8 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
             <span class="absolute right-2 text-xs font-bold text-[#9A8575]">kg</span>
           </div>
@@ -209,7 +209,7 @@
             </span>
           </div>
           <div class="relative flex items-center">
-            <input id="input-trachea" type="number" step="0.1" min="1.0" max="30.0" value="7.6" placeholder="7.6"
+            <input id="input-trachea" type="number" step="0.1" min="1.0" max="30" value="7.6" placeholder="7.6"
               class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 sm:px-2.5 py-1 pr-9 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
             <span class="absolute right-2 text-xs font-bold text-[#9A8575]">mm</span>
           </div>
@@ -308,8 +308,8 @@
         <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Atropine</h3>
-              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.5 mg/mL</span>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Atropine</h3>
+              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.5 mg/mL</span>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1.5" id="atropine-dose-btns">
               <button type="button" data-drug="atropine" data-dose="0.02" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.02</button>
@@ -321,12 +321,12 @@
               <div id="atropine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.100 mg</div>
             </div>
           </div>
-          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
             <div class="flex items-center justify-between gap-1 tabular-nums">
               <span class="whitespace-nowrap">0.02–0.04</span>
               <strong id="atropine-range" class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.20–0.40 mL</strong>
             </div>
-            <div class="truncate">IV·IM·SC · 응급 서맥</div>
+            <div class="leading-tight">IV·IM·SC · 응급 서맥</div>
           </div>
         </div>
 
@@ -334,8 +334,8 @@
         <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Glycopyrrolate</h3>
-              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.2 mg/mL</span>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Glycopyrrolate</h3>
+              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.2 mg/mL</span>
             </div>
             <div class="grid grid-cols-2 gap-1 mb-1.5" id="glyco-dose-btns">
               <button type="button" data-drug="glyco" data-dose="0.005" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.005</button>
@@ -346,12 +346,12 @@
               <div id="glyco-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.050 mg</div>
             </div>
           </div>
-          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
             <div class="flex items-center justify-between gap-1 tabular-nums">
               <span class="whitespace-nowrap">0.005–0.01</span>
               <strong id="glyco-range" class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.13–0.25 mL</strong>
             </div>
-            <div class="truncate">IV·IM·SC · 빈맥 위험 낮음</div>
+            <div class="leading-tight">IV·IM·SC · 빈맥 적음</div>
           </div>
         </div>
 
@@ -359,8 +359,8 @@
         <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Ephedrine</h3>
-              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.4 mg/mL</span>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Ephedrine</h3>
+              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.4 mg/mL</span>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1.5" id="ephedrine-dose-btns">
               <button type="button" data-drug="ephedrine" data-dose="0.06" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.06</button>
@@ -372,12 +372,12 @@
               <div id="ephedrine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.300 mg</div>
             </div>
           </div>
-          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
             <div class="flex items-center justify-between gap-1 tabular-nums">
               <span class="whitespace-nowrap">0.06 mpk</span>
               <strong class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.15 mL/kg</strong>
             </div>
-            <div class="truncate">IV · 저혈압(MAP&lt;60) 승압</div>
+            <div class="leading-tight">IV · 저혈압 승압</div>
           </div>
         </div>
 
@@ -385,8 +385,8 @@
         <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">2% Lidocaine</h3>
-              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">20 mg/mL</span>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">2% Lidocaine</h3>
+              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">20 mg/mL</span>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1.5" id="lidocaine-dose-btns"></div>
             <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
@@ -394,12 +394,12 @@
               <div id="lidocaine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">10.00 mg</div>
             </div>
           </div>
-          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
             <div class="flex items-center justify-between gap-1 tabular-nums">
               <span id="lidocaine-range-label" class="whitespace-nowrap">2–4 mpk</span>
               <strong id="lidocaine-range" class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.50–1.00 mL</strong>
             </div>
-            <div id="lidocaine-note" class="truncate">IV 서서히(30–60초) · 최대 8 mpk</div>
+            <div id="lidocaine-note" class="leading-tight">IV 서서히 · 최대 8 mpk</div>
           </div>
         </div>
       </div>
@@ -452,11 +452,11 @@
         <div class="rounded-lg border border-[#E6CBC0] dark:border-[#4D2E26] bg-[#FFFDF9] dark:bg-[#221A16] p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <h3 class="text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] truncate">Atropine</h3>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] whitespace-nowrap">Atropine</h3>
               <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap shrink-0">0.04 mpk</span>
             </div>
             <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1.5 px-1.5 text-center">
-              <div class="text-[9.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap truncate">0.5 mg/mL (0.08 mL/kg)</div>
+              <div class="text-[8.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap">0.5 mg/mL (0.08 mL/kg)</div>
               <div id="cpcr-atro-ml" class="text-lg sm:text-xl font-extrabold text-[#A63A2B] dark:text-[#F09A8B] tabular-nums leading-tight mt-0.5 whitespace-nowrap">0.40 mL</div>
               <div id="cpcr-atro-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums whitespace-nowrap">0.200 mg</div>
             </div>
@@ -470,11 +470,11 @@
         <div class="rounded-lg border border-[#E6CBC0] dark:border-[#4D2E26] bg-[#FFFDF9] dark:bg-[#221A16] p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <h3 class="text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] truncate">Vasopressin</h3>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] whitespace-nowrap">Vasopressin</h3>
               <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap shrink-0">0.8 U/kg</span>
             </div>
             <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1.5 px-1.5 text-center">
-              <div class="text-[9.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap truncate">20 U/mL (0.04 mL/kg)</div>
+              <div class="text-[8.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap">20 U/mL (0.04 mL/kg)</div>
               <div id="cpcr-vaso-ml" class="text-lg sm:text-xl font-extrabold text-[#A63A2B] dark:text-[#F09A8B] tabular-nums leading-tight mt-0.5 whitespace-nowrap">0.20 mL</div>
               <div id="cpcr-vaso-u" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums whitespace-nowrap">4.00 U</div>
             </div>
@@ -505,8 +505,8 @@
             <span class="text-[11px] font-bold text-[#395B75] dark:text-[#9ABBD4] whitespace-nowrap">서맥</span>
             <span class="w-2 h-2 rounded-full bg-[#4E7696] shrink-0"></span>
           </div>
-          <div id="hr-brady-val" class="text-sm sm:text-lg font-extrabold text-[#243E52] dark:text-[#D5E6F2] tabular-nums mt-0.5 whitespace-nowrap">&lt; 80 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
-          <p id="hr-brady-note" class="text-[10px] text-[#4E6D85] dark:text-[#8FB0C9] mt-0.5 truncate">심도·혈압 확인</p>
+          <div id="hr-brady-val" class="text-[13px] sm:text-lg font-extrabold text-[#243E52] dark:text-[#D5E6F2] tabular-nums mt-0.5 whitespace-nowrap">&lt; 80 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
+          <p id="hr-brady-note" class="text-[9px] sm:text-[10px] text-[#4E6D85] dark:text-[#8FB0C9] mt-0.5 whitespace-nowrap">심도·혈압 확인</p>
         </div>
 
         <div id="card-normal" class="rounded-lg border-2 border-[#C8D8C4] dark:border-[#324530] bg-[#F1F5EF] dark:bg-[#1E281D] p-2 transition flex flex-col justify-between">
@@ -514,8 +514,8 @@
             <span class="text-[11px] font-bold text-[#3D5E3A] dark:text-[#9DC499] whitespace-nowrap">정상</span>
             <span class="w-2 h-2 rounded-full bg-[#5A7D56] shrink-0"></span>
           </div>
-          <div id="hr-normal-val" class="text-sm sm:text-lg font-extrabold text-[#284226] dark:text-[#D7EAD4] tabular-nums mt-0.5 whitespace-nowrap">80–120 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
-          <p id="hr-normal-note" class="text-[10px] text-[#4E6E4B] dark:text-[#94BA90] mt-0.5 truncate">각성 80–160</p>
+          <div id="hr-normal-val" class="text-[13px] sm:text-lg font-extrabold text-[#284226] dark:text-[#D7EAD4] tabular-nums mt-0.5 whitespace-nowrap">80–120 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
+          <p id="hr-normal-note" class="text-[9px] sm:text-[10px] text-[#4E6E4B] dark:text-[#94BA90] mt-0.5 whitespace-nowrap">각성 80–160</p>
         </div>
 
         <div id="card-tachy" class="rounded-lg border-2 border-[#E6C8BE] dark:border-[#52322A] bg-[#FAF1EE] dark:bg-[#2B1D19] p-2 transition flex flex-col justify-between">
@@ -523,8 +523,8 @@
             <span class="text-[11px] font-bold text-[#963C2E] dark:text-[#E8A295] whitespace-nowrap">빈맥</span>
             <span class="w-2 h-2 rounded-full bg-[#B4533C] shrink-0"></span>
           </div>
-          <div id="hr-tachy-val" class="text-sm sm:text-lg font-extrabold text-[#6E261B] dark:text-[#F5D6CF] tabular-nums mt-0.5 whitespace-nowrap">&gt; 160 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
-          <p id="hr-tachy-note" class="text-[10px] text-[#9E4E40] dark:text-[#DDA094] mt-0.5 truncate">통증·저혈량 감별</p>
+          <div id="hr-tachy-val" class="text-[13px] sm:text-lg font-extrabold text-[#6E261B] dark:text-[#F5D6CF] tabular-nums mt-0.5 whitespace-nowrap">&gt; 160 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
+          <p id="hr-tachy-note" class="text-[9px] sm:text-[10px] text-[#9E4E40] dark:text-[#DDA094] mt-0.5 whitespace-nowrap">통증·저혈량 감별</p>
         </div>
       </div>
 
@@ -585,8 +585,8 @@
     };
 
     const LIDOCAINE_PRESETS = {
-      dog: { doses: [1, 2, 4], defaultDose: 2, min: 2, max: 4, label: '2–4 mpk', note: 'IV 서서히(30–60초) · 최대 8 mpk' },
-      cat: { doses: [0.25, 0.5, 1], defaultDose: 0.5, min: 0.25, max: 0.5, label: '0.25–0.5', note: '고양이 독성 민감 · 매우 서서히 IV' }
+      dog: { doses: [1, 2, 4], defaultDose: 2, min: 2, max: 4, label: '2–4 mpk', note: 'IV 서서히 · 최대 8 mpk' },
+      cat: { doses: [0.25, 0.5, 1], defaultDose: 0.5, min: 0.25, max: 0.5, label: '0.25–0.5', note: '고양이 독성 주의 · 서서히 IV' }
     };
 
     const state = {
@@ -671,7 +671,7 @@
           tachy: 180,
           bradyText: '< 100 bpm',
           normalText: '100 – 180 bpm',
-          awakeRange: '각성 평상시: 140–220 bpm',
+          awakeRange: '각성 140–220',
           tachyText: '> 180 bpm',
           clinicalNote: 'AAFP 기준 마취 중 정상 100–180 bpm. 100 미만 시 심박출량 저하 주의(Alpha-2 사용 시 80 미만 주의).'
         };
@@ -685,7 +685,7 @@
           tachy: 160,
           bradyText: '< 80 bpm',
           normalText: '80 – 120 bpm',
-          awakeRange: '각성 평상시: 80–160 bpm',
+          awakeRange: '각성 80–160',
           tachyText: '> 160 bpm',
           clinicalNote: '소형견은 기본 심박수가 높음(AAHA 빈맥 >160–190). 고혈압 동반 서맥(Alpha-2 직후)에는 항콜린제 투여 주의.'
         };
@@ -697,7 +697,7 @@
           tachy: 150,
           bradyText: '< 60 bpm',
           normalText: '60 – 120 bpm',
-          awakeRange: '각성 평상시: 70–120 bpm',
+          awakeRange: '각성 70–120',
           tachyText: '> 150 bpm',
           clinicalNote: '중형견 마취 중 60–100(최대 120) bpm 안정적. 60 미만 + 저혈압(MAP < 60) 시 흡입농도 조절 및 항콜린제 고려.'
         };
@@ -708,7 +708,7 @@
         tachy: 140,
         bradyText: '< 60 bpm',
         normalText: '60 – 100 bpm',
-        awakeRange: '각성: 60–100 (마취 50–60 허용)',
+        awakeRange: '각성 60–100',
         tachyText: '> 140 bpm',
         clinicalNote: '대형견은 혈압(MAP ≥ 60) 양호 시 50–60 bpm 허용 가능. 50 미만 또는 저혈압 동반 시 적극적 교정 필요.'
       };
@@ -754,8 +754,8 @@
         return `
           <div class="rounded-md border py-1.5 px-1 flex flex-col items-center justify-center text-center min-h-[68px] transition ${slot.isMain ? mainBg : subBg}">
             <span class="text-[10px] font-bold ${slot.isMain ? 'text-white/90' : 'text-[#9A8575]'}">${slot.label}</span>
-            <div class="text-base sm:text-lg font-extrabold tabular-nums leading-tight mt-0.5">ID ${formatId(slot.item.id)}</div>
-            <div class="text-[10px] font-semibold tabular-nums ${slot.isMain ? 'text-white/90' : 'text-[#7D6859] dark:text-[#B39F8E]'}">
+            <div class="text-[15px] sm:text-lg font-extrabold tabular-nums leading-tight mt-0.5 whitespace-nowrap">ID ${formatId(slot.item.id)}</div>
+            <div class="text-[9.5px] sm:text-[10px] font-semibold tabular-nums whitespace-nowrap ${slot.isMain ? 'text-white/90' : 'text-[#7D6859] dark:text-[#B39F8E]'}">
               OD ${od.toFixed(1)}${slot.isMain ? ` (${diffStr})` : ''}
             </div>
           </div>
@@ -944,7 +944,7 @@
       // 5. Heart Rate Reference
       const hr = getHrProfile(state.species, w);
       document.getElementById('hr-category-badge').textContent = hr.category;
-      const unitHtml = ' <span class="text-[10px] sm:text-xs font-semibold">bpm</span>';
+      const unitHtml = '<span class="text-[9px] sm:text-xs font-semibold ml-0.5">bpm</span>';
       document.getElementById('hr-brady-val').innerHTML = hr.bradyText.replace(' bpm', unitHtml);
       document.getElementById('hr-normal-val').innerHTML = hr.normalText.replace(' – ', '–').replace(' bpm', unitHtml);
       document.getElementById('hr-normal-note').textContent = hr.awakeRange;
@@ -1086,13 +1086,23 @@
     document.getElementById('sp-cat').addEventListener('click', () => setSpecies('cat'));
 
     document.getElementById('input-weight').addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
+      let val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 100) {
+        val = 100;
+        e.target.value = '100';
+        showToast('체중은 최대 100 kg까지 입력할 수 있습니다.');
+      }
       state.weight = Number.isFinite(val) && val > 0 ? val : NaN;
       render();
     });
 
     document.getElementById('input-trachea').addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
+      let val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 30) {
+        val = 30;
+        e.target.value = '30';
+        showToast('기관 직경은 최대 30 mm까지 입력할 수 있습니다.');
+      }
       state.trachea = Number.isFinite(val) && val > 0 ? val : NaN;
       render();
     });
