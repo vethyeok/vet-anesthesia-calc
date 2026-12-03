@@ -196,6 +196,55 @@
     #custom-scrollbar-track.dragging #custom-scrollbar-thumb {
       cursor: grabbing;
     }
+
+    /* Liquid Glass Floating Dock (iOS 26 style in Ivory & Mocha Brown) */
+    #floating-dock {
+      bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .liquid-glass-dock {
+      background: rgba(255, 253, 249, 0.72);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px rgba(74, 50, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dark .liquid-glass-dock {
+      background: rgba(36, 29, 24, 0.72);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .dock-tab {
+      color: #7D6859;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dark .dock-tab {
+      color: #A89585;
+    }
+    .dock-tab:active {
+      transform: scale(0.95);
+    }
+    .dock-tab.dock-tab-active {
+      background: rgba(239, 227, 212, 0.85);
+      color: #7C5233;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 4px rgba(124, 82, 51, 0.12);
+    }
+    .dark .dock-tab.dock-tab-active {
+      background: rgba(124, 82, 51, 0.30);
+      color: #E8CBB0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    .dock-tab .dock-icon-filled {
+      display: none;
+    }
+    .dock-tab.dock-tab-active .dock-icon-outline {
+      display: none;
+    }
+    .dock-tab.dock-tab-active .dock-icon-filled {
+      display: block;
+    }
   </style>
 </head>
 <body class="bg-[#FAF6F0] text-[#2C211B] dark:bg-[#1A1512] dark:text-[#F5EFE6] min-h-screen transition-colors duration-200">
@@ -396,150 +445,127 @@
     </div>
   </div>
 
-  <!-- Compact Header -->
-  <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 dark:bg-[#241D18]/95 backdrop-blur border-b border-[#E8DFD1] dark:border-[#3B2F27]">
-    <div class="max-w-6xl mx-auto px-2.5 sm:px-5 h-12 flex items-center justify-between gap-1.5">
-      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <button id="btn-mode-toggle" type="button" class="w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer" title="마취 모드 (클릭하여 약물 모드로 전환)" aria-label="약물/마취 모드 전환">
-          <!-- Image 1: Anesthesia Mode (ECG Waveform) -->
-          <svg id="icon-mode-anesthesia" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M2.5 12h4.7l1.6 2.9 2.4-9.1 2.6 12.4 2-6.4 1.2 0.2h4.5" />
-          </svg>
-          <!-- Image 2: Premedication Mode (Syringe) -->
-          <svg id="icon-mode-premed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <g transform="rotate(-45 12 12)">
-              <line x1="3" y1="9.6" x2="3" y2="14.4" stroke-width="1.8" />
-              <line x1="3" y1="12" x2="7.2" y2="12" stroke-width="2.2" />
-              <line x1="7.2" y1="8.6" x2="7.2" y2="15.4" stroke-width="1.8" />
-              <rect x="7.2" y="9.4" width="8.8" height="5.2" rx="0.8" stroke-width="1.6" />
-              <rect x="7.2" y="9.6" width="2.4" height="4.8" fill="currentColor" stroke="none" />
-              <line x1="11.2" y1="14.4" x2="11.2" y2="12.5" stroke-width="1.1" />
-              <line x1="12.8" y1="14.4" x2="12.8" y2="13.2" stroke-width="1.1" />
-              <line x1="14.4" y1="14.4" x2="14.4" y2="12.5" stroke-width="1.1" />
-              <path d="M16 10.6L18 11.1V12.9L16 13.4Z" fill="currentColor" stroke="none" />
-              <line x1="18" y1="12" x2="21.5" y2="12" stroke-width="1.4" />
-            </g>
-          </svg>
-        </button>
-        <div class="flex items-baseline gap-2 truncate">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap"><span class="sm:hidden">마취 계산기</span><span class="hidden sm:inline">수의 마취 계산기</span></h1>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <!-- Species Toggle -->
-        <div class="inline-flex p-0.5 rounded-lg bg-[#EFE7DC] dark:bg-[#332922]" role="group" aria-label="축종 선택">
-          <button id="sp-dog" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3B2E25] text-[#6B4423] dark:text-[#E8CBB0] shadow-sm">
+  <!-- Ultra-Minimal Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF6F0]/90 dark:bg-[#1A1512]/90 backdrop-blur-md border-b border-[#EAE0D3]/80 dark:border-[#332922]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <h1 class="text-[15px] sm:text-base font-extrabold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">
+          <span class="sm:hidden">마취 계산기</span><span class="hidden sm:inline">수의 마취 계산기</span>
+        </h1>
+        <!-- Minimal Species Pill Toggle -->
+        <div class="inline-flex p-0.5 rounded-full bg-[#EFE7DC] dark:bg-[#2C231D]" role="group" aria-label="축종 선택">
+          <button id="sp-dog" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3F3127] text-[#7C5233] dark:text-[#E8CBB0] whitespace-nowrap">
             개
           </button>
-          <button id="sp-cat" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]">
+          <button id="sp-cat" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer text-[#7D6859] dark:text-[#A89585] whitespace-nowrap">
             고양이
           </button>
         </div>
+      </div>
 
-        <button id="btn-summary" type="button" class="one-shot-btn inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F3EAE0] text-[#6B4423] dark:bg-[#38291F] dark:text-[#E6C7A8] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer" title="요약">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-summary" type="button" class="one-shot-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#4A3222] dark:text-[#E6C7A8] transition cursor-pointer" title="요약 복사" aria-label="요약 복사">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
           </svg>
-          <span class="hidden sm:inline">요약</span>
         </button>
 
-        <button id="btn-settings" type="button" class="one-shot-btn inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#5C4738] dark:text-[#D9CBBE] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="설정">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <button id="btn-header-install" type="button" class="one-shot-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#4A3222] dark:text-[#E6C7A8] transition cursor-pointer" title="앱 저장" aria-label="홈 화면에 앱 저장">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+            <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
           </svg>
-          <span class="hidden sm:inline">설정</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-2.5 sm:px-5 py-2.5 sm:py-3.5 flex flex-col gap-3 sm:gap-3.5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
+  <main class="max-w-6xl mx-auto px-2.5 sm:px-5 py-3 sm:py-4 flex flex-col gap-3 sm:gap-3.5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
     <!-- Left Column on Desktop: Sections 1, 2, Fluid, 5 -->
     <div class="contents lg:flex lg:flex-col lg:gap-4">
-      <!-- 1. Compact Patient Input Strip -->
-      <section class="order-1 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
-        <div class="flex items-center gap-1.5 mb-1.5">
+      <!-- 1. Minimal Patient Input Strip -->
+      <section class="order-1 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-3 sm:p-3.5">
+        <div class="flex items-center gap-1.5 mb-2">
           <span class="w-1.5 h-3.5 rounded-full bg-[#7C5233] shrink-0"></span>
           <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">환자 정보</h2>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-1.5">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-2">
           <!-- Weight Input -->
-          <div class="bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 py-1.5 border border-[#E6DCCE] dark:border-[#3D3129]">
-            <div class="flex items-center justify-between gap-1 mb-1">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1 px-0.5">
               <label for="input-weight" class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E] shrink-0">체중</label>
               <div id="weight-presets" class="hidden sm:flex flex-wrap gap-1 justify-end"></div>
             </div>
             <div class="relative flex items-center">
               <input id="input-weight" type="number" inputmode="decimal" step="0.01" min="0.1" max="100" value="5.0" placeholder="5.0"
-                class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] pl-2 pr-[72px] sm:pr-[76px] py-0.5 sm:py-1 text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
-              <div class="absolute right-1.5 flex items-center gap-1">
+                class="w-full rounded-xl bg-[#F2EAE0] dark:bg-[#2C231D] border border-transparent focus:bg-[#FFFDF9] dark:focus:bg-[#241D18] focus:border-[#7C5233]/40 pl-3 pr-[76px] sm:pr-[80px] py-1.5 text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#7C5233]/25 transition" />
+              <div class="absolute right-2 flex items-center gap-1">
                 <div class="inline-flex items-center gap-0.5">
-                  <button type="button" data-step-target="weight" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 감소" title="-0.1 kg (길게 누르면 연속 조절)">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <button type="button" data-step-target="weight" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-full flex items-center justify-center bg-[#FFFDF9]/90 dark:bg-[#3A2E25] text-[#4A3222] dark:text-[#E6C7A8] border border-[#E5D9CA] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 감소" title="-0.1 kg (길게 누르면 연속 조절)">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  <button type="button" data-step-target="weight" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 증가" title="+0.1 kg (길게 누르면 연속 조절)">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <button type="button" data-step-target="weight" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-full flex items-center justify-center bg-[#FFFDF9]/90 dark:bg-[#3A2E25] text-[#4A3222] dark:text-[#E6C7A8] border border-[#E5D9CA] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 증가" title="+0.1 kg (길게 누르면 연속 조절)">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
                     </svg>
                   </button>
                 </div>
-                <span class="text-xs font-bold text-[#9A8575] w-4 text-right">kg</span>
+                <span class="text-xs font-bold text-[#7D6859] dark:text-[#A89585] w-4 text-right">kg</span>
               </div>
             </div>
           </div>
 
           <!-- Tracheal Diameter Input -->
-          <div class="bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 py-1.5 border border-[#E6DCCE] dark:border-[#3D3129]">
-            <div class="flex items-center justify-between gap-1 mb-1">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1 px-0.5">
               <label for="input-trachea" class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E] shrink-0">기관 직경</label>
-              <span id="badge-target-od" class="text-[10px] sm:text-[11px] font-bold text-[#6B4423] dark:text-[#E6C7A8] bg-[#EFE3D4] dark:bg-[#3D2C20] px-1.5 py-0.5 rounded tabular-nums truncate">
+              <span id="badge-target-od" class="text-[10px] sm:text-[11px] font-bold text-[#7C5233] dark:text-[#E6C7A8] bg-[#F2EAE0] dark:bg-[#33271F] px-1.5 py-0.5 rounded-full tabular-nums truncate">
                 OD 6.08
               </span>
             </div>
             <div class="relative flex items-center">
               <input id="input-trachea" type="number" inputmode="decimal" step="0.01" min="1.0" max="30" value="7.6" placeholder="7.6"
-                class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] pl-2 pr-[76px] sm:pr-[80px] py-0.5 sm:py-1 text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
-              <div class="absolute right-1.5 flex items-center gap-1">
+                class="w-full rounded-xl bg-[#F2EAE0] dark:bg-[#2C231D] border border-transparent focus:bg-[#FFFDF9] dark:focus:bg-[#241D18] focus:border-[#7C5233]/40 pl-3 pr-[80px] sm:pr-[84px] py-1.5 text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#7C5233]/25 transition" />
+              <div class="absolute right-2 flex items-center gap-1">
                 <div class="inline-flex items-center gap-0.5">
-                  <button type="button" data-step-target="trachea" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 감소" title="-0.1 mm (길게 누르면 연속 조절)">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <button type="button" data-step-target="trachea" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-full flex items-center justify-center bg-[#FFFDF9]/90 dark:bg-[#3A2E25] text-[#4A3222] dark:text-[#E6C7A8] border border-[#E5D9CA] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 감소" title="-0.1 mm (길게 누르면 연속 조절)">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  <button type="button" data-step-target="trachea" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 증가" title="+0.1 mm (길게 누르면 연속 조절)">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <button type="button" data-step-target="trachea" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-full flex items-center justify-center bg-[#FFFDF9]/90 dark:bg-[#3A2E25] text-[#4A3222] dark:text-[#E6C7A8] border border-[#E5D9CA] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 증가" title="+0.1 mm (길게 누르면 연속 조절)">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
                     </svg>
                   </button>
                 </div>
-                <span class="text-xs font-bold text-[#9A8575] w-5 text-right">mm</span>
+                <span class="text-xs font-bold text-[#7D6859] dark:text-[#A89585] w-5 text-right">mm</span>
               </div>
             </div>
           </div>
 
           <!-- Optional Current HR Input -->
-          <div class="col-span-2 md:col-span-1 lg:col-span-2 bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 py-1 border border-[#E6DCCE] dark:border-[#3D3129] flex md:block lg:flex items-center justify-between gap-2">
-            <div class="flex items-center justify-between gap-1.5 md:mb-1 lg:mb-0 shrink-0">
+          <div class="col-span-2 md:col-span-1 lg:col-span-2 flex md:block lg:flex items-center justify-between gap-2 pt-0.5">
+            <div class="flex items-center justify-between gap-1.5 md:mb-1 lg:mb-0 px-0.5 shrink-0">
               <label for="input-hr" class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E]">현재 HR</label>
-              <span id="hr-live-badge" class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#665244] dark:text-[#D4C4B4]">
+              <span id="hr-live-badge" class="text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F2EAE0] dark:bg-[#332922] text-[#665244] dark:text-[#D4C4B4]">
                 미입력
               </span>
             </div>
-            <div class="relative flex items-center flex-1 max-w-[170px] md:max-w-none lg:max-w-[190px]">
+            <div class="relative flex items-center flex-1 max-w-[190px] md:max-w-none lg:max-w-[200px]">
               <input id="input-hr" type="number" step="1" min="10" max="300" value="" placeholder="모니터링 HR"
-                class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 py-0.5 sm:py-1 pr-9 text-sm sm:text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
-              <span class="absolute right-2 text-[11px] font-bold text-[#9A8575]">bpm</span>
+                class="w-full rounded-full bg-[#F2EAE0] dark:bg-[#2C231D] border border-transparent focus:bg-[#FFFDF9] dark:focus:bg-[#241D18] focus:border-[#7C5233]/40 pl-3.5 pr-10 py-1.5 text-sm sm:text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] placeholder:font-medium placeholder:text-[#9A8575] focus:outline-none focus:ring-2 focus:ring-[#7C5233]/25 transition" />
+              <span class="absolute right-3 text-[11px] font-bold text-[#7D6859] dark:text-[#A89585]">bpm</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 2. Compact ETT Size Selector Section -->
-      <section id="section-ett" class="order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-ett" class="order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="w-1.5 h-3.5 rounded-full bg-[#6B4423] shrink-0"></span>
@@ -598,7 +624,7 @@
       </section>
 
       <!-- Fluid Rate Calculator Section (below Section 2) -->
-      <section id="section-fluid" class="order-3 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-fluid" class="order-3 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#3B6E8C] shrink-0"></span>
@@ -646,7 +672,7 @@
       </section>
 
       <!-- 5. Compact Heart Rate Reference Section -->
-      <section id="section-hr" class="order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-hr" class="order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#5A7254] shrink-0"></span>
@@ -715,7 +741,7 @@
       </section>
 
       <!-- Premed: Antibiotics -->
-      <section id="section-premed-abx" class="hidden order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-premed-abx" class="hidden order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#4E7696] shrink-0"></span>
@@ -779,7 +805,7 @@
       </section>
 
       <!-- Premed: Antiemetic & Anticholinergic (서맥, 부정맥, 유연 등) -->
-      <section id="section-premed-anti" class="hidden order-3 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-premed-anti" class="hidden order-3 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#5A7254] shrink-0"></span>
@@ -834,7 +860,7 @@
       </section>
 
       <!-- Premed: Induction Agents (마취 유도제) -->
-      <section id="section-premed-ind" class="hidden order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-premed-ind" class="hidden order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#A67022] shrink-0"></span>
@@ -898,7 +924,7 @@
     <!-- Right Column on Desktop: Sections 3, 4 (or 6) -->
     <div class="contents lg:flex lg:flex-col lg:gap-4">
       <!-- 3. Compact Emergency Drugs (Anesthesia Monitoring) -->
-      <section id="section-drugs" class="order-4 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-drugs" class="order-4 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#8C5A3C] shrink-0"></span>
@@ -1024,7 +1050,7 @@
     </section>
 
       <!-- 4. CPCR Emergency Drugs (2024 RECOVER Guideline) -->
-      <section id="section-cpcr" class="order-5 bg-[#FAF0EB] dark:bg-[#2A1C18] rounded-xl border border-[#E5C5B8] dark:border-[#523028] shadow-sm p-2 sm:p-2.5">
+      <section id="section-cpcr" class="order-5 bg-[#FAF0EB] dark:bg-[#2A1C18] rounded-2xl border border-[#E8CFC4] dark:border-[#523028] p-2.5 sm:p-3">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#A63A2B] shrink-0"></span>
@@ -1114,7 +1140,7 @@
       </section>
 
       <!-- Drug Mode: Vasopressor / Inotrope CRI Calculator -->
-      <section id="section-cri-ref" class="hidden order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-cri-ref" class="hidden order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#9C4A3A] shrink-0"></span>
@@ -1235,7 +1261,7 @@
       </section>
 
       <!-- Premed: Sedatives & Analgesics (진정 · 진통제) -->
-      <section id="section-premed-sed" class="hidden order-4 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-premed-sed" class="hidden order-4 bg-[#FFFDF9] dark:bg-[#241D18] rounded-2xl border border-[#EAE0D3] dark:border-[#382C24] p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#8C5A3C] shrink-0"></span>
@@ -1327,10 +1353,61 @@
     </div>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-3 sm:px-5 pb-3 pt-1 text-center text-[10px] text-[#9A8575] dark:text-[#8F7B6B] space-y-0.5">
+  <footer class="max-w-6xl mx-auto px-3 sm:px-5 pb-24 pt-1.5 text-center text-[10px] text-[#9A8575] dark:text-[#8F7B6B] space-y-0.5">
     <p>SNU 수의마취학 ETT 가이드 · 2020 AAHA / 2018 AAFP / 2024 RECOVER CPCR 기준 · 최종 투약 및 삽관은 담당 수의사의 판단을 따릅니다.</p>
     <p class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E]">DVM 이혁민</p>
   </footer>
+
+  <!-- Floating Liquid Glass Dock (iOS 26 style) -->
+  <nav id="floating-dock" class="liquid-glass-dock fixed left-1/2 -translate-x-1/2 z-40 rounded-full p-1.5 flex items-center gap-1" aria-label="하단 내비게이션">
+    <!-- Tab 1: 마취 모드 -->
+    <button id="dock-tab-anesthesia" type="button" class="dock-tab dock-tab-active flex flex-col items-center justify-center gap-0.5 px-4 sm:px-5 py-1.5 rounded-full cursor-pointer whitespace-nowrap" aria-label="마취 모드" title="마취 모드">
+      <svg class="dock-icon-outline w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M12 21s-7.5-4.7-9.5-9.2C1 8.5 3.2 5 6.8 5c2 0 3.6 1 5.2 2.7C13.6 6 15.2 5 17.2 5c3.6 0 5.8 3.5 4.3 6.8C19.5 16.3 12 21 12 21z" />
+        <path d="M6.5 12h2.7l1.3-2.6 2 5.2 1.4-2.6h3.6" />
+      </svg>
+      <svg class="dock-icon-filled w-5 h-5" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        <path fill="none" stroke="#FFFDF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.8 11.6h2.5l1.2-2.5 1.9 4.8 1.3-2.3h3.5" />
+      </svg>
+      <span class="text-[9.5px] font-bold leading-none tracking-tight">마취</span>
+    </button>
+
+    <!-- Tab 2: 약물 모드 -->
+    <button id="dock-tab-premed" type="button" class="dock-tab flex flex-col items-center justify-center gap-0.5 px-4 sm:px-5 py-1.5 rounded-full cursor-pointer whitespace-nowrap" aria-label="약물 모드" title="약물 모드">
+      <svg class="dock-icon-outline w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M10.5 4.5l9 9a4.24 4.24 0 01-6 6l-9-9a4.24 4.24 0 016-6z" />
+        <path d="M8.5 15.5l7-7" />
+      </svg>
+      <svg class="dock-icon-filled w-5 h-5" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19.5 4.5a4.95 4.95 0 00-7 0l-8 8a4.95 4.95 0 007 7l8-8a4.95 4.95 0 000-7zm-8.5 12.1a3.2 3.2 0 01-4.5-4.5l3.2-3.2 4.5 4.5-3.2 3.2z" />
+      </svg>
+      <span class="text-[9.5px] font-bold leading-none tracking-tight">약물</span>
+    </button>
+
+    <!-- Tab 3: 요약 -->
+    <button id="dock-tab-summary" type="button" class="dock-tab flex flex-col items-center justify-center gap-0.5 px-4 sm:px-5 py-1.5 rounded-full cursor-pointer whitespace-nowrap" aria-label="요약 보기" title="요약 보기">
+      <svg class="dock-icon-outline w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <svg class="dock-icon-filled w-5 h-5" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M14 2H7a3 3 0 00-3 3v14a3 3 0 003 3h10a3 3 0 003-3V8l-6-6zm1 15H9a1 1 0 010-2h6a1 1 0 010 2zm0-4H9a1 1 0 010-2h6a1 1 0 010 2zm-2-5V3.5L18.5 9H14a1 1 0 01-1-1z" />
+      </svg>
+      <span class="text-[9.5px] font-bold leading-none tracking-tight">요약</span>
+    </button>
+
+    <!-- Tab 4: 설정 -->
+    <button id="dock-tab-settings" type="button" class="dock-tab flex flex-col items-center justify-center gap-0.5 px-4 sm:px-5 py-1.5 rounded-full cursor-pointer whitespace-nowrap" aria-label="설정" title="설정">
+      <svg class="dock-icon-outline w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <svg class="dock-icon-filled w-5 h-5" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM12 9a3 3 0 100 6 3 3 0 000-6z" />
+      </svg>
+      <span class="text-[9.5px] font-bold leading-none tracking-tight">설정</span>
+    </button>
+  </nav>
 
   <script>
     const ETT_DATA = [
@@ -2177,28 +2254,40 @@
         : '—';
     }
 
+    function updateDockActiveState() {
+      const summaryOpen = !document.getElementById('summary-modal').classList.contains('hidden');
+      const settingsOpen = !document.getElementById('settings-modal').classList.contains('hidden');
+      const activeKey = settingsOpen
+        ? 'settings'
+        : summaryOpen
+          ? 'summary'
+          : (state.mode === 'premed' ? 'premed' : 'anesthesia');
+
+      const map = {
+        anesthesia: document.getElementById('dock-tab-anesthesia'),
+        premed: document.getElementById('dock-tab-premed'),
+        summary: document.getElementById('dock-tab-summary'),
+        settings: document.getElementById('dock-tab-settings')
+      };
+      Object.entries(map).forEach(([key, el]) => {
+        if (!el) return;
+        const isActive = key === activeKey;
+        el.classList.toggle('dock-tab-active', isActive);
+        el.setAttribute('aria-current', isActive ? 'page' : 'false');
+      });
+    }
+
     function render() {
       // 1. Species & Mode toggle styling
       const spDog = document.getElementById('sp-dog');
       const spCat = document.getElementById('sp-cat');
-      const activeToggle = 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3B2E25] text-[#6B4423] dark:text-[#E8CBB0] shadow-sm';
-      const inactiveToggle = 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]';
+      const activeToggle = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3F3127] text-[#7C5233] dark:text-[#E8CBB0] whitespace-nowrap';
+      const inactiveToggle = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer text-[#7D6859] dark:text-[#A89585] whitespace-nowrap';
       spDog.className = state.species === 'dog' ? activeToggle : inactiveToggle;
       spCat.className = state.species === 'cat' ? activeToggle : inactiveToggle;
 
       const isPremed = state.mode === 'premed';
-      const modeBtn = document.getElementById('btn-mode-toggle');
-      const iconAnesthesia = document.getElementById('icon-mode-anesthesia');
-      const iconPremed = document.getElementById('icon-mode-premed');
-      if (isPremed) {
-        modeBtn.className = 'w-8 h-8 rounded-xl bg-[#FAF6F0] dark:bg-[#2C231D] text-[#7C5233] dark:text-[#E6C7A8] border-[1.8px] border-[#7C5233] dark:border-[#B5835A] flex items-center justify-center shrink-0 transition cursor-pointer';
-        modeBtn.title = '약물 모드 (클릭하여 마취 모드로 전환)';
-      } else {
-        modeBtn.className = 'w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer';
-        modeBtn.title = '마취 모드 (클릭하여 약물 모드로 전환)';
-      }
-      iconAnesthesia.classList.toggle('hidden', isPremed);
-      iconPremed.classList.toggle('hidden', !isPremed);
+      updateDockActiveState();
 
       // Anesthesia mode sections
       document.getElementById('section-ett').classList.toggle('hidden', isPremed);
@@ -2460,12 +2549,14 @@
       const modal = document.getElementById('summary-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      updateDockActiveState();
     }
 
     function closeSummaryModal() {
       const modal = document.getElementById('summary-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      updateDockActiveState();
     }
 
     function copyTextToClipboard(text, successMsg = '마취 · CPCR 준비 요약이 복사되었습니다.') {
@@ -2551,12 +2642,14 @@
       const modal = document.getElementById('settings-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      updateDockActiveState();
     }
 
     function closeSettingsModal() {
       const modal = document.getElementById('settings-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      updateDockActiveState();
     }
 
     function openDrugHelpModal(drugId) {
@@ -2731,11 +2824,37 @@
       state.fluidFold = Number.isFinite(val) && val > 0 ? val : NaN;
       render();
     });
-    document.getElementById('btn-mode-toggle').addEventListener('click', (e) => {
-      const nextMode = state.mode === 'anesthesia' ? 'premed' : 'anesthesia';
-      setMode(nextMode);
+    document.getElementById('dock-tab-anesthesia').addEventListener('click', (e) => {
+      closeSummaryModal();
+      closeSettingsModal();
+      if (state.mode !== 'anesthesia') {
+        setMode('anesthesia');
+        showToast('마취 모드로 전환되었습니다.');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       e.currentTarget.blur();
-      showToast(nextMode === 'premed' ? '약물 모드로 전환되었습니다.' : '마취 모드로 전환되었습니다.');
+    });
+    document.getElementById('dock-tab-premed').addEventListener('click', (e) => {
+      closeSummaryModal();
+      closeSettingsModal();
+      if (state.mode !== 'premed') {
+        setMode('premed');
+        showToast('약물 모드로 전환되었습니다.');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      e.currentTarget.blur();
+    });
+    document.getElementById('dock-tab-summary').addEventListener('click', (e) => {
+      closeSettingsModal();
+      openSummaryModal();
+      e.currentTarget.blur();
+    });
+    document.getElementById('dock-tab-settings').addEventListener('click', (e) => {
+      closeSummaryModal();
+      openSettingsModal();
+      e.currentTarget.blur();
     });
 
     document.getElementById('input-weight').addEventListener('input', (e) => {
@@ -2897,7 +3016,8 @@
     document.getElementById('summary-modal').addEventListener('click', (e) => {
       if (e.target.id === 'summary-modal') closeSummaryModal();
     });
-    document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
+    const legacySettingsBtn = document.getElementById('btn-settings');
+    if (legacySettingsBtn) legacySettingsBtn.addEventListener('click', openSettingsModal);
     document.getElementById('btn-settings-close').addEventListener('click', closeSettingsModal);
     document.getElementById('btn-settings-x').addEventListener('click', closeSettingsModal);
     document.getElementById('settings-modal').addEventListener('click', (e) => {
@@ -3076,10 +3196,12 @@
       deferredInstallPrompt = null;
       closeInstallModal();
       document.getElementById('btn-install').classList.add('hidden');
+      const headerInstallBtn = document.getElementById('btn-header-install');
+      if (headerInstallBtn) headerInstallBtn.classList.add('hidden');
       showToast('홈 화면에 앱이 설치되었습니다.');
     });
 
-    document.getElementById('btn-install').addEventListener('click', async () => {
+    async function triggerInstallFlow() {
       closeSettingsModal();
       if (deferredInstallPrompt) {
         try {
@@ -3093,7 +3215,11 @@
         } catch (err) {}
       }
       openInstallModal();
-    });
+    }
+
+    document.getElementById('btn-install').addEventListener('click', triggerInstallFlow);
+    const headerInstallBtn = document.getElementById('btn-header-install');
+    if (headerInstallBtn) headerInstallBtn.addEventListener('click', triggerInstallFlow);
 
     document.getElementById('btn-native-install').addEventListener('click', async () => {
       if (!deferredInstallPrompt) return;
