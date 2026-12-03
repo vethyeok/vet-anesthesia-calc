@@ -138,9 +138,72 @@
       color: #FFFDF9 !important;
       border-color: #9C6A47 !important;
     }
+
+    /* Hide native browser scrollbar to prevent horizontal layout shift */
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Custom Translucent HTML Overlay Scrollbar */
+    #custom-scrollbar-track {
+      position: fixed;
+      top: 52px;
+      right: 3px;
+      bottom: 6px;
+      width: 14px;
+      z-index: 40;
+      opacity: 0.65;
+      transition: opacity 0.25s ease;
+    }
+    #custom-scrollbar-track.visible,
+    #custom-scrollbar-track:hover,
+    #custom-scrollbar-track.dragging {
+      opacity: 1;
+    }
+    #custom-scrollbar-track.no-overflow {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+    #custom-scrollbar-thumb {
+      position: absolute;
+      right: 2px;
+      width: 5px;
+      min-height: 40px;
+      border-radius: 9999px;
+      background-color: rgba(124, 82, 51, 0.30);
+      transition: width 0.15s ease, background-color 0.15s ease;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .dark #custom-scrollbar-thumb {
+      background-color: rgba(230, 199, 168, 0.28);
+    }
+    #custom-scrollbar-track:hover #custom-scrollbar-thumb,
+    #custom-scrollbar-track.dragging #custom-scrollbar-thumb {
+      width: 8px;
+      background-color: rgba(124, 82, 51, 0.60);
+    }
+    .dark #custom-scrollbar-track:hover #custom-scrollbar-thumb,
+    .dark #custom-scrollbar-track.dragging #custom-scrollbar-thumb {
+      background-color: rgba(230, 199, 168, 0.56);
+    }
+    #custom-scrollbar-track.dragging #custom-scrollbar-thumb {
+      cursor: grabbing;
+    }
   </style>
 </head>
 <body class="bg-[#FAF6F0] text-[#2C211B] dark:bg-[#1A1512] dark:text-[#F5EFE6] min-h-screen transition-colors duration-200">
+  <!-- Custom Overlay Scrollbar -->
+  <div id="custom-scrollbar-track" class="no-overflow" aria-hidden="true">
+    <div id="custom-scrollbar-thumb"></div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 right-4 z-[60] hidden items-center gap-2 rounded-lg bg-[#4A3222] dark:bg-[#8C5A3C] text-[#FFFDF9] px-3.5 py-2.5 text-xs font-semibold shadow-lg transition-all">
     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1761,6 +1824,94 @@
     document.getElementById('tab-ios').addEventListener('click', () => setInstallTab('ios'));
     document.getElementById('tab-android').addEventListener('click', () => setInstallTab('android'));
 
+    function initCustomScrollbar() {
+      const track = document.getElementById('custom-scrollbar-track');
+      const thumb = document.getElementById('custom-scrollbar-thumb');
+      if (!track || !thumb) return;
+
+      let hideTimer = null;
+      let isDragging = false;
+      let dragStartY = 0;
+      let dragStartScrollY = 0;
+
+      function update(showActive = false) {
+        const docEl = document.documentElement;
+        const scrollHeight = docEl.scrollHeight;
+        const clientHeight = window.innerHeight;
+        const maxScroll = scrollHeight - clientHeight;
+
+        if (maxScroll <= 1) {
+          track.classList.add('no-overflow');
+          return;
+        }
+        track.classList.remove('no-overflow');
+
+        const trackHeight = track.clientHeight;
+        if (trackHeight <= 0) return;
+        const thumbHeight = Math.max(40, (clientHeight / scrollHeight) * trackHeight);
+        const maxThumbTop = Math.max(0, trackHeight - thumbHeight);
+        const scrollRatio = window.scrollY / maxScroll;
+        const thumbTop = Math.min(maxThumbTop, Math.max(0, scrollRatio * maxThumbTop));
+
+        thumb.style.height = thumbHeight + 'px';
+        thumb.style.transform = `translateY(${thumbTop}px)`;
+
+        if (showActive) {
+          track.classList.add('visible');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            if (!isDragging) track.classList.remove('visible');
+          }, 900);
+        }
+      }
+
+      thumb.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        dragStartY = e.clientY;
+        dragStartScrollY = window.scrollY;
+        track.classList.add('dragging');
+        thumb.setPointerCapture(e.pointerId);
+      });
+
+      thumb.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const maxThumbTop = track.clientHeight - thumb.offsetHeight;
+        if (maxThumbTop <= 0) return;
+        const deltaY = e.clientY - dragStartY;
+        const nextY = dragStartScrollY + (deltaY / maxThumbTop) * maxScroll;
+        window.scrollTo(0, Math.min(maxScroll, Math.max(0, nextY)));
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        update(true);
+      }
+
+      thumb.addEventListener('pointerup', endDrag);
+      thumb.addEventListener('pointercancel', endDrag);
+
+      track.addEventListener('pointerdown', (e) => {
+        if (e.target === thumb) return;
+        const rect = track.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({ top: ratio * maxScroll, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', () => update(true), { passive: true });
+      window.addEventListener('resize', () => update(false));
+      window.addEventListener('load', () => update(false));
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => update(false)).observe(document.body);
+      }
+
+      requestAnimationFrame(() => update(false));
+    }
+
     (function init() {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -1780,6 +1931,7 @@
       applyTheme(savedDark);
       applyFontSize(savedFontSize);
       render();
+      initCustomScrollbar();
     })();
   </script>
 </body>
