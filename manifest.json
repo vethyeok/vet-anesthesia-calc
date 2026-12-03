@@ -1,0 +1,25 @@
+{
+  "name": "수의 마취 ETT · 약물 · CPCR 계산기",
+  "short_name": "마취계산기",
+  "description": "개·고양이 기관직경 기반 ETT 선택, 마취 중 응급약물, 2024 RECOVER CPCR 약물 및 체중별 심박수 가이드",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#7C5233",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

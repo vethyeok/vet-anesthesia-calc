@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="마취계산기" />
+  <meta name="theme-color" content="#7C5233" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <title>수의 마취 ETT · 응급약물 · CPCR 계산기</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- PWA Install Guide Modal -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="w-full max-w-md rounded-2xl bg-[#FFFDF9] dark:bg-[#241D18] border border-[#E6DCCE] dark:border-[#3D3129] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#EFE7DC] dark:border-[#362B23] bg-[#F7F1E8] dark:bg-[#2B231D]">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-[#7C5233] text-[#FFFDF9] flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+          </span>
+          <h3 id="install-modal-title" class="text-sm font-extrabold text-[#2C211B] dark:text-[#F5EFE6]">홈 화면에 웹앱으로 저장</h3>
+        </div>
+        <button id="btn-close-install" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center text-[#7D6859] hover:bg-[#EFE7DC] dark:hover:bg-[#3B2F27] cursor-pointer" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3">
+        <!-- Native One-Tap Install Area (shown when beforeinstallprompt is ready on Android/Desktop Chrome) -->
+        <div id="native-install-box" class="hidden rounded-xl bg-[#F3EAE0] dark:bg-[#38291F] border border-[#DECBB7] dark:border-[#523C2D] p-3 text-center space-y-2">
+          <p class="text-xs font-semibold text-[#5C3A21] dark:text-[#E8CBB0]">이 기기에서는 버튼 한 번으로 바로 설치할 수 있습니다.</p>
+          <button id="btn-native-install" type="button" class="w-full py-2 rounded-lg text-xs font-extrabold bg-[#7C5233] hover:bg-[#664228] text-[#FFFDF9] transition cursor-pointer">
+            지금 홈 화면에 앱 설치하기
+          </button>
+        </div>
+
+        <!-- OS Tabs -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#EFE7DC] dark:bg-[#332922]">
+          <button id="tab-ios" type="button" class="py-1.5 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E8CBB0] shadow-xs">
+            iPhone (Safari)
+          </button>
+          <button id="tab-android" type="button" class="py-1.5 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]">
+            Android (Chrome/삼성)
+          </button>
+        </div>
+
+        <!-- iOS Steps -->
+        <div id="guide-ios" class="space-y-2 text-xs text-[#4F3D31] dark:text-[#E5D9CC]">
+          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+            <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
+            <p class="leading-relaxed"><strong>Safari</strong> 브라우저에서 이 페이지를 연 뒤, 하단 중앙의 <strong>공유 버튼(□↑)</strong>을 누릅니다.</p>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+            <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
+            <p class="leading-relaxed">메뉴를 아래로 내려 <strong>‘홈 화면에 추가’</strong>를 선택합니다.</p>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+            <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
+            <p class="leading-relaxed">우측 상단 <strong>‘추가’</strong>를 누르면 홈 화면에 앱 아이콘이 생성되어 전체화면으로 실행됩니다.</p>
+          </div>
+        </div>
+
+        <!-- Android Steps -->
+        <div id="guide-android" class="hidden space-y-2 text-xs text-[#4F3D31] dark:text-[#E5D9CC]">
+          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+            <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
+            <p class="leading-relaxed"><strong>Chrome</strong>(우측 상단 <strong>⋮</strong>) 또는 <strong>삼성 인터넷</strong>(하단 <strong>≡</strong>) 메뉴를 엽니다.</p>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+            <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
+            <p class="leading-relaxed"><strong>‘홈 화면에 추가’</strong> 또는 <strong>‘앱 설치’</strong>를 선택합니다.</p>
+          </div>
+          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+            <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
+            <p class="leading-relaxed"><strong>‘설치 / 추가’</strong>를 누르면 홈 화면에서 일반 앱처럼 바로 실행할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-[#7D6859] dark:text-[#B39F8E] bg-[#FAF0EB] dark:bg-[#2A1C18] border border-[#E5C5B8] dark:border-[#523028] rounded-lg px-2.5 py-2 leading-snug">
+          <strong>팁:</strong> 카카오톡 안에서 링크를 열었다면 먼저 우측 하단(또는 상단) 메뉴에서 <strong>‘다른 브라우저로 열기(Safari / Chrome)’</strong>를 눌러주세요.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF6F0] text-[#2C211B] dark:bg-[#1A1512] dark:text-[#F5EFE6] min-h-screen transition-colors duration-200">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 rounded-lg bg-[#4A3222] dark:bg-[#8C5A3C] text-[#FFFDF9] px-3.5 py-2.5 text-xs font-semibold shadow-lg transition-all">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-msg">클립보드에 복사되었습니다.</span>
+  </div>
+
+  <!-- Compact Header -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 dark:bg-[#241D18]/95 backdrop-blur border-b border-[#E8DFD1] dark:border-[#3B2F27]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-[#7C5233] text-[#FFFDF9] flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-2 truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] truncate">수의 마취 ETT · 약물 · CPCR 계산기</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Species Toggle -->
+        <div class="inline-flex p-0.5 rounded-lg bg-[#EFE7DC] dark:bg-[#332922] mr-0.5" role="group" aria-label="축종 선택">
+          <button id="sp-dog" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3B2E25] text-[#6B4423] dark:text-[#E8CBB0] shadow-sm">
+            개<span class="hidden sm:inline"> (Canine)</span>
+          </button>
+          <button id="sp-cat" type="button" class="px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594] hover:text-slate-900 dark:hover:text-white">
+            고양이<span class="hidden sm:inline"> (Feline)</span>
+          </button>
+        </div>
+
+        <button id="btn-install" type="button" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#7C5233] text-[#FFFDF9] hover:bg-[#664228] dark:bg-[#8C5A3C] dark:hover:bg-[#7A4D32] transition cursor-pointer" title="홈 화면에 웹앱으로 저장">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span class="hidden sm:inline">앱 저장</span>
+        </button>
+        <button id="btn-copy" type="button" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F3EAE0] text-[#6B4423] hover:bg-[#E8D9C8] dark:bg-[#38291F] dark:text-[#E6C7A8] dark:hover:bg-[#463326] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer" title="요약 복사">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">요약 복사</span>
+        </button>
+        <button id="btn-reset" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="초기화">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+        <button id="btn-theme" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="다크/라이트 모드">
+          <svg id="icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-2 sm:px-5 py-2 sm:py-3 space-y-2 sm:space-y-3">
+    <!-- 1. Compact Patient Input Strip -->
+    <section class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2">
+        <!-- Weight Input -->
+        <div class="bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 sm:px-2.5 py-1.5 sm:py-2 border border-[#E6DCCE] dark:border-[#3D3129]">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <label for="input-weight" class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E] shrink-0">체중</label>
+            <div id="weight-presets" class="hidden sm:flex flex-wrap gap-1 justify-end"></div>
+          </div>
+          <div class="relative flex items-center">
+            <input id="input-weight" type="number" step="0.1" min="0.1" max="120" value="5.0" placeholder="5.0"
+              class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 sm:px-2.5 py-1 pr-8 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
+            <span class="absolute right-2 text-xs font-bold text-[#9A8575]">kg</span>
+          </div>
+        </div>
+
+        <!-- Tracheal Diameter Input -->
+        <div class="bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 sm:px-2.5 py-1.5 sm:py-2 border border-[#E6DCCE] dark:border-[#3D3129]">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <label for="input-trachea" class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E] shrink-0">기관 직경</label>
+            <span id="badge-target-od" class="text-[10px] sm:text-[11px] font-bold text-[#6B4423] dark:text-[#E6C7A8] bg-[#EFE3D4] dark:bg-[#3D2C20] px-1.5 py-0.5 rounded tabular-nums truncate">
+              OD 6.08
+            </span>
+          </div>
+          <div class="relative flex items-center">
+            <input id="input-trachea" type="number" step="0.1" min="1.0" max="30.0" value="7.6" placeholder="7.6"
+              class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 sm:px-2.5 py-1 pr-9 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
+            <span class="absolute right-2 text-xs font-bold text-[#9A8575]">mm</span>
+          </div>
+        </div>
+
+        <!-- Optional Current HR Input -->
+        <div class="col-span-2 md:col-span-1 bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 sm:px-2.5 py-1.5 sm:py-2 border border-[#E6DCCE] dark:border-[#3D3129] flex md:block items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-1.5 md:mb-1 shrink-0">
+            <label for="input-hr" class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E]">현재 HR</label>
+            <span id="hr-live-badge" class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#665244] dark:text-[#D4C4B4]">
+              미입력
+            </span>
+          </div>
+          <div class="relative flex items-center flex-1 max-w-[180px] md:max-w-none">
+            <input id="input-hr" type="number" step="1" min="10" max="350" value="" placeholder="모니터링 HR"
+              class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 sm:px-2.5 py-1 pr-10 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
+            <span class="absolute right-2 text-xs font-bold text-[#9A8575]">bpm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Compact ETT Size Selector Section -->
+    <section class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2.5 sm:p-3">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="w-1.5 h-4 rounded-full bg-[#6B4423] shrink-0"></span>
+          <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">ET Tube 선택</h2>
+          <span id="ett-formula-display" class="text-[11px] font-semibold text-[#665244] dark:text-[#D4C4B4] bg-[#EFE7DC] dark:bg-[#332922] px-1.5 py-0.5 rounded tabular-nums whitespace-nowrap shrink-0">
+            7.6 × 0.8 = 6.08 mm
+          </span>
+        </div>
+        <button id="btn-toggle-table" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7D6859] dark:text-[#B39F8E] hover:text-[#7C5233] dark:hover:text-[#E3B78E] transition cursor-pointer">
+          <svg id="icon-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+          <span id="label-toggle-table">전체 ETT ID/OD 기준표 펼치기 (SNU 마취학 가이드)</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+        <!-- Murphy Tube -->
+        <div class="rounded-lg border border-[#DFCEBC] dark:border-[#4A382B] bg-[#F7F0E6]/80 dark:bg-[#2B221B] p-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-baseline gap-1.5">
+              <h3 class="text-xs font-bold text-[#5C3A21] dark:text-[#E8CBB0]">Murphy Tube</h3>
+              <span class="text-[10px] text-[#8A6A52] dark:text-[#B89B82]">ID 3.0–10.0</span>
+            </div>
+            <span id="murphy-range-warn" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"></span>
+          </div>
+          <div id="murphy-cards" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <!-- Armored Tube -->
+        <div class="rounded-lg border border-[#D8C7B8] dark:border-[#46352A] bg-[#F3EBE1]/80 dark:bg-[#271F19] p-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-baseline gap-1.5">
+              <h3 class="text-xs font-bold text-[#4A3222] dark:text-[#DEC2A8]">Armored Tube</h3>
+              <span class="text-[10px] text-[#7F6553] dark:text-[#B0957E]">ID 3.5–8.0</span>
+            </div>
+            <span id="armored-range-warn" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"></span>
+          </div>
+          <div id="armored-cards" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Full Reference Table -->
+      <div id="ett-table-wrap" class="hidden mt-2.5 overflow-x-auto rounded-lg border border-[#E3D8C8] dark:border-[#42352C]">
+        <table class="w-full text-xs text-center border-collapse">
+          <thead>
+            <tr class="bg-[#EFE7DC] dark:bg-[#332922] text-[#4F3D31] dark:text-[#E5D9CC]">
+              <th class="py-1.5 px-2 font-bold border-b border-[#E3D8C8] dark:border-[#42352C]">I.D (mm)</th>
+              <th class="py-1.5 px-2 font-bold border-b border-[#E3D8C8] dark:border-[#42352C]">Murphy O.D (mm)</th>
+              <th class="py-1.5 px-2 font-bold border-b border-[#E3D8C8] dark:border-[#42352C]">Armored O.D (mm)</th>
+            </tr>
+          </thead>
+          <tbody id="ett-table-body" class="divide-y divide-[#EFE7DC] dark:divide-[#362B23] tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Compact Emergency Drugs (Anesthesia Monitoring) -->
+    <section class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2.5 sm:p-3">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-[#8C5A3C]"></span>
+          <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">마취 중 응급 약물</h2>
+        </div>
+        <span id="drug-weight-tag" class="text-[11px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums">
+          기준 체중: 5.0 kg
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2">
+        <!-- Atropine -->
+        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Atropine</h3>
+              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.5 mg/mL</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1 mb-1.5" id="atropine-dose-btns">
+              <button type="button" data-drug="atropine" data-dose="0.02" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.02</button>
+              <button type="button" data-drug="atropine" data-dose="0.03" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.03</button>
+              <button type="button" data-drug="atropine" data-dose="0.04" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.04</button>
+            </div>
+            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div id="atropine-ml" class="text-lg sm:text-xl font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">0.20 mL</div>
+              <div id="atropine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.100 mg</div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+            <div class="flex items-center justify-between gap-1 tabular-nums">
+              <span class="whitespace-nowrap">0.02–0.04</span>
+              <strong id="atropine-range" class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.20–0.40 mL</strong>
+            </div>
+            <div class="truncate">IV·IM·SC · 응급 서맥</div>
+          </div>
+        </div>
+
+        <!-- Glycopyrrolate -->
+        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Glycopyrrolate</h3>
+              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.2 mg/mL</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1 mb-1.5" id="glyco-dose-btns">
+              <button type="button" data-drug="glyco" data-dose="0.005" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.005</button>
+              <button type="button" data-drug="glyco" data-dose="0.01" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.01</button>
+            </div>
+            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div id="glyco-ml" class="text-lg sm:text-xl font-extrabold text-[#5C4033] dark:text-[#D5B295] tabular-nums leading-tight whitespace-nowrap">0.25 mL</div>
+              <div id="glyco-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.050 mg</div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+            <div class="flex items-center justify-between gap-1 tabular-nums">
+              <span class="whitespace-nowrap">0.005–0.01</span>
+              <strong id="glyco-range" class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.13–0.25 mL</strong>
+            </div>
+            <div class="truncate">IV·IM·SC · 빈맥 위험 낮음</div>
+          </div>
+        </div>
+
+        <!-- Ephedrine -->
+        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Ephedrine</h3>
+              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.4 mg/mL</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1 mb-1.5" id="ephedrine-dose-btns">
+              <button type="button" data-drug="ephedrine" data-dose="0.06" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.06</button>
+              <button type="button" data-drug="ephedrine" data-dose="0.1" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.10</button>
+              <button type="button" data-drug="ephedrine" data-dose="0.2" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.20</button>
+            </div>
+            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div id="ephedrine-ml" class="text-lg sm:text-xl font-extrabold text-[#B4533C] dark:text-[#E8927C] tabular-nums leading-tight whitespace-nowrap">0.75 mL</div>
+              <div id="ephedrine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.300 mg</div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+            <div class="flex items-center justify-between gap-1 tabular-nums">
+              <span class="whitespace-nowrap">0.06 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.15 mL/kg</strong>
+            </div>
+            <div class="truncate">IV · 저혈압(MAP&lt;60) 승압</div>
+          </div>
+        </div>
+
+        <!-- 2% Lidocaine -->
+        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">2% Lidocaine</h3>
+              <span class="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">20 mg/mL</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1 mb-1.5" id="lidocaine-dose-btns"></div>
+            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div id="lidocaine-ml" class="text-lg sm:text-xl font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">0.50 mL</div>
+              <div id="lidocaine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">10.00 mg</div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+            <div class="flex items-center justify-between gap-1 tabular-nums">
+              <span id="lidocaine-range-label" class="whitespace-nowrap">2–4 mpk</span>
+              <strong id="lidocaine-range" class="text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.50–1.00 mL</strong>
+            </div>
+            <div id="lidocaine-note" class="truncate">IV 서서히(30–60초) · 최대 8 mpk</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CPCR Emergency Drugs (2024 RECOVER Guideline) -->
+    <section class="bg-[#FAF0EB] dark:bg-[#2A1C18] rounded-xl border border-[#E5C5B8] dark:border-[#523028] shadow-sm p-2.5 sm:p-3">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+        <div class="flex items-center gap-1.5">
+          <span class="w-1.5 h-4 rounded-full bg-[#A63A2B]"></span>
+          <h2 class="text-sm font-extrabold text-[#8F2F23] dark:text-[#F0A395]">CPCR 소생 약물 (IV/IO)</h2>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F2DDD4] dark:bg-[#4A251D] text-[#8F2F23] dark:text-[#F2B5A7]">2024 RECOVER</span>
+        </div>
+        <span class="hidden sm:inline text-[10px] font-semibold text-[#964336] dark:text-[#DDA094]">
+          고용량 Epinephrine(0.1 mpk) 폐기 · Atropine 초기 1회 권고
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2">
+        <!-- CPCR Epinephrine (Low dose) -->
+        <div class="col-span-2 md:col-span-1 rounded-lg border border-[#E6CBC0] dark:border-[#4D2E26] bg-[#FFFDF9] dark:bg-[#221A16] p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395]">Epinephrine (Low dose)</h3>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2]">0.01 mg/kg</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-center">
+              <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1.5 px-1.5">
+                <div class="text-[10px] font-bold text-[#8F2F23] dark:text-[#F0A395]">10배 희석 (0.1 mg/mL)</div>
+                <div id="cpcr-epi-diluted-ml" class="text-lg font-extrabold text-[#A63A2B] dark:text-[#F09A8B] tabular-nums leading-tight mt-0.5">0.50 mL</div>
+                <div class="text-[9px] text-[#7D6859] dark:text-[#B39F8E] tabular-nums">0.1 mL/kg</div>
+              </div>
+              <div class="rounded-md bg-[#F5EFE6] dark:bg-[#2C231D] border border-[#E3D8C8] dark:border-[#42352C] py-1.5 px-1.5">
+                <div class="text-[10px] font-bold text-[#665244] dark:text-[#D4C4B4]">원액 (1 mg/mL)</div>
+                <div id="cpcr-epi-stock-ml" class="text-lg font-extrabold text-[#3A2C23] dark:text-[#F0E7DC] tabular-nums leading-tight mt-0.5">0.050 mL</div>
+                <div class="text-[9px] text-[#7D6859] dark:text-[#B39F8E] tabular-nums">0.01 mL/kg</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#EFE7DC] dark:border-[#362B23] text-[10px] text-[#7D6859] dark:text-[#B39F8E] space-y-0.5">
+            <div class="flex justify-between tabular-nums">
+              <span>투여량 (IV/IO)</span>
+              <strong id="cpcr-epi-mg" class="text-[#4F3D31] dark:text-[#E5D9CC]">0.050 mg</strong>
+            </div>
+            <div class="text-[10px] leading-snug">3–5분 간격(매 2주기) · 알파-1 혈관수축 목표 (고용량 0.1 mpk 폐기)</div>
+          </div>
+        </div>
+
+        <!-- CPCR Atropine -->
+        <div class="rounded-lg border border-[#E6CBC0] dark:border-[#4D2E26] bg-[#FFFDF9] dark:bg-[#221A16] p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] truncate">Atropine</h3>
+              <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap shrink-0">0.04 mpk</span>
+            </div>
+            <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1.5 px-1.5 text-center">
+              <div class="text-[9.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap truncate">0.5 mg/mL (0.08 mL/kg)</div>
+              <div id="cpcr-atro-ml" class="text-lg sm:text-xl font-extrabold text-[#A63A2B] dark:text-[#F09A8B] tabular-nums leading-tight mt-0.5 whitespace-nowrap">0.40 mL</div>
+              <div id="cpcr-atro-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums whitespace-nowrap">0.200 mg</div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#EFE7DC] dark:border-[#362B23] text-[10px] text-[#7D6859] dark:text-[#B39F8E] leading-snug">
+            <strong>초기 1회 권고</strong> (고미주신경 긴장 연관 시). 반복 투여 지양.
+          </div>
+        </div>
+
+        <!-- CPCR Vasopressin -->
+        <div class="rounded-lg border border-[#E6CBC0] dark:border-[#4D2E26] bg-[#FFFDF9] dark:bg-[#221A16] p-2 sm:p-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <h3 class="text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] truncate">Vasopressin</h3>
+              <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap shrink-0">0.8 U/kg</span>
+            </div>
+            <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1.5 px-1.5 text-center">
+              <div class="text-[9.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap truncate">20 U/mL (0.04 mL/kg)</div>
+              <div id="cpcr-vaso-ml" class="text-lg sm:text-xl font-extrabold text-[#A63A2B] dark:text-[#F09A8B] tabular-nums leading-tight mt-0.5 whitespace-nowrap">0.20 mL</div>
+              <div id="cpcr-vaso-u" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums whitespace-nowrap">4.00 U</div>
+            </div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#EFE7DC] dark:border-[#362B23] text-[10px] text-[#7D6859] dark:text-[#B39F8E] leading-snug">
+            V1 혈관수축 · 산증에서도 효과 유지. 에피네프린 대체 가능.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Compact Heart Rate Reference Section -->
+    <section class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-3">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 rounded-full bg-[#5A7254]"></span>
+          <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">체중별 심박수 가이드</h2>
+        </div>
+        <span id="hr-category-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EFE7DC] dark:bg-[#332922] text-[#4F3D31] dark:text-[#E5D9CC]">
+          소형견 (&lt; 10 kg)
+        </span>
+      </div>
+
+      <!-- 3 Status Cards -->
+      <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+        <div id="card-brady" class="rounded-lg border-2 border-[#C9D6DF] dark:border-[#304250] bg-[#F1F5F8] dark:bg-[#1E272E] p-2 transition flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-[#395B75] dark:text-[#9ABBD4] whitespace-nowrap">서맥</span>
+            <span class="w-2 h-2 rounded-full bg-[#4E7696] shrink-0"></span>
+          </div>
+          <div id="hr-brady-val" class="text-sm sm:text-lg font-extrabold text-[#243E52] dark:text-[#D5E6F2] tabular-nums mt-0.5 whitespace-nowrap">&lt; 80 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
+          <p id="hr-brady-note" class="text-[10px] text-[#4E6D85] dark:text-[#8FB0C9] mt-0.5 truncate">심도·혈압 확인</p>
+        </div>
+
+        <div id="card-normal" class="rounded-lg border-2 border-[#C8D8C4] dark:border-[#324530] bg-[#F1F5EF] dark:bg-[#1E281D] p-2 transition flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-[#3D5E3A] dark:text-[#9DC499] whitespace-nowrap">정상</span>
+            <span class="w-2 h-2 rounded-full bg-[#5A7D56] shrink-0"></span>
+          </div>
+          <div id="hr-normal-val" class="text-sm sm:text-lg font-extrabold text-[#284226] dark:text-[#D7EAD4] tabular-nums mt-0.5 whitespace-nowrap">80–120 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
+          <p id="hr-normal-note" class="text-[10px] text-[#4E6E4B] dark:text-[#94BA90] mt-0.5 truncate">각성 80–160</p>
+        </div>
+
+        <div id="card-tachy" class="rounded-lg border-2 border-[#E6C8BE] dark:border-[#52322A] bg-[#FAF1EE] dark:bg-[#2B1D19] p-2 transition flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-[#963C2E] dark:text-[#E8A295] whitespace-nowrap">빈맥</span>
+            <span class="w-2 h-2 rounded-full bg-[#B4533C] shrink-0"></span>
+          </div>
+          <div id="hr-tachy-val" class="text-sm sm:text-lg font-extrabold text-[#6E261B] dark:text-[#F5D6CF] tabular-nums mt-0.5 whitespace-nowrap">&gt; 160 <span class="text-[10px] sm:text-xs font-semibold">bpm</span></div>
+          <p id="hr-tachy-note" class="text-[10px] text-[#9E4E40] dark:text-[#DDA094] mt-0.5 truncate">통증·저혈량 감별</p>
+        </div>
+      </div>
+
+      <!-- Visual HR Bar -->
+      <div class="mt-2">
+        <div class="relative h-2 rounded-full overflow-hidden flex bg-[#E6DCCE] dark:bg-[#382D25]">
+          <div id="bar-brady" class="bg-[#4E7696] h-full transition-all duration-300" style="width: 32%;"></div>
+          <div id="bar-normal" class="bg-[#5A7D56] h-full transition-all duration-300" style="width: 32%;"></div>
+          <div id="bar-tachy" class="bg-[#B4533C] h-full transition-all duration-300" style="width: 36%;"></div>
+        </div>
+        <div id="hr-marker-wrap" class="relative h-5 mt-0.5 hidden">
+          <div id="hr-marker" class="absolute -translate-x-1/2 flex flex-col items-center transition-all duration-300" style="left: 50%;">
+            <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-b-[5px] border-b-[#4A3222] dark:border-b-[#EFE7DC]"></div>
+            <span id="hr-marker-text" class="text-[10px] font-bold bg-[#4A3222] dark:bg-[#EFE7DC] text-[#FFFDF9] dark:text-[#2C211B] px-1.5 rounded tabular-nums whitespace-nowrap">100 bpm</span>
+          </div>
+        </div>
+        <div class="flex justify-between text-[10px] font-medium text-[#9A8575] tabular-nums mt-0.5">
+          <span>0</span>
+          <span id="tick-brady">80</span>
+          <span id="tick-tachy">160</span>
+          <span>250+ bpm</span>
+        </div>
+      </div>
+
+      <p class="mt-1.5 text-[11px] text-[#7D6859] dark:text-[#B39F8E] leading-snug">
+        <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">참고:</strong>
+        <span id="hr-clinical-note"></span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-3 sm:px-5 pb-4 pt-1 text-center text-[10px] text-[#9A8575] dark:text-[#8F7B6B]">
+    SNU 수의마취학 ETT 가이드 · 2020 AAHA / 2018 AAFP / 2024 RECOVER CPCR 기준 · 최종 투약 및 삽관은 담당 수의사의 판단을 따릅니다.
+  </footer>
+
+  <script>
+    const ETT_DATA = [
+      { id: 3.0, murphy: 4.1, armored: null },
+      { id: 3.5, murphy: 4.8, armored: 5.3 },
+      { id: 4.0, murphy: 5.4, armored: 6.0 },
+      { id: 4.5, murphy: 6.1, armored: 6.7 },
+      { id: 5.0, murphy: 6.7, armored: 7.3 },
+      { id: 5.5, murphy: 7.3, armored: 8.0 },
+      { id: 6.0, murphy: 8.0, armored: 8.6 },
+      { id: 6.5, murphy: 8.7, armored: 9.1 },
+      { id: 7.0, murphy: 9.3, armored: 9.7 },
+      { id: 7.5, murphy: 10.0, armored: 10.2 },
+      { id: 8.0, murphy: 10.7, armored: 10.8 },
+      { id: 8.5, murphy: 11.3, armored: null },
+      { id: 9.0, murphy: 12.0, armored: null },
+      { id: 9.5, murphy: 12.7, armored: null },
+      { id: 10.0, murphy: 13.3, armored: null }
+    ];
+
+    const WEIGHT_PRESETS = {
+      dog: [3, 5, 10, 20, 30],
+      cat: [2.5, 4, 5.5, 7]
+    };
+
+    const LIDOCAINE_PRESETS = {
+      dog: { doses: [1, 2, 4], defaultDose: 2, min: 2, max: 4, label: '2–4 mpk', note: 'IV 서서히(30–60초) · 최대 8 mpk' },
+      cat: { doses: [0.25, 0.5, 1], defaultDose: 0.5, min: 0.25, max: 0.5, label: '0.25–0.5', note: '고양이 독성 민감 · 매우 서서히 IV' }
+    };
+
+    const state = {
+      species: 'dog',
+      weight: 5.0,
+      trachea: 7.6,
+      currentHr: null,
+      atropineDose: 0.02,
+      glycoDose: 0.01,
+      ephedrineDose: 0.06,
+      lidocaineDose: 2,
+      showTable: false,
+      darkMode: false
+    };
+
+    function formatVolNum(val) {
+      if (!Number.isFinite(val) || val <= 0) return '—';
+      if (val < 0.1) return val.toFixed(3);
+      return val.toFixed(2);
+    }
+
+    function formatVol(val) {
+      if (!Number.isFinite(val) || val <= 0) return '—';
+      return formatVolNum(val) + ' mL';
+    }
+
+    function formatRangeMl(minVal, maxVal) {
+      if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) return '—';
+      return `${formatVolNum(minVal)}–${formatVolNum(maxVal)} mL`;
+    }
+
+    function formatMg(val) {
+      if (!Number.isFinite(val) || val <= 0) return '—';
+      if (val < 0.1) return val.toFixed(4) + ' mg';
+      if (val < 1) return val.toFixed(3) + ' mg';
+      return val.toFixed(2) + ' mg';
+    }
+
+    function formatUnit(val) {
+      if (!Number.isFinite(val) || val <= 0) return '—';
+      return val.toFixed(2) + ' U';
+    }
+
+    function formatId(id) {
+      return id.toFixed(1);
+    }
+
+    function findClosestTube(targetOd, key) {
+      const valid = ETT_DATA.filter(row => row[key] !== null);
+      if (!Number.isFinite(targetOd) || targetOd <= 0 || valid.length === 0) {
+        return { down: null, main: null, up: null, outOfRange: null };
+      }
+
+      let bestIdx = 0;
+      let bestDiff = Math.abs(valid[0][key] - targetOd);
+
+      for (let i = 1; i < valid.length; i++) {
+        const diff = Math.abs(valid[i][key] - targetOd);
+        if (diff < bestDiff - 1e-9) {
+          bestDiff = diff;
+          bestIdx = i;
+        }
+      }
+
+      let outOfRange = null;
+      if (targetOd < valid[0][key] - 0.5) outOfRange = '최소 규격보다 작음';
+      else if (targetOd > valid[valid.length - 1][key] + 0.5) outOfRange = '최대 규격 초과';
+
+      return {
+        down: bestIdx > 0 ? valid[bestIdx - 1] : null,
+        main: valid[bestIdx],
+        up: bestIdx < valid.length - 1 ? valid[bestIdx + 1] : null,
+        outOfRange
+      };
+    }
+
+    function getHrProfile(species, weight) {
+      if (species === 'cat') {
+        return {
+          category: '고양이 (Feline)',
+          brady: 100,
+          tachy: 180,
+          bradyText: '< 100 bpm',
+          normalText: '100 – 180 bpm',
+          awakeRange: '각성 평상시: 140–220 bpm',
+          tachyText: '> 180 bpm',
+          clinicalNote: 'AAFP 기준 마취 중 정상 100–180 bpm. 100 미만 시 심박출량 저하 주의(Alpha-2 사용 시 80 미만 주의).'
+        };
+      }
+
+      const w = Number.isFinite(weight) && weight > 0 ? weight : 5.0;
+      if (w < 10) {
+        return {
+          category: '소형견 (< 10 kg)',
+          brady: 80,
+          tachy: 160,
+          bradyText: '< 80 bpm',
+          normalText: '80 – 120 bpm',
+          awakeRange: '각성 평상시: 80–160 bpm',
+          tachyText: '> 160 bpm',
+          clinicalNote: '소형견은 기본 심박수가 높음(AAHA 빈맥 >160–190). 고혈압 동반 서맥(Alpha-2 직후)에는 항콜린제 투여 주의.'
+        };
+      }
+      if (w <= 25) {
+        return {
+          category: '중형견 (10 – 25 kg)',
+          brady: 60,
+          tachy: 150,
+          bradyText: '< 60 bpm',
+          normalText: '60 – 120 bpm',
+          awakeRange: '각성 평상시: 70–120 bpm',
+          tachyText: '> 150 bpm',
+          clinicalNote: '중형견 마취 중 60–100(최대 120) bpm 안정적. 60 미만 + 저혈압(MAP < 60) 시 흡입농도 조절 및 항콜린제 고려.'
+        };
+      }
+      return {
+        category: '대형견 (> 25 kg)',
+        brady: 60,
+        tachy: 140,
+        bradyText: '< 60 bpm',
+        normalText: '60 – 100 bpm',
+        awakeRange: '각성: 60–100 (마취 50–60 허용)',
+        tachyText: '> 140 bpm',
+        clinicalNote: '대형견은 혈압(MAP ≥ 60) 양호 시 50–60 bpm 허용 가능. 50 미만 또는 저혈압 동반 시 적극적 교정 필요.'
+      };
+    }
+
+    function renderTubeSlots(containerId, warnId, res, key, targetOd, accent) {
+      const container = document.getElementById(containerId);
+      const warnEl = document.getElementById(warnId);
+
+      if (res.outOfRange) {
+        warnEl.textContent = res.outOfRange;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
+
+      const mainBg = accent === 'teal'
+        ? 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233] shadow-sm ring-2 ring-[#7C5233]/25'
+        : 'bg-[#523A28] text-[#FFFDF9] border-[#523A28] shadow-sm ring-2 ring-[#523A28]/25';
+
+      const subBg = 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#3A2C23] dark:text-[#F0E7DC] border-[#E3D8C8] dark:border-[#42352C]';
+
+      const slots = [
+        { label: '-1 단계', item: res.down, isMain: false },
+        { label: '★ 권장', item: res.main, isMain: true },
+        { label: '+1 단계', item: res.up, isMain: false }
+      ];
+
+      container.innerHTML = slots.map(slot => {
+        if (!slot.item) {
+          return `
+            <div class="rounded-md border border-dashed border-[#D9CBB8] dark:border-[#4A3B31] bg-[#FFFDF9]/60 dark:bg-[#241D18]/50 py-1.5 px-1 flex flex-col items-center justify-center text-center min-h-[68px]">
+              <span class="text-[10px] font-semibold text-[#9A8575]">${slot.label}</span>
+              <span class="text-xs font-bold text-[#9A8575] mt-0.5">범위 외</span>
+            </div>
+          `;
+        }
+
+        const od = slot.item[key];
+        const diff = od - targetOd;
+        const diffStr = (diff >= 0 ? '+' : '') + diff.toFixed(2);
+
+        return `
+          <div class="rounded-md border py-1.5 px-1 flex flex-col items-center justify-center text-center min-h-[68px] transition ${slot.isMain ? mainBg : subBg}">
+            <span class="text-[10px] font-bold ${slot.isMain ? 'text-white/90' : 'text-[#9A8575]'}">${slot.label}</span>
+            <div class="text-base sm:text-lg font-extrabold tabular-nums leading-tight mt-0.5">ID ${formatId(slot.item.id)}</div>
+            <div class="text-[10px] font-semibold tabular-nums ${slot.isMain ? 'text-white/90' : 'text-[#7D6859] dark:text-[#B39F8E]'}">
+              OD ${od.toFixed(1)}${slot.isMain ? ` (${diffStr})` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderReferenceTable(murphyMain, armoredMain) {
+      const tbody = document.getElementById('ett-table-body');
+      tbody.innerHTML = ETT_DATA.map(row => {
+        const isMurphy = murphyMain && row.id === murphyMain.id;
+        const isArmored = armoredMain && row.id === armoredMain.id;
+        return `
+          <tr class="bg-[#FFFDF9] dark:bg-[#241D18] hover:bg-[#F7F1E8] dark:hover:bg-[#2E251F]">
+            <td class="py-1.5 px-2 font-bold text-[#3A2C23] dark:text-[#EAE0D5]">
+              ${(isMurphy || isArmored) ? '<span class="text-rose-500 mr-1">★</span>' : ''}${formatId(row.id)}
+            </td>
+            <td class="py-1.5 px-2 ${isMurphy ? 'bg-teal-100 dark:bg-teal-900/50 text-[#5C3A21] dark:text-[#E8CBB0] font-extrabold ring-1 ring-inset ring-teal-500' : 'text-[#665244] dark:text-[#D4C4B4]'}">
+              ${row.murphy.toFixed(1)}
+            </td>
+            <td class="py-1.5 px-2 ${isArmored ? 'bg-indigo-100 dark:bg-indigo-900/50 text-[#4A3222] dark:text-[#DEC2A8] font-extrabold ring-1 ring-inset ring-indigo-500' : 'text-[#665244] dark:text-[#D4C4B4]'}">
+              ${row.armored !== null ? row.armored.toFixed(1) : '<span class="text-[#C9B9A8] dark:text-[#5E4D40]">—</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderWeightPresets() {
+      const wrap = document.getElementById('weight-presets');
+      const presets = WEIGHT_PRESETS[state.species];
+      wrap.innerHTML = presets.map(w => {
+        const active = Math.abs(state.weight - w) < 0.01;
+        return `
+          <button type="button" data-weight="${w}"
+            class="weight-preset-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums transition cursor-pointer ${
+              active
+                ? 'bg-[#7C5233] text-[#FFFDF9]'
+                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#7D6859] dark:text-[#C7B5A5] border border-[#E3D8C8] dark:border-[#42352C] hover:border-[#A67C5B]'
+            }">
+            ${w}kg
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLidocaineButtons() {
+      const wrap = document.getElementById('lidocaine-dose-btns');
+      const cfg = LIDOCAINE_PRESETS[state.species];
+      wrap.innerHTML = cfg.doses.map(d => {
+        const active = Math.abs(state.lidocaineDose - d) < 1e-6;
+        return `
+          <button type="button" data-drug="lidocaine" data-dose="${d}"
+            class="lido-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+              active
+                ? 'bg-[#A67022] text-[#FFFDF9] border-[#A67022]'
+                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C] hover:border-[#B59C84]'
+            }">
+            ${d}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDoseButtons() {
+      document.querySelectorAll('.dose-btn').forEach(btn => {
+        const drug = btn.dataset.drug;
+        const dose = parseFloat(btn.dataset.dose);
+        let isActive = false;
+        let activeCls = '';
+
+        if (drug === 'atropine') {
+          isActive = Math.abs(state.atropineDose - dose) < 1e-6;
+          activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+        } else if (drug === 'glyco') {
+          isActive = Math.abs(state.glycoDose - dose) < 1e-6;
+          activeCls = 'bg-[#5C4033] text-[#FFFDF9] border-[#5C4033]';
+        } else if (drug === 'ephedrine') {
+          isActive = Math.abs(state.ephedrineDose - dose) < 1e-6;
+          activeCls = 'bg-[#B4533C] text-[#FFFDF9] border-[#B4533C]';
+        }
+
+        btn.className = `dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+          isActive
+            ? activeCls
+            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C] hover:border-[#B59C84]'
+        }`;
+      });
+      renderLidocaineButtons();
+    }
+
+    function render() {
+      // 1. Species toggle styling
+      const spDog = document.getElementById('sp-dog');
+      const spCat = document.getElementById('sp-cat');
+      const activeSp = 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3B2E25] text-[#6B4423] dark:text-[#E8CBB0] shadow-sm';
+      const inactiveSp = 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594] hover:text-slate-900 dark:hover:text-white';
+      spDog.className = state.species === 'dog' ? activeSp : inactiveSp;
+      spCat.className = state.species === 'cat' ? activeSp : inactiveSp;
+
+      renderWeightPresets();
+      renderDoseButtons();
+
+      // 2. ETT calculation
+      const validTrachea = Number.isFinite(state.trachea) && state.trachea > 0;
+      const targetOd = validTrachea ? state.trachea * 0.8 : NaN;
+
+      document.getElementById('badge-target-od').textContent = validTrachea
+        ? `OD ${targetOd.toFixed(2)} mm`
+        : 'OD —';
+
+      document.getElementById('ett-formula-display').textContent = validTrachea
+        ? `${state.trachea.toFixed(1)} × 0.8 = ${targetOd.toFixed(2)} mm`
+        : '기관 직경 입력 필요';
+
+      const murphyRes = findClosestTube(targetOd, 'murphy');
+      const armoredRes = findClosestTube(targetOd, 'armored');
+
+      renderTubeSlots('murphy-cards', 'murphy-range-warn', murphyRes, 'murphy', targetOd, 'teal');
+      renderTubeSlots('armored-cards', 'armored-range-warn', armoredRes, 'armored', targetOd, 'indigo');
+      renderReferenceTable(murphyRes.main, armoredRes.main);
+
+      // 3. Emergency Drugs calculation
+      const w = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : NaN;
+      document.getElementById('drug-weight-tag').textContent = Number.isFinite(w)
+        ? `기준 체중: ${w.toFixed(1)} kg (${state.species === 'dog' ? '개' : '고양이'})`
+        : '체중 입력 필요';
+
+      // Atropine (0.5 mg/mL)
+      const atroMg = w * state.atropineDose;
+      document.getElementById('atropine-ml').textContent = formatVol(atroMg / 0.5);
+      document.getElementById('atropine-mg').textContent = Number.isFinite(atroMg)
+        ? `${formatMg(atroMg)} (${state.atropineDose} mpk)`
+        : '—';
+      document.getElementById('atropine-range').textContent = Number.isFinite(w)
+        ? formatRangeMl((w * 0.02) / 0.5, (w * 0.04) / 0.5)
+        : '—';
+
+      // Glycopyrrolate (0.2 mg/mL)
+      const glycoMg = w * state.glycoDose;
+      document.getElementById('glyco-ml').textContent = formatVol(glycoMg / 0.2);
+      document.getElementById('glyco-mg').textContent = Number.isFinite(glycoMg)
+        ? `${formatMg(glycoMg)} (${state.glycoDose} mpk)`
+        : '—';
+      document.getElementById('glyco-range').textContent = Number.isFinite(w)
+        ? formatRangeMl((w * 0.005) / 0.2, (w * 0.01) / 0.2)
+        : '—';
+
+      // Ephedrine (0.06 mpk = 0.15 mL/kg => 0.4 mg/mL)
+      const ephMg = w * state.ephedrineDose;
+      document.getElementById('ephedrine-ml').textContent = formatVol(ephMg / 0.4);
+      document.getElementById('ephedrine-mg').textContent = Number.isFinite(ephMg)
+        ? `${formatMg(ephMg)} (${state.ephedrineDose} mpk)`
+        : '—';
+
+      // 2% Lidocaine (20 mg/mL)
+      const lidoCfg = LIDOCAINE_PRESETS[state.species];
+      const lidoMg = w * state.lidocaineDose;
+      document.getElementById('lidocaine-ml').textContent = formatVol(lidoMg / 20);
+      document.getElementById('lidocaine-mg').textContent = Number.isFinite(lidoMg)
+        ? `${formatMg(lidoMg)} (${state.lidocaineDose} mpk)`
+        : '—';
+      document.getElementById('lidocaine-range-label').textContent = lidoCfg.label;
+      document.getElementById('lidocaine-range').textContent = Number.isFinite(w)
+        ? formatRangeMl((w * lidoCfg.min) / 20, (w * lidoCfg.max) / 20)
+        : '—';
+      document.getElementById('lidocaine-note').textContent = lidoCfg.note;
+
+      // 4. CPCR Drugs (2024 RECOVER)
+      // Epinephrine Low Dose: 0.01 mg/kg (1 mg/mL stock = 0.01 mL/kg | 10x diluted 0.1 mg/mL = 0.1 mL/kg)
+      const cpcrEpiMg = w * 0.01;
+      document.getElementById('cpcr-epi-diluted-ml').textContent = formatVol(w * 0.1);
+      document.getElementById('cpcr-epi-stock-ml').textContent = formatVol(w * 0.01);
+      document.getElementById('cpcr-epi-mg').textContent = formatMg(cpcrEpiMg);
+
+      // CPCR Atropine: 0.04 mg/kg (0.5 mg/mL = 0.08 mL/kg)
+      const cpcrAtroMg = w * 0.04;
+      document.getElementById('cpcr-atro-ml').textContent = formatVol(cpcrAtroMg / 0.5);
+      document.getElementById('cpcr-atro-mg').textContent = formatMg(cpcrAtroMg);
+
+      // CPCR Vasopressin: 0.8 U/kg (20 U/mL = 0.04 mL/kg)
+      const cpcrVasoU = w * 0.8;
+      document.getElementById('cpcr-vaso-ml').textContent = formatVol(cpcrVasoU / 20);
+      document.getElementById('cpcr-vaso-u').textContent = formatUnit(cpcrVasoU);
+
+      // 5. Heart Rate Reference
+      const hr = getHrProfile(state.species, w);
+      document.getElementById('hr-category-badge').textContent = hr.category;
+      const unitHtml = ' <span class="text-[10px] sm:text-xs font-semibold">bpm</span>';
+      document.getElementById('hr-brady-val').innerHTML = hr.bradyText.replace(' bpm', unitHtml);
+      document.getElementById('hr-normal-val').innerHTML = hr.normalText.replace(' – ', '–').replace(' bpm', unitHtml);
+      document.getElementById('hr-normal-note').textContent = hr.awakeRange;
+      document.getElementById('hr-tachy-val').innerHTML = hr.tachyText.replace(' bpm', unitHtml);
+      document.getElementById('hr-clinical-note').textContent = hr.clinicalNote;
+
+      const maxScale = 250;
+      const pBrady = (hr.brady / maxScale) * 100;
+      const pNormal = ((hr.tachy - hr.brady) / maxScale) * 100;
+      const pTachy = Math.max(0, 100 - pBrady - pNormal);
+      document.getElementById('bar-brady').style.width = `${pBrady}%`;
+      document.getElementById('bar-normal').style.width = `${pNormal}%`;
+      document.getElementById('bar-tachy').style.width = `${pTachy}%`;
+      document.getElementById('tick-brady').textContent = `${hr.brady}`;
+      document.getElementById('tick-tachy').textContent = `${hr.tachy}`;
+
+      // Current HR live evaluation
+      const badgeEl = document.getElementById('hr-live-badge');
+      const markerWrap = document.getElementById('hr-marker-wrap');
+      const markerEl = document.getElementById('hr-marker');
+      const markerText = document.getElementById('hr-marker-text');
+
+      const cardBrady = document.getElementById('card-brady');
+      const cardNormal = document.getElementById('card-normal');
+      const cardTachy = document.getElementById('card-tachy');
+
+      cardBrady.classList.remove('ring-2', 'ring-blue-500');
+      cardNormal.classList.remove('ring-2', 'ring-emerald-500');
+      cardTachy.classList.remove('ring-2', 'ring-rose-500');
+
+      if (Number.isFinite(state.currentHr) && state.currentHr > 0) {
+        markerWrap.classList.remove('hidden');
+        const clampedPct = Math.min(97, Math.max(3, (state.currentHr / maxScale) * 100));
+        markerEl.style.left = `${clampedPct}%`;
+        markerText.textContent = `${state.currentHr} bpm`;
+
+        if (state.currentHr < hr.brady) {
+          badgeEl.textContent = '서맥 주의';
+          badgeEl.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
+          cardBrady.classList.add('ring-2', 'ring-blue-500');
+        } else if (state.currentHr > hr.tachy) {
+          badgeEl.textContent = '빈맥 주의';
+          badgeEl.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200';
+          cardTachy.classList.add('ring-2', 'ring-rose-500');
+        } else {
+          badgeEl.textContent = '정상';
+          badgeEl.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200';
+          cardNormal.classList.add('ring-2', 'ring-emerald-500');
+        }
+      } else {
+        markerWrap.classList.add('hidden');
+        badgeEl.textContent = '미입력';
+        badgeEl.className = 'text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#665244] dark:text-[#D4C4B4]';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copySummary() {
+      const w = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : NaN;
+      const t = Number.isFinite(state.trachea) && state.trachea > 0 ? state.trachea : NaN;
+      const targetOd = Number.isFinite(t) ? t * 0.8 : NaN;
+      const m = findClosestTube(targetOd, 'murphy');
+      const a = findClosestTube(targetOd, 'armored');
+      const hr = getHrProfile(state.species, w);
+
+      const fmtTube = (res) => {
+        if (!res.main) return '—';
+        const d = res.down ? formatId(res.down.id) : '-';
+        const c = formatId(res.main.id);
+        const u = res.up ? formatId(res.up.id) : '-';
+        return `${c} (${d}/${u})`;
+      };
+
+      const lines = [
+        `[마취 요약] ${state.species === 'dog' ? '개' : '고양이'} ${Number.isFinite(w) ? w.toFixed(1) + 'kg' : '체중 미입력'}${Number.isFinite(t) ? ' (기관 ' + t.toFixed(1) + 'mm)' : ''}`,
+        `ETT: Murphy ${fmtTube(m)} | Armored ${fmtTube(a)}`,
+        `약물: Atropine(${state.atropineDose}mpk) ${formatVol((w * state.atropineDose) / 0.5)} | Glyco(${state.glycoDose}mpk) ${formatVol((w * state.glycoDose) / 0.2)} | Ephedrine(${state.ephedrineDose}mpk) ${formatVol((w * state.ephedrineDose) / 0.4)} | Lido(${state.lidocaineDose}mpk) ${formatVol((w * state.lidocaineDose) / 20)}`,
+        `CPCR: Epi(0.01mpk) 희석 ${formatVol(w * 0.1)} / 원액 ${formatVol(w * 0.01)} | Atropine(0.04mpk) ${formatVol((w * 0.04) / 0.5)} | Vaso(0.8U/kg) ${formatVol((w * 0.8) / 20)}`,
+        `HR: 서맥 ${hr.bradyText} | 정상 ${hr.normalText} | 빈맥 ${hr.tachyText}`
+      ];
+      const text = lines.join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('마취 · CPCR 준비 요약이 복사되었습니다.'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('마취 · CPCR 준비 요약이 복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyTheme(isDark) {
+      state.darkMode = isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      try {
+        localStorage.setItem('vet_anesthesia_dark', isDark ? '1' : '0');
+      } catch (e) {}
+    }
+
+    function setSpecies(sp) {
+      if (state.species !== sp) {
+        state.species = sp;
+        state.lidocaineDose = LIDOCAINE_PRESETS[sp].defaultDose;
+        render();
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('sp-dog').addEventListener('click', () => setSpecies('dog'));
+    document.getElementById('sp-cat').addEventListener('click', () => setSpecies('cat'));
+
+    document.getElementById('input-weight').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      state.weight = Number.isFinite(val) && val > 0 ? val : NaN;
+      render();
+    });
+
+    document.getElementById('input-trachea').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      state.trachea = Number.isFinite(val) && val > 0 ? val : NaN;
+      render();
+    });
+
+    document.getElementById('input-hr').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      state.currentHr = Number.isFinite(val) && val > 0 ? val : null;
+      render();
+    });
+
+    document.getElementById('weight-presets').addEventListener('click', (e) => {
+      const btn = e.target.closest('.weight-preset-btn');
+      if (!btn) return;
+      const w = parseFloat(btn.dataset.weight);
+      state.weight = w;
+      document.getElementById('input-weight').value = w;
+      render();
+    });
+
+    document.querySelectorAll('.dose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const drug = btn.dataset.drug;
+        const dose = parseFloat(btn.dataset.dose);
+        if (drug === 'atropine') state.atropineDose = dose;
+        else if (drug === 'glyco') state.glycoDose = dose;
+        else if (drug === 'ephedrine') state.ephedrineDose = dose;
+        render();
+      });
+    });
+
+    document.getElementById('lidocaine-dose-btns').addEventListener('click', (e) => {
+      const btn = e.target.closest('.lido-btn');
+      if (!btn) return;
+      state.lidocaineDose = parseFloat(btn.dataset.dose);
+      render();
+    });
+
+    document.getElementById('btn-toggle-table').addEventListener('click', () => {
+      state.showTable = !state.showTable;
+      document.getElementById('ett-table-wrap').classList.toggle('hidden', !state.showTable);
+      document.getElementById('icon-chevron').classList.toggle('rotate-180', state.showTable);
+      document.getElementById('label-toggle-table').textContent = state.showTable
+        ? '전체 ETT ID/OD 기준표 접기'
+        : '전체 ETT ID/OD 기준표 펼치기 (SNU 마취학 가이드)';
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', copySummary);
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.species = 'dog';
+      state.weight = 5.0;
+      state.trachea = 7.6;
+      state.currentHr = null;
+      state.atropineDose = 0.02;
+      state.glycoDose = 0.01;
+      state.ephedrineDose = 0.06;
+      state.lidocaineDose = 2;
+      document.getElementById('input-weight').value = '5.0';
+      document.getElementById('input-trachea').value = '7.6';
+      document.getElementById('input-hr').value = '';
+      render();
+      showToast('기본값으로 초기화되었습니다.');
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(!state.darkMode);
+    });
+
+    // PWA App Icon, Dynamic Manifest & Install Prompt Handler
+    let deferredInstallPrompt = null;
+
+    function createAppIconDataUrl(size) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const r = size * 0.22;
+        ctx.fillStyle = '#7C5233';
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle inner ivory border
+        ctx.strokeStyle = 'rgba(255, 253, 249, 0.28)';
+        ctx.lineWidth = size * 0.03;
+        ctx.stroke();
+
+        // Crisp medical check / cross emblem
+        ctx.strokeStyle = '#FFFDF9';
+        ctx.lineWidth = size * 0.1;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.27, size * 0.52);
+        ctx.lineTo(size * 0.43, size * 0.68);
+        ctx.lineTo(size * 0.74, size * 0.35);
+        ctx.stroke();
+        return c.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setupPwaAssets() {
+      try {
+        const icon192 = createAppIconDataUrl(192);
+        const icon512 = createAppIconDataUrl(512);
+        if (icon192) {
+          const appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.href = icon192;
+          document.head.appendChild(appleLink);
+        }
+        const manifestObj = {
+          name: '수의 마취 ETT · 약물 · CPCR 계산기',
+          short_name: '마취계산기',
+          start_url: window.location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#FAF6F0',
+          theme_color: '#7C5233',
+          icons: icon192 ? [
+            { src: icon192, sizes: '192x192', type: 'image/png' },
+            { src: icon512 || icon192, sizes: '512x512', type: 'image/png' }
+          ] : []
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    }
+
+    function setInstallTab(os) {
+      const tabIos = document.getElementById('tab-ios');
+      const tabAnd = document.getElementById('tab-android');
+      const guideIos = document.getElementById('guide-ios');
+      const guideAnd = document.getElementById('guide-android');
+      const activeCls = 'py-1.5 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E8CBB0] shadow-xs';
+      const inactiveCls = 'py-1.5 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]';
+
+      if (os === 'android') {
+        tabAnd.className = activeCls;
+        tabIos.className = inactiveCls;
+        guideAnd.classList.remove('hidden');
+        guideIos.classList.add('hidden');
+      } else {
+        tabIos.className = activeCls;
+        tabAnd.className = inactiveCls;
+        guideIos.classList.remove('hidden');
+        guideAnd.classList.add('hidden');
+      }
+    }
+
+    function openInstallModal() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      setInstallTab(isAndroid ? 'android' : 'ios');
+      document.getElementById('native-install-box').classList.toggle('hidden', !deferredInstallPrompt);
+      const modal = document.getElementById('install-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInstallModal() {
+      const modal = document.getElementById('install-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('native-install-box').classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      closeInstallModal();
+      document.getElementById('btn-install').classList.add('hidden');
+      showToast('홈 화면에 앱이 설치되었습니다.');
+    });
+
+    document.getElementById('btn-install').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            showToast('홈 화면에 앱을 추가하고 있습니다.');
+            return;
+          }
+        } catch (err) {}
+      }
+      openInstallModal();
+    });
+
+    document.getElementById('btn-native-install').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        closeInstallModal();
+      } catch (err) {}
+    });
+
+    document.getElementById('btn-close-install').addEventListener('click', closeInstallModal);
+    document.getElementById('install-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'install-modal') closeInstallModal();
+    });
+    document.getElementById('tab-ios').addEventListener('click', () => setInstallTab('ios'));
+    document.getElementById('tab-android').addEventListener('click', () => setInstallTab('android'));
+
+    (function init() {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        document.getElementById('btn-install').classList.add('hidden');
+      }
+      let savedDark = false;
+      try {
+        savedDark = localStorage.getItem('vet_anesthesia_dark') === '1';
+      } catch (e) {}
+      applyTheme(savedDark);
+      render();
+    })();
+  </script>
+</body>
+</html>
