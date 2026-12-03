@@ -14,55 +14,48 @@
   <title>수의 마취 계산기</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <!-- PWA Install Guide Modal -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-    <div class="w-full max-w-md rounded-2xl bg-[#FFFDF9] dark:bg-[#241D18] border border-[#E6DCCE] dark:border-[#3D3129] shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-[#EFE7DC] dark:border-[#362B23] bg-[#F7F1E8] dark:bg-[#2B231D]">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-[#7C5233] text-[#FFFDF9] flex items-center justify-center">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-            </svg>
-          </span>
-          <h3 id="install-modal-title" class="text-sm font-extrabold text-[#2C211B] dark:text-[#F5EFE6]">홈 화면에 웹앱으로 저장</h3>
-        </div>
-        <button id="btn-close-install" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center text-[#7D6859] hover:bg-[#EFE7DC] dark:hover:bg-[#3B2F27] cursor-pointer" aria-label="닫기">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+  <!-- PWA Install Guide Modal (Minimal) -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C211B]/35 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="w-full max-w-md rounded-3xl bg-[#FFFDF9] dark:bg-[#221B16] border border-[#EAE0D3] dark:border-[#3A2E26] shadow-[0_20px_50px_rgba(44,33,27,0.16)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 pt-4 pb-2.5">
+        <h3 id="install-modal-title" class="text-[15px] font-extrabold tracking-tight text-[#2C211B] dark:text-[#F5EFE6]">홈 화면에 웹앱으로 저장</h3>
+        <button id="btn-close-install" type="button" class="one-shot-btn w-8 h-8 rounded-full bg-[#F2EAE0] dark:bg-[#2F2620] flex items-center justify-center text-[#7D6859] dark:text-[#C7B5A5] cursor-pointer" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="p-4 space-y-3">
+      <div class="px-5 pb-5 space-y-3">
         <!-- Native One-Tap Install Area (shown when beforeinstallprompt is ready on Android/Desktop Chrome) -->
-        <div id="native-install-box" class="hidden rounded-xl bg-[#F3EAE0] dark:bg-[#38291F] border border-[#DECBB7] dark:border-[#523C2D] p-3 text-center space-y-2">
-          <p class="text-xs font-semibold text-[#5C3A21] dark:text-[#E8CBB0]">이 기기에서는 버튼 한 번으로 바로 설치할 수 있습니다.</p>
-          <button id="btn-native-install" type="button" class="w-full py-2 rounded-lg text-xs font-extrabold bg-[#7C5233] hover:bg-[#664228] text-[#FFFDF9] transition cursor-pointer">
+        <div id="native-install-box" class="hidden rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D] p-3 text-center space-y-2">
+          <p class="text-xs font-semibold text-[#4A3222] dark:text-[#E8CBB0]">이 기기에서는 버튼 한 번으로 바로 설치할 수 있습니다.</p>
+          <button id="btn-native-install" type="button" class="one-shot-btn w-full py-2.5 rounded-full text-xs font-bold bg-[#7C5233] text-[#FFFDF9] transition cursor-pointer">
             지금 홈 화면에 앱 설치하기
           </button>
         </div>
 
         <!-- OS Tabs -->
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#EFE7DC] dark:bg-[#332922]">
-          <button id="tab-ios" type="button" class="py-1.5 rounded-md text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E8CBB0] shadow-xs">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#F2EAE0] dark:bg-[#2C231D]">
+          <button id="tab-ios" type="button" class="py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3F3127] text-[#7C5233] dark:text-[#E8CBB0]">
             iPhone (Safari)
           </button>
-          <button id="tab-android" type="button" class="py-1.5 rounded-md text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]">
+          <button id="tab-android" type="button" class="py-1.5 rounded-full text-xs font-bold transition cursor-pointer text-[#7D6859] dark:text-[#A89585]">
             Android (Chrome/삼성)
           </button>
         </div>
 
         <!-- iOS Steps -->
         <div id="guide-ios" class="space-y-2 text-xs text-[#4F3D31] dark:text-[#E5D9CC]">
-          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+          <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D]">
             <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
             <p class="leading-relaxed"><strong>Safari</strong> 브라우저에서 이 페이지를 연 뒤, 하단 중앙의 <strong>공유 버튼(□↑)</strong>을 누릅니다.</p>
           </div>
-          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+          <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D]">
             <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
             <p class="leading-relaxed">메뉴를 아래로 내려 <strong>‘홈 화면에 추가’</strong>를 선택합니다.</p>
           </div>
-          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+          <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D]">
             <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
             <p class="leading-relaxed">우측 상단 <strong>‘추가’</strong>를 누르면 홈 화면에 앱 아이콘이 생성되어 전체화면으로 실행됩니다.</p>
           </div>
@@ -70,21 +63,21 @@
 
         <!-- Android Steps -->
         <div id="guide-android" class="hidden space-y-2 text-xs text-[#4F3D31] dark:text-[#E5D9CC]">
-          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+          <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D]">
             <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
             <p class="leading-relaxed"><strong>Chrome</strong>(우측 상단 <strong>⋮</strong>) 또는 <strong>삼성 인터넷</strong>(하단 <strong>≡</strong>) 메뉴를 엽니다.</p>
           </div>
-          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+          <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D]">
             <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
             <p class="leading-relaxed"><strong>‘홈 화면에 추가’</strong> 또는 <strong>‘앱 설치’</strong>를 선택합니다.</p>
           </div>
-          <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F7F1E8] dark:bg-[#2C231D]">
+          <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D]">
             <span class="w-5 h-5 rounded-full bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
             <p class="leading-relaxed"><strong>‘설치 / 추가’</strong>를 누르면 홈 화면에서 일반 앱처럼 바로 실행할 수 있습니다.</p>
           </div>
         </div>
 
-        <p class="text-[11px] text-[#7D6859] dark:text-[#B39F8E] bg-[#FAF0EB] dark:bg-[#2A1C18] border border-[#E5C5B8] dark:border-[#523028] rounded-lg px-2.5 py-2 leading-snug">
+        <p class="text-[11px] text-[#7D6859] dark:text-[#B39F8E] bg-[#FAF0EB] dark:bg-[#2A1C18] rounded-2xl px-3 py-2.5 leading-snug">
           <strong>팁:</strong> 카카오톡 안에서 링크를 열었다면 먼저 우측 하단(또는 상단) 메뉴에서 <strong>‘다른 브라우저로 열기(Safari / Chrome)’</strong>를 눌러주세요.
         </p>
       </div>
@@ -253,89 +246,67 @@
     <div id="custom-scrollbar-thumb"></div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-[60] hidden items-center gap-2 rounded-lg bg-[#4A3222] dark:bg-[#8C5A3C] text-[#FFFDF9] px-3.5 py-2.5 text-xs font-semibold shadow-lg transition-all">
-    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span id="toast-msg">클립보드에 복사되었습니다.</span>
-  </div>
-
-  <!-- Summary Popup Modal -->
-  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
-    <div class="w-full max-w-md rounded-2xl bg-[#FFFDF9] dark:bg-[#241D18] border border-[#E6DCCE] dark:border-[#3D3129] shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-[#EFE7DC] dark:border-[#362B23] bg-[#F7F1E8] dark:bg-[#2B231D]">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-[#7C5233] text-[#FFFDF9] flex items-center justify-center">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </span>
-          <h3 id="summary-modal-title" class="text-sm font-extrabold text-[#2C211B] dark:text-[#F5EFE6]">마취 준비 요약</h3>
-        </div>
-        <button id="btn-summary-x" type="button" class="w-7 h-7 rounded-lg flex items-center justify-center text-[#7D6859] hover:bg-[#EFE7DC] dark:hover:bg-[#3B2F27] cursor-pointer" aria-label="닫기">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+  <!-- Summary Popup Modal (Minimal) -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C211B]/35 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
+    <div class="w-full max-w-md rounded-3xl bg-[#FFFDF9] dark:bg-[#221B16] border border-[#EAE0D3] dark:border-[#3A2E26] shadow-[0_20px_50px_rgba(44,33,27,0.16)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 pt-4 pb-2.5">
+        <h3 id="summary-modal-title" class="text-[15px] font-extrabold tracking-tight text-[#2C211B] dark:text-[#F5EFE6]">마취 준비 요약</h3>
+        <button id="btn-summary-x" type="button" class="one-shot-btn w-8 h-8 rounded-full bg-[#F2EAE0] dark:bg-[#2F2620] flex items-center justify-center text-[#7D6859] dark:text-[#C7B5A5] cursor-pointer" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="p-4">
-        <pre id="summary-text" class="whitespace-pre-wrap break-words font-sans text-xs sm:text-[13px] leading-relaxed text-[#2C211B] dark:text-[#F5EFE6] bg-[#F7F1E8] dark:bg-[#1E1814] border border-[#E6DCCE] dark:border-[#3D3129] rounded-xl p-3.5 max-h-[60vh] overflow-y-auto select-text tabular-nums"></pre>
+      <div class="px-5 pb-4">
+        <pre id="summary-text" class="whitespace-pre-wrap break-words font-sans text-xs sm:text-[13px] leading-relaxed text-[#2C211B] dark:text-[#F5EFE6] bg-[#F6F0E8] dark:bg-[#1A1512] rounded-2xl p-4 max-h-[58vh] overflow-y-auto select-text tabular-nums"></pre>
       </div>
 
-      <div class="grid grid-cols-3 gap-2 px-4 pb-4">
-        <button id="btn-summary-copy" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#7C5233] dark:bg-[#8C5A3C] text-[#FFFDF9] transition cursor-pointer">
+      <div class="grid grid-cols-3 gap-2 px-5 pb-5">
+        <button id="btn-summary-copy" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-bold bg-[#7C5233] dark:bg-[#8C5A3C] text-[#FFFDF9] transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
           </svg>
           <span>복사</span>
         </button>
-        <button id="btn-summary-share" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#F3EAE0] text-[#6B4423] dark:bg-[#38291F] dark:text-[#E6C7A8] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer">
+        <button id="btn-summary-share" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-bold bg-[#F2EAE0] text-[#4A3222] dark:bg-[#332922] dark:text-[#E6C7A8] transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
           <span>공유</span>
         </button>
-        <button id="btn-summary-close" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#EFE7DC] text-[#4F3D31] dark:bg-[#332922] dark:text-[#D9CBBE] transition cursor-pointer">
+        <button id="btn-summary-close" type="button" class="one-shot-btn inline-flex items-center justify-center py-2.5 rounded-full text-xs font-bold bg-[#F6F0E8] text-[#7D6859] dark:bg-[#2B231D] dark:text-[#B8A594] transition cursor-pointer">
           <span>닫기</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Settings Popup Modal -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-    <div class="w-full max-w-sm rounded-2xl bg-[#FFFDF9] dark:bg-[#241D18] border border-[#E6DCCE] dark:border-[#3D3129] shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-[#EFE7DC] dark:border-[#362B23] bg-[#F7F1E8] dark:bg-[#2B231D]">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-[#7C5233] text-[#FFFDF9] flex items-center justify-center">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </span>
-          <h3 id="settings-modal-title" class="text-sm font-extrabold text-[#2C211B] dark:text-[#F5EFE6]">설정</h3>
-        </div>
-        <button id="btn-settings-x" type="button" class="one-shot-btn w-7 h-7 rounded-lg flex items-center justify-center text-[#7D6859] cursor-pointer" aria-label="닫기">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+  <!-- Settings Popup Modal (Minimal) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C211B]/35 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="w-full max-w-sm rounded-3xl bg-[#FFFDF9] dark:bg-[#221B16] border border-[#EAE0D3] dark:border-[#3A2E26] shadow-[0_20px_50px_rgba(44,33,27,0.16)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 pt-4 pb-2.5">
+        <h3 id="settings-modal-title" class="text-[15px] font-extrabold tracking-tight text-[#2C211B] dark:text-[#F5EFE6]">설정</h3>
+        <button id="btn-settings-x" type="button" class="one-shot-btn w-8 h-8 rounded-full bg-[#F2EAE0] dark:bg-[#2F2620] flex items-center justify-center text-[#7D6859] dark:text-[#C7B5A5] cursor-pointer" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="p-4 space-y-3.5">
+      <div class="px-5 pb-4 space-y-4">
         <!-- Theme Toggle -->
         <div class="space-y-1.5">
-          <div class="text-xs font-bold text-[#6B5647] dark:text-[#C7B5A5]">화면 테마</div>
-          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#EFE7DC] dark:bg-[#332922]">
-            <button id="btn-theme-light" type="button" class="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+          <div class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E] px-0.5">화면 테마</div>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#F2EAE0] dark:bg-[#2C231D]">
+            <button id="btn-theme-light" type="button" class="inline-flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
               <span>라이트</span>
             </button>
-            <button id="btn-theme-dark" type="button" class="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+            <button id="btn-theme-dark" type="button" class="inline-flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold transition cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
@@ -346,99 +317,96 @@
 
         <!-- Font Size Control -->
         <div class="space-y-1.5">
-          <div class="text-xs font-bold text-[#6B5647] dark:text-[#C7B5A5]">글씨 크기</div>
-          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#EFE7DC] dark:bg-[#332922]">
-            <button type="button" data-font-size="sm" class="font-size-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer">작게</button>
-            <button type="button" data-font-size="md" class="font-size-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer">보통</button>
-            <button type="button" data-font-size="lg" class="font-size-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer">크게</button>
+          <div class="text-[11px] font-bold text-[#7D6859] dark:text-[#B39F8E] px-0.5">글씨 크기</div>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-[#F2EAE0] dark:bg-[#2C231D]">
+            <button type="button" data-font-size="sm" class="font-size-btn py-2 rounded-full text-xs font-bold transition cursor-pointer">작게</button>
+            <button type="button" data-font-size="md" class="font-size-btn py-2 rounded-full text-xs font-bold transition cursor-pointer">보통</button>
+            <button type="button" data-font-size="lg" class="font-size-btn py-2 rounded-full text-xs font-bold transition cursor-pointer">크게</button>
           </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="space-y-2 pt-1 border-t border-[#EFE7DC] dark:border-[#362B23]">
-          <button id="btn-install" type="button" class="one-shot-btn w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#7C5233] dark:bg-[#8C5A3C] text-[#FFFDF9] transition cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        <div class="space-y-2 pt-2 border-t border-[#EFE7DC] dark:border-[#332922]">
+          <button id="btn-install" type="button" class="one-shot-btn w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-bold bg-[#7C5233] dark:bg-[#8C5A3C] text-[#FFFDF9] transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
             </svg>
             <span>앱 저장 (홈 화면에 추가)</span>
           </button>
-          <button id="btn-reset" type="button" class="one-shot-btn w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#F3EAE0] text-[#6B4423] dark:bg-[#38291F] dark:text-[#E6C7A8] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer">
+          <button id="btn-reset" type="button" class="one-shot-btn w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-bold bg-[#F2EAE0] text-[#4A3222] dark:bg-[#332922] dark:text-[#E6C7A8] transition cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span>입력값 초기화</span>
           </button>
+          <button id="btn-settings-close" type="button" class="one-shot-btn w-full inline-flex items-center justify-center py-2.5 rounded-full text-xs font-bold bg-[#F6F0E8] text-[#7D6859] dark:bg-[#2B231D] dark:text-[#B8A594] transition cursor-pointer">
+            닫기
+          </button>
         </div>
-      </div>
-
-      <div class="px-4 pb-4">
-        <button id="btn-settings-close" type="button" class="one-shot-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl text-xs font-bold bg-[#EFE7DC] text-[#4F3D31] dark:bg-[#332922] dark:text-[#D9CBBE] transition cursor-pointer">
-          닫기
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- Drug Help Modal -->
-  <div id="drug-help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="drug-help-title">
-    <div class="w-full max-w-md rounded-2xl bg-[#FFFDF9] dark:bg-[#241D18] border border-[#E6DCCE] dark:border-[#3D3129] shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-[#EFE7DC] dark:border-[#362B23] bg-[#F7F1E8] dark:bg-[#2B231D]">
+  <!-- Drug Help Modal (Minimal) -->
+  <div id="drug-help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2C211B]/35 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="drug-help-title">
+    <div class="w-full max-w-md rounded-3xl bg-[#FFFDF9] dark:bg-[#221B16] border border-[#EAE0D3] dark:border-[#3A2E26] shadow-[0_20px_50px_rgba(44,33,27,0.16)] overflow-hidden">
+      <div class="flex items-center justify-between px-5 pt-4 pb-2.5">
         <div class="min-w-0 pr-2">
-          <div id="drug-help-category" class="text-[10px] font-bold text-[#7C5233] dark:text-[#E6C7A8] truncate"></div>
-          <h3 id="drug-help-title" class="text-sm font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">약물 정보</h3>
+          <div id="drug-help-category" class="text-[10.5px] font-bold text-[#7C5233] dark:text-[#E6C7A8] truncate"></div>
+          <h3 id="drug-help-title" class="text-[15px] font-extrabold tracking-tight text-[#2C211B] dark:text-[#F5EFE6] truncate">약물 정보</h3>
         </div>
-        <button id="btn-drug-help-x" type="button" class="one-shot-btn w-7 h-7 rounded-lg flex items-center justify-center text-[#7D6859] shrink-0 cursor-pointer" aria-label="닫기">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <button id="btn-drug-help-x" type="button" class="one-shot-btn w-8 h-8 rounded-full bg-[#F2EAE0] dark:bg-[#2F2620] flex items-center justify-center text-[#7D6859] dark:text-[#C7B5A5] shrink-0 cursor-pointer" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <div class="p-4 space-y-2.5 max-h-[68vh] overflow-y-auto text-xs">
+      <div class="px-5 pb-4 space-y-2.5 max-h-[66vh] overflow-y-auto text-xs">
         <div class="grid grid-cols-2 gap-2">
-          <div class="rounded-lg bg-[#F7F1E8] dark:bg-[#2B231D] border border-[#E6DCCE] dark:border-[#3D3129] px-2.5 py-1.5">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D] px-3 py-2">
             <div class="text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E]">제형 농도</div>
             <div id="drug-help-conc" class="font-bold text-[#2C211B] dark:text-[#F5EFE6] mt-0.5 tabular-nums"></div>
           </div>
-          <div class="rounded-lg bg-[#F7F1E8] dark:bg-[#2B231D] border border-[#E6DCCE] dark:border-[#3D3129] px-2.5 py-1.5">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D] px-3 py-2">
             <div class="text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E]">투여 경로</div>
             <div id="drug-help-route" class="font-bold text-[#2C211B] dark:text-[#F5EFE6] mt-0.5"></div>
           </div>
         </div>
 
-        <div class="rounded-lg bg-[#F5EFE6] dark:bg-[#2C231D] border border-[#E6DCCE] dark:border-[#3D3129] p-2.5 space-y-1">
+        <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2B231D] p-3 space-y-1.5">
           <div class="flex items-start justify-between gap-2">
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#EFE3D4] dark:bg-[#3D2C20] text-[#6B4423] dark:text-[#E6C7A8] shrink-0">개</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EAE0D3] dark:bg-[#3D2C20] text-[#4A3222] dark:text-[#E6C7A8] shrink-0">개</span>
             <span id="drug-help-dog-dose" class="text-[11px] font-semibold text-[#2C211B] dark:text-[#F5EFE6] text-right leading-snug"></span>
           </div>
-          <div class="flex items-start justify-between gap-2 pt-1 border-t border-[#E6DCCE] dark:border-[#3A2E26]">
-            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#EFE3D4] dark:bg-[#3D2C20] text-[#6B4423] dark:text-[#E6C7A8] shrink-0">고양이</span>
+          <div class="flex items-start justify-between gap-2 pt-1.5 border-t border-[#E6DCCE]/70 dark:border-[#3A2E26]">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EAE0D3] dark:bg-[#3D2C20] text-[#4A3222] dark:text-[#E6C7A8] shrink-0">고양이</span>
             <span id="drug-help-cat-dose" class="text-[11px] font-semibold text-[#2C211B] dark:text-[#F5EFE6] text-right leading-snug"></span>
           </div>
         </div>
 
-        <div class="space-y-2">
-          <div>
-            <div class="text-[11px] font-extrabold text-[#6B4423] dark:text-[#E6C7A8] mb-0.5">기전</div>
+        <div class="space-y-2.5 pt-0.5">
+          <div class="px-0.5">
+            <div class="text-[11px] font-extrabold text-[#7C5233] dark:text-[#E6C7A8] mb-0.5">기전</div>
             <p id="drug-help-mechanism" class="text-[#3A2C23] dark:text-[#EAE0D5] leading-relaxed"></p>
           </div>
-          <div>
-            <div class="text-[11px] font-extrabold text-[#6B4423] dark:text-[#E6C7A8] mb-0.5">적응증</div>
+          <div class="px-0.5">
+            <div class="text-[11px] font-extrabold text-[#7C5233] dark:text-[#E6C7A8] mb-0.5">적응증</div>
             <p id="drug-help-indication" class="text-[#3A2C23] dark:text-[#EAE0D5] leading-relaxed"></p>
           </div>
-          <div class="rounded-lg bg-[#FAF0EB] dark:bg-[#2A1C18] border border-[#E5C5B8] dark:border-[#523028] p-2.5">
+          <div class="rounded-2xl bg-[#FAF0EB] dark:bg-[#2A1C18] p-3">
             <div class="text-[11px] font-extrabold text-[#8F2F23] dark:text-[#F0A395] mb-0.5">주의사항</div>
             <p id="drug-help-caution" class="text-[#5C241C] dark:text-[#F2C7BE] leading-relaxed"></p>
           </div>
-          <div class="rounded-lg bg-[#F1F5EF] dark:bg-[#1E281D] border border-[#C8D8C4] dark:border-[#324530] px-2.5 py-2 flex items-start justify-between gap-2">
+          <div class="rounded-2xl bg-[#F1F5EF] dark:bg-[#1E281D] px-3 py-2.5 flex items-start justify-between gap-2">
             <span class="text-[11px] font-extrabold text-[#3D5E3A] dark:text-[#9DC499] shrink-0">길항제</span>
             <span id="drug-help-reversal" class="text-[11px] font-semibold text-[#284226] dark:text-[#D7EAD4] text-right leading-snug"></span>
           </div>
         </div>
       </div>
 
-      <div class="px-4 pb-4">
-        <button id="btn-drug-help-close" type="button" class="one-shot-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl text-xs font-bold bg-[#EFE7DC] text-[#4F3D31] dark:bg-[#332922] dark:text-[#D9CBBE] transition cursor-pointer">
+      <div class="px-5 pb-5">
+        <button id="btn-drug-help-close" type="button" class="one-shot-btn w-full inline-flex items-center justify-center py-2.5 rounded-full text-xs font-bold bg-[#F2EAE0] text-[#4A3222] dark:bg-[#332922] dark:text-[#D9CBBE] transition cursor-pointer">
           닫기
         </button>
       </div>
@@ -752,7 +720,7 @@
 
         <div class="grid grid-cols-2 gap-1.5">
           <!-- Cefazolin -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Cefazolin</h3>
@@ -765,7 +733,7 @@
                 <button type="button" data-premed-drug="cefazolin" data-dose="25" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">25</button>
                 <button type="button" data-premed-drug="cefazolin" data-dose="30" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">30</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="premed-cefazolin-ml" class="text-base sm:text-lg font-extrabold text-[#395B75] dark:text-[#9ABBD4] tabular-nums leading-tight whitespace-nowrap">0.63 mL</div>
                 <div id="premed-cefazolin-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">125.00 mg (25 mg/kg)</div>
               </div>
@@ -777,7 +745,7 @@
           </div>
 
           <!-- AMC -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">AMC</h3>
@@ -791,7 +759,7 @@
                 <button type="button" data-premed-drug="amc" data-dose="15" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">15</button>
                 <button type="button" data-premed-drug="amc" data-dose="18" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">18</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="premed-amc-ml" class="text-base sm:text-lg font-extrabold text-[#395B75] dark:text-[#9ABBD4] tabular-nums leading-tight whitespace-nowrap">0.31 mL</div>
                 <div id="premed-amc-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">62.50 mg (12.5 mg/kg)</div>
               </div>
@@ -816,7 +784,7 @@
 
         <div class="grid grid-cols-2 gap-1.5">
           <!-- Maropitant -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Maropitant</h3>
@@ -825,7 +793,7 @@
                   <button type="button" data-drug-help="maropitant" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Maropitant 약물 정보">?</button>
                 </div>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-2 px-2 text-center">
                 <div id="premed-maropitant-ml" class="text-base sm:text-lg font-extrabold text-[#3D5E3A] dark:text-[#9DC499] tabular-nums leading-tight whitespace-nowrap">0.50 mL</div>
                 <div id="premed-maropitant-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">5.00 mg (1 mg/kg)</div>
               </div>
@@ -837,7 +805,7 @@
           </div>
 
           <!-- Atropine (Premed SC) -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Atropine</h3>
@@ -846,7 +814,7 @@
                   <button type="button" data-drug-help="atropine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Atropine 약물 정보">?</button>
                 </div>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-2 px-2 text-center">
                 <div id="premed-atropine-ml" class="text-base sm:text-lg font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">0.20 mL</div>
                 <div id="premed-atropine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.100 mg (0.02 mg/kg)</div>
               </div>
@@ -871,7 +839,7 @@
 
         <div class="grid grid-cols-2 gap-1.5">
           <!-- Propofol -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Propofol</h3>
@@ -881,7 +849,7 @@
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1 mb-1" id="propofol-dose-btns"></div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="premed-propofol-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">2.50 mL</div>
                 <div id="premed-propofol-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">25.00 mg (5 mg/kg)</div>
               </div>
@@ -893,7 +861,7 @@
           </div>
 
           <!-- Ketamine -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Ketamine</h3>
@@ -907,7 +875,7 @@
                 <button type="button" data-premed-drug="ketamine" data-dose="3" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">3</button>
                 <button type="button" data-premed-drug="ketamine" data-dose="5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">5</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="premed-ketamine-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">0.30 mL</div>
                 <div id="premed-ketamine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">15.00 mg (3 mg/kg)</div>
               </div>
@@ -937,7 +905,7 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-1.5">
         <!-- Atropine -->
-        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+        <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Atropine</h3>
@@ -951,7 +919,7 @@
               <button type="button" data-drug="atropine" data-dose="0.03" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.03</button>
               <button type="button" data-drug="atropine" data-dose="0.04" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.04</button>
             </div>
-            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+            <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
               <div id="atropine-ml" class="text-base sm:text-lg font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">0.20 mL</div>
               <div id="atropine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.100 mg</div>
             </div>
@@ -966,7 +934,7 @@
         </div>
 
         <!-- Glycopyrrolate -->
-        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+        <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Glycopyrrolate</h3>
@@ -979,7 +947,7 @@
               <button type="button" data-drug="glyco" data-dose="0.005" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.005</button>
               <button type="button" data-drug="glyco" data-dose="0.01" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.01</button>
             </div>
-            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+            <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
               <div id="glyco-ml" class="text-base sm:text-lg font-extrabold text-[#5C4033] dark:text-[#D5B295] tabular-nums leading-tight whitespace-nowrap">0.25 mL</div>
               <div id="glyco-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.050 mg</div>
             </div>
@@ -994,7 +962,7 @@
         </div>
 
         <!-- Ephedrine -->
-        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+        <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Ephedrine</h3>
@@ -1008,7 +976,7 @@
               <button type="button" data-drug="ephedrine" data-dose="0.1" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.10</button>
               <button type="button" data-drug="ephedrine" data-dose="0.2" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.20</button>
             </div>
-            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+            <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
               <div id="ephedrine-ml" class="text-base sm:text-lg font-extrabold text-[#B4533C] dark:text-[#E8927C] tabular-nums leading-tight whitespace-nowrap">0.75 mL</div>
               <div id="ephedrine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.300 mg</div>
             </div>
@@ -1023,7 +991,7 @@
         </div>
 
         <!-- 2% Lidocaine -->
-        <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+        <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">2% Lidocaine</h3>
@@ -1033,7 +1001,7 @@
               </div>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1" id="lidocaine-dose-btns"></div>
-            <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+            <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
               <div id="lidocaine-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">0.50 mL</div>
               <div id="lidocaine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">10.00 mg</div>
             </div>
@@ -1189,7 +1157,7 @@
         <!-- 3 CRI Drug Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
           <!-- Dobutamine (50 mg/mL) -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dobutamine</h3>
@@ -1199,7 +1167,7 @@
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1 mb-1" id="cri-dobutamine-btns"></div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="cri-dobutamine-ml" class="text-base font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">1.50 mL</div>
                 <div id="cri-dobutamine-mg" class="text-[9.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">75.00 mg (5 µg/kg/m)</div>
               </div>
@@ -1208,7 +1176,7 @@
           </div>
 
           <!-- Dopamine (40 mg/mL) -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dopamine</h3>
@@ -1222,7 +1190,7 @@
                 <button type="button" data-cri-drug="dopamine" data-dose="10" class="cri-dose-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums">10</button>
                 <button type="button" data-cri-drug="dopamine" data-dose="15" class="cri-dose-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums">15</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="cri-dopamine-ml" class="text-base font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">1.88 mL</div>
                 <div id="cri-dopamine-mg" class="text-[9.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">75.00 mg (5 µg/kg/m)</div>
               </div>
@@ -1231,7 +1199,7 @@
           </div>
 
           <!-- Norepinephrine (2 mg/mL) -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Norepinephrine</h3>
@@ -1246,7 +1214,7 @@
                 <button type="button" data-cri-drug="norepi" data-dose="1" class="cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums">1</button>
                 <button type="button" data-cri-drug="norepi" data-dose="2" class="cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums">2</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="cri-norepi-ml" class="text-base font-extrabold text-[#8F2F23] dark:text-[#F0A395] tabular-nums leading-tight whitespace-nowrap">0.75 mL</div>
                 <div id="cri-norepi-mg" class="text-[9.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">1.50 mg (0.1 µg/kg/m)</div>
               </div>
@@ -1272,7 +1240,7 @@
 
         <div class="grid grid-cols-2 gap-1.5">
           <!-- Butorphanol -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Butorphanol</h3>
@@ -1285,7 +1253,7 @@
                 <button type="button" data-premed-drug="butorphanol" data-dose="0.1" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.1</button>
                 <button type="button" data-premed-drug="butorphanol" data-dose="0.2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.2</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="premed-butorphanol-ml" class="text-base sm:text-lg font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">1.00 mL</div>
                 <div id="premed-butorphanol-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">1.00 mg (0.2 mg/kg)</div>
               </div>
@@ -1297,7 +1265,7 @@
           </div>
 
           <!-- Midazolam -->
-          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Midazolam</h3>
@@ -1310,7 +1278,7 @@
                 <button type="button" data-premed-drug="midazolam" data-dose="0.1" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.1</button>
                 <button type="button" data-premed-drug="midazolam" data-dose="0.2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.2</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2 text-center">
                 <div id="premed-midazolam-ml" class="text-base sm:text-lg font-extrabold text-[#5C4033] dark:text-[#D5B295] tabular-nums leading-tight whitespace-nowrap">1.00 mL</div>
                 <div id="premed-midazolam-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">1.00 mg (0.2 mg/kg)</div>
               </div>
@@ -1322,7 +1290,7 @@
           </div>
 
           <!-- Xylazine -->
-          <div class="col-span-2 rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+          <div class="col-span-2 rounded-2xl bg-[#F6F0E8] dark:bg-[#2A221C] p-2 sm:p-2.5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <div class="flex items-baseline gap-1.5 min-w-0">
@@ -1339,7 +1307,7 @@
                 <button type="button" data-premed-drug="xylazine" data-dose="1" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">1.0 (IV)</button>
                 <button type="button" data-premed-drug="xylazine" data-dose="1.5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">1.5 (IM)</button>
               </div>
-              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-2 border border-[#E3D8C8] dark:border-[#42352C] flex items-center justify-between gap-2">
+              <div class="bg-[#FFFDF9] dark:bg-[#221B16] rounded-xl py-1.5 px-2.5 flex items-center justify-between gap-2">
                 <div class="text-left">
                   <div class="text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E]" id="premed-xylazine-range-note">IV 0.5–1.0 mg/kg (base 20 mg/mL 기준)</div>
                   <div id="premed-xylazine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums">2.50 mg (0.5 mg/kg)</div>
@@ -1957,7 +1925,7 @@
       const presets = WEIGHT_PRESETS[state.species];
       wrap.innerHTML = presets.map(w => `
           <button type="button" data-weight="${w}"
-            class="weight-preset-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums transition cursor-pointer bg-[#FFFDF9] dark:bg-[#241D18] text-[#7D6859] dark:text-[#C7B5A5] border border-[#E3D8C8] dark:border-[#42352C]">
+            class="weight-preset-btn one-shot-btn px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums transition cursor-pointer bg-[#F2EAE0] dark:bg-[#2E251F] text-[#7D6859] dark:text-[#C7B5A5]">
             ${w}kg
           </button>
         `).join('');
@@ -1970,10 +1938,10 @@
         const active = Math.abs(state.lidocaineDose - d) < 1e-6;
         return `
           <button type="button" data-drug="lidocaine" data-dose="${d}"
-            class="lido-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+            class="lido-btn py-1 rounded-full text-[11px] font-bold transition cursor-pointer tabular-nums ${
               active
-                ? 'bg-[#A67022] text-[#FFFDF9] border-[#A67022]'
-                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C] hover:border-[#B59C84]'
+                ? 'bg-[#A67022] text-[#FFFDF9]'
+                : 'bg-[#FFFDF9]/90 dark:bg-[#221B16] text-[#665244] dark:text-[#D4C4B4]'
             }">
             ${d}
           </button>
@@ -1990,19 +1958,19 @@
 
         if (drug === 'atropine') {
           isActive = Math.abs(state.atropineDose - dose) < 1e-6;
-          activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+          activeCls = 'bg-[#7C5233] text-[#FFFDF9]';
         } else if (drug === 'glyco') {
           isActive = Math.abs(state.glycoDose - dose) < 1e-6;
-          activeCls = 'bg-[#5C4033] text-[#FFFDF9] border-[#5C4033]';
+          activeCls = 'bg-[#5C4033] text-[#FFFDF9]';
         } else if (drug === 'ephedrine') {
           isActive = Math.abs(state.ephedrineDose - dose) < 1e-6;
-          activeCls = 'bg-[#B4533C] text-[#FFFDF9] border-[#B4533C]';
+          activeCls = 'bg-[#B4533C] text-[#FFFDF9]';
         }
 
-        btn.className = `dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+        btn.className = `dose-btn py-1 rounded-full text-[11px] font-bold transition cursor-pointer tabular-nums ${
           isActive
             ? activeCls
-            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C] hover:border-[#B59C84]'
+            : 'bg-[#FFFDF9]/90 dark:bg-[#221B16] text-[#665244] dark:text-[#D4C4B4]'
         }`;
       });
       renderLidocaineButtons();
@@ -2010,8 +1978,8 @@
 
     function renderFluid() {
       const profile = FLUID_PROFILES[state.fluidProfile] || FLUID_PROFILES.basic;
-      const activeProfCls = 'fluid-profile-btn px-2 py-0.5 rounded-md text-[11px] font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3B2E25] text-[#6B4423] dark:text-[#E8CBB0] shadow-xs';
-      const inactiveProfCls = 'fluid-profile-btn px-2 py-0.5 rounded-md text-[11px] font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]';
+      const activeProfCls = 'fluid-profile-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3F3127] text-[#7C5233] dark:text-[#E8CBB0]';
+      const inactiveProfCls = 'fluid-profile-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold transition cursor-pointer text-[#7D6859] dark:text-[#A89585]';
 
       document.querySelectorAll('.fluid-profile-btn').forEach(btn => {
         btn.className = btn.dataset.fluidProfile === state.fluidProfile ? activeProfCls : inactiveProfCls;
@@ -2020,10 +1988,10 @@
       document.querySelectorAll('.fluid-fold-btn').forEach(btn => {
         const f = parseFloat(btn.dataset.fold);
         const isActive = Number.isFinite(state.fluidFold) && Math.abs(state.fluidFold - f) < 1e-6;
-        btn.className = `fluid-fold-btn py-1 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+        btn.className = `fluid-fold-btn py-1 rounded-full text-[11px] font-bold transition cursor-pointer tabular-nums ${
           isActive
-            ? 'bg-[#3B6E8C] text-[#FFFDF9] border-[#3B6E8C]'
-            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+            ? 'bg-[#3B6E8C] text-[#FFFDF9]'
+            : 'bg-[#F2EAE0] dark:bg-[#2C231D] text-[#665244] dark:text-[#D4C4B4]'
         }`;
       });
 
@@ -2047,15 +2015,15 @@
       const wrap = document.getElementById('propofol-dose-btns');
       const cfg = PROPOFOL_PRESETS[state.species];
       const cols = cfg.doses.length === 4 ? 'grid-cols-4' : 'grid-cols-3';
-      wrap.className = `grid ${cols} gap-1 mb-1`;
+      wrap.className = `grid ${cols} gap-1 mb-1.5`;
       wrap.innerHTML = cfg.doses.map(d => {
         const active = Math.abs(state.propofolDose - d) < 1e-6;
         return `
           <button type="button" data-premed-drug="propofol" data-dose="${d}"
-            class="propofol-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+            class="propofol-btn py-1 rounded-full text-[11px] font-bold transition cursor-pointer tabular-nums ${
               active
-                ? 'bg-[#A67022] text-[#FFFDF9] border-[#A67022]'
-                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+                ? 'bg-[#A67022] text-[#FFFDF9]'
+                : 'bg-[#FFFDF9]/90 dark:bg-[#221B16] text-[#665244] dark:text-[#D4C4B4]'
             }">
             ${d}
           </button>
@@ -2075,32 +2043,32 @@
         const drug = btn.dataset.premedDrug;
         const dose = parseFloat(btn.dataset.dose);
         let active = false;
-        let activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+        let activeCls = 'bg-[#7C5233] text-[#FFFDF9]';
 
         if (drug === 'cefazolin') {
           active = Math.abs(state.cefazolinDose - dose) < 1e-6;
-          activeCls = 'bg-[#4E7696] text-[#FFFDF9] border-[#4E7696]';
+          activeCls = 'bg-[#4E7696] text-[#FFFDF9]';
         } else if (drug === 'amc') {
           active = Math.abs(state.amcDose - dose) < 1e-6;
-          activeCls = 'bg-[#4E7696] text-[#FFFDF9] border-[#4E7696]';
+          activeCls = 'bg-[#4E7696] text-[#FFFDF9]';
         } else if (drug === 'butorphanol') {
           active = Math.abs(state.butorphanolDose - dose) < 1e-6;
-          activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+          activeCls = 'bg-[#7C5233] text-[#FFFDF9]';
         } else if (drug === 'midazolam') {
           active = Math.abs(state.midazolamDose - dose) < 1e-6;
-          activeCls = 'bg-[#5C4033] text-[#FFFDF9] border-[#5C4033]';
+          activeCls = 'bg-[#5C4033] text-[#FFFDF9]';
         } else if (drug === 'xylazine') {
           active = Math.abs(state.xylazineDose - dose) < 1e-6;
-          activeCls = 'bg-[#B4533C] text-[#FFFDF9] border-[#B4533C]';
+          activeCls = 'bg-[#B4533C] text-[#FFFDF9]';
         } else if (drug === 'ketamine') {
           active = Math.abs(state.ketamineDose - dose) < 1e-6;
-          activeCls = 'bg-[#A67022] text-[#FFFDF9] border-[#A67022]';
+          activeCls = 'bg-[#A67022] text-[#FFFDF9]';
         }
 
-        btn.className = `premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+        btn.className = `premed-dose-btn py-1 rounded-full text-[11px] font-bold transition cursor-pointer tabular-nums ${
           active
             ? activeCls
-            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+            : 'bg-[#FFFDF9]/90 dark:bg-[#221B16] text-[#665244] dark:text-[#D4C4B4]'
         }`;
       });
       renderPropofolButtons();
@@ -2197,10 +2165,10 @@
         const active = Math.abs(state.criDobutamineDose - d) < 1e-6;
         return `
           <button type="button" data-cri-drug="dobutamine" data-dose="${d}"
-            class="cri-dob-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums ${
+            class="cri-dob-btn py-1 rounded-full text-[10.5px] font-bold transition cursor-pointer tabular-nums ${
               active
-                ? 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]'
-                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+                ? 'bg-[#7C5233] text-[#FFFDF9]'
+                : 'bg-[#FFFDF9]/90 dark:bg-[#221B16] text-[#665244] dark:text-[#D4C4B4]'
             }">
             ${d}
           </button>
@@ -2213,17 +2181,17 @@
         const drug = btn.dataset.criDrug;
         const dose = parseFloat(btn.dataset.dose);
         let active = false;
-        let activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+        let activeCls = 'bg-[#7C5233] text-[#FFFDF9]';
         if (drug === 'dopamine') {
           active = Math.abs(state.criDopamineDose - dose) < 1e-6;
         } else if (drug === 'norepi') {
           active = Math.abs(state.criNorepiDose - dose) < 1e-6;
-          activeCls = 'bg-[#9C4A3A] text-[#FFFDF9] border-[#9C4A3A]';
+          activeCls = 'bg-[#9C4A3A] text-[#FFFDF9]';
         }
-        btn.className = `cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums ${
+        btn.className = `cri-dose-btn py-1 rounded-full text-[10px] font-bold transition cursor-pointer tabular-nums ${
           active
             ? activeCls
-            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+            : 'bg-[#FFFDF9]/90 dark:bg-[#221B16] text-[#665244] dark:text-[#D4C4B4]'
         }`;
       });
 
@@ -2451,17 +2419,7 @@
       }
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2200);
-    }
+    function showToast() {}
 
     function buildSummaryText() {
       const w = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : NaN;
@@ -2611,8 +2569,8 @@
       document.documentElement.classList.toggle('dark', isDark);
       const lightBtn = document.getElementById('btn-theme-light');
       const darkBtn = document.getElementById('btn-theme-dark');
-      const activeCls = 'inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E8CBB0] shadow-xs';
-      const inactiveCls = 'inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]';
+      const activeCls = 'inline-flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3F3127] text-[#7C5233] dark:text-[#E8CBB0]';
+      const inactiveCls = 'inline-flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-bold transition cursor-pointer text-[#7D6859] dark:text-[#A89585]';
       if (lightBtn && darkBtn) {
         lightBtn.className = isDark ? inactiveCls : activeCls;
         darkBtn.className = isDark ? activeCls : inactiveCls;
@@ -2628,8 +2586,8 @@
       const valid = FONT_SIZE_MAP[size] ? size : 'md';
       state.fontSize = valid;
       document.documentElement.style.fontSize = FONT_SIZE_MAP[valid];
-      const activeCls = 'font-size-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E8CBB0] shadow-xs';
-      const inactiveCls = 'font-size-btn py-2 rounded-lg text-xs font-bold transition cursor-pointer text-[#6B5647] dark:text-[#B8A594]';
+      const activeCls = 'font-size-btn py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFDF9] dark:bg-[#3F3127] text-[#7C5233] dark:text-[#E8CBB0]';
+      const inactiveCls = 'font-size-btn py-2 rounded-full text-xs font-bold transition cursor-pointer text-[#7D6859] dark:text-[#A89585]';
       document.querySelectorAll('.font-size-btn').forEach(btn => {
         btn.className = btn.dataset.fontSize === valid ? activeCls : inactiveCls;
       });
