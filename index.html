@@ -118,6 +118,16 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    .one-shot-btn {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .one-shot-btn:focus,
+    .one-shot-btn:focus-visible {
+      outline: none;
+    }
     .one-shot-btn.is-pressed {
       background-color: #7C5233 !important;
       color: #FFFDF9 !important;
@@ -163,19 +173,19 @@
       </div>
 
       <div class="grid grid-cols-3 gap-2 px-4 pb-4">
-        <button id="btn-summary-copy" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#7C5233] hover:bg-[#664228] dark:bg-[#8C5A3C] dark:hover:bg-[#7A4D32] text-[#FFFDF9] transition cursor-pointer">
+        <button id="btn-summary-copy" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#7C5233] dark:bg-[#8C5A3C] text-[#FFFDF9] transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
           <span>복사</span>
         </button>
-        <button id="btn-summary-share" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#F3EAE0] hover:bg-[#E8D9C8] text-[#6B4423] dark:bg-[#38291F] dark:text-[#E6C7A8] dark:hover:bg-[#463326] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer">
+        <button id="btn-summary-share" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#F3EAE0] text-[#6B4423] dark:bg-[#38291F] dark:text-[#E6C7A8] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
           <span>공유</span>
         </button>
-        <button id="btn-summary-close" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#EFE7DC] hover:bg-[#E4D8C8] text-[#4F3D31] dark:bg-[#332922] dark:text-[#D9CBBE] dark:hover:bg-[#3F322A] transition cursor-pointer">
+        <button id="btn-summary-close" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold bg-[#EFE7DC] text-[#4F3D31] dark:bg-[#332922] dark:text-[#D9CBBE] transition cursor-pointer">
           <span>닫기</span>
         </button>
       </div>
@@ -207,24 +217,24 @@
           </button>
         </div>
 
-        <button id="btn-install" type="button" class="one-shot-btn inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#7C5233] text-[#FFFDF9] hover:bg-[#664228] dark:bg-[#8C5A3C] dark:hover:bg-[#7A4D32] transition cursor-pointer" title="홈 화면에 웹앱으로 저장">
+        <button id="btn-install" type="button" class="one-shot-btn inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#7C5233] text-[#FFFDF9] dark:bg-[#8C5A3C] transition cursor-pointer" title="홈 화면에 웹앱으로 저장">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
           </svg>
           <span class="hidden sm:inline">앱 저장</span>
         </button>
-        <button id="btn-summary" type="button" class="one-shot-btn inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F3EAE0] text-[#6B4423] hover:bg-[#E8D9C8] dark:bg-[#38291F] dark:text-[#E6C7A8] dark:hover:bg-[#463326] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer" title="요약">
+        <button id="btn-summary" type="button" class="one-shot-btn inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F3EAE0] text-[#6B4423] dark:bg-[#38291F] dark:text-[#E6C7A8] border border-[#DECBB7] dark:border-[#523C2D] transition cursor-pointer" title="요약">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
           <span class="hidden sm:inline">요약</span>
         </button>
-        <button id="btn-reset" type="button" class="one-shot-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="초기화">
+        <button id="btn-reset" type="button" class="one-shot-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-slate-600 dark:text-slate-300 border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="초기화">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
-        <button id="btn-theme" type="button" class="one-shot-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-slate-600 hover:bg-[#EFE7DC] dark:text-slate-300 dark:hover:bg-[#352A23] border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="다크/라이트 모드">
+        <button id="btn-theme" type="button" class="one-shot-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-slate-600 dark:text-slate-300 border border-[#E3D8C8] dark:border-[#42352C] transition cursor-pointer" title="다크/라이트 모드">
           <svg id="icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
@@ -242,7 +252,7 @@
       <!-- 1. Compact Patient Input Strip -->
       <section class="order-1 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2.5 sm:p-3">
         <div class="flex items-center gap-2 mb-2">
-          <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#7C5233] text-[#FFFDF9] text-[11px] font-extrabold shrink-0">1</span>
+          <span class="w-1.5 h-4 rounded-full bg-[#7C5233] shrink-0"></span>
           <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">환자 정보</h2>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-1.5 sm:gap-2">
@@ -257,12 +267,12 @@
                 class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] pl-2 sm:pl-2.5 pr-[74px] sm:pr-[80px] py-1 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
               <div class="absolute right-1.5 flex items-center gap-1">
                 <div class="inline-flex items-center gap-0.5">
-                  <button type="button" data-step-target="weight" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] hover:bg-[#E4D7C7] dark:bg-[#382C24] dark:hover:bg-[#46372D] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 감소" title="-0.1 kg">
+                  <button type="button" data-step-target="weight" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 감소" title="-0.1 kg (길게 누르면 연속 조절)">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  <button type="button" data-step-target="weight" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] hover:bg-[#E4D7C7] dark:bg-[#382C24] dark:hover:bg-[#46372D] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 증가" title="+0.1 kg">
+                  <button type="button" data-step-target="weight" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="체중 0.1 증가" title="+0.1 kg (길게 누르면 연속 조절)">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
                     </svg>
@@ -286,12 +296,12 @@
                 class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] pl-2 sm:pl-2.5 pr-[78px] sm:pr-[84px] py-1 text-base sm:text-lg font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
               <div class="absolute right-1.5 flex items-center gap-1">
                 <div class="inline-flex items-center gap-0.5">
-                  <button type="button" data-step-target="trachea" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] hover:bg-[#E4D7C7] dark:bg-[#382C24] dark:hover:bg-[#46372D] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 감소" title="-0.1 mm">
+                  <button type="button" data-step-target="trachea" data-step="-0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 감소" title="-0.1 mm (길게 누르면 연속 조절)">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  <button type="button" data-step-target="trachea" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] hover:bg-[#E4D7C7] dark:bg-[#382C24] dark:hover:bg-[#46372D] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 증가" title="+0.1 mm">
+                  <button type="button" data-step-target="trachea" data-step="0.1" class="step-btn one-shot-btn w-6 h-6 rounded-md flex items-center justify-center bg-[#EFE7DC] dark:bg-[#382C24] text-[#5C3A21] dark:text-[#E6C7A8] border border-[#DFD2C3] dark:border-[#4E3E33] transition cursor-pointer" aria-label="기관 직경 0.1 증가" title="+0.1 mm (길게 누르면 연속 조절)">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
                     </svg>
@@ -323,13 +333,13 @@
       <section class="order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2.5 sm:p-3">
         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#6B4423] text-[#FFFDF9] text-[11px] font-extrabold shrink-0">2</span>
+            <span class="w-1.5 h-4 rounded-full bg-[#6B4423] shrink-0"></span>
             <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">ET Tube 선택</h2>
             <span id="ett-formula-display" class="text-[11px] font-semibold text-[#665244] dark:text-[#D4C4B4] bg-[#EFE7DC] dark:bg-[#332922] px-1.5 py-0.5 rounded tabular-nums whitespace-nowrap shrink-0">
               7.6 × 0.8 = 6.08 mm
             </span>
           </div>
-          <button id="btn-toggle-table" type="button" class="one-shot-btn inline-flex items-center gap-1 text-[11px] font-semibold text-[#7D6859] dark:text-[#B39F8E] hover:text-[#7C5233] dark:hover:text-[#E3B78E] px-1.5 py-0.5 rounded transition cursor-pointer">
+          <button id="btn-toggle-table" type="button" class="one-shot-btn inline-flex items-center gap-1 text-[11px] font-semibold text-[#7D6859] dark:text-[#B39F8E] px-1.5 py-0.5 rounded transition cursor-pointer">
             <svg id="icon-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -382,7 +392,7 @@
       <section class="order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#5A7254] text-[#FFFDF9] text-[11px] font-extrabold shrink-0">5</span>
+            <span class="w-1.5 h-4 rounded-full bg-[#5A7254] shrink-0"></span>
             <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">체중별 심박수 가이드</h2>
           </div>
           <span id="hr-category-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EFE7DC] dark:bg-[#332922] text-[#4F3D31] dark:text-[#E5D9CC]">
@@ -454,7 +464,7 @@
       <section class="order-3 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2.5 sm:p-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#8C5A3C] text-[#FFFDF9] text-[11px] font-extrabold shrink-0">3</span>
+            <span class="w-1.5 h-4 rounded-full bg-[#8C5A3C] shrink-0"></span>
             <h2 class="text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">마취 중 응급 약물</h2>
           </div>
           <span id="drug-weight-tag" class="text-[11px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums">
@@ -568,7 +578,7 @@
       <section class="order-4 bg-[#FAF0EB] dark:bg-[#2A1C18] rounded-xl border border-[#E5C5B8] dark:border-[#523028] shadow-sm p-2.5 sm:p-3">
         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
           <div class="flex items-center gap-1.5">
-            <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#A63A2B] text-[#FFFDF9] text-[11px] font-extrabold shrink-0">4</span>
+            <span class="w-1.5 h-4 rounded-full bg-[#A63A2B] shrink-0"></span>
             <h2 class="text-sm font-extrabold text-[#8F2F23] dark:text-[#F0A395]">CPCR 소생 약물 (IV/IO)</h2>
             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F2DDD4] dark:bg-[#4A251D] text-[#8F2F23] dark:text-[#F2B5A7]">2024 RECOVER</span>
           </div>
@@ -900,7 +910,7 @@
       const presets = WEIGHT_PRESETS[state.species];
       wrap.innerHTML = presets.map(w => `
           <button type="button" data-weight="${w}"
-            class="weight-preset-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums transition cursor-pointer bg-[#FFFDF9] dark:bg-[#241D18] text-[#7D6859] dark:text-[#C7B5A5] border border-[#E3D8C8] dark:border-[#42352C] hover:border-[#A67C5B]">
+            class="weight-preset-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums transition cursor-pointer bg-[#FFFDF9] dark:bg-[#241D18] text-[#7D6859] dark:text-[#C7B5A5] border border-[#E3D8C8] dark:border-[#42352C]">
             ${w}kg
           </button>
         `).join('');
@@ -1266,37 +1276,82 @@
       render();
     });
 
+    function applyStep(target, delta) {
+      if (target === 'weight') {
+        const input = document.getElementById('input-weight');
+        const cur = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : 0;
+        const next = Math.min(100, Math.max(0.1, Math.round((cur + delta) * 100) / 100));
+        state.weight = next;
+        input.value = formatInputNum(next);
+        render();
+      } else if (target === 'trachea') {
+        const input = document.getElementById('input-trachea');
+        const cur = Number.isFinite(state.trachea) && state.trachea > 0 ? state.trachea : 0;
+        const next = Math.min(30, Math.max(1.0, Math.round((cur + delta) * 100) / 100));
+        state.trachea = next;
+        input.value = formatInputNum(next);
+        render();
+      }
+    }
+
+    let stepHoldTimer = null;
+    let stepRepeatTimer = null;
+
+    function stopStepHold() {
+      clearTimeout(stepHoldTimer);
+      clearInterval(stepRepeatTimer);
+      stepHoldTimer = null;
+      stepRepeatTimer = null;
+    }
+
     document.querySelectorAll('.step-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.stepTarget;
-        const delta = parseFloat(btn.dataset.step);
-        if (target === 'weight') {
-          const input = document.getElementById('input-weight');
-          const cur = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : 0;
-          const next = Math.min(100, Math.max(0.1, Math.round((cur + delta) * 100) / 100));
-          state.weight = next;
-          input.value = formatInputNum(next);
-          render();
-        } else if (target === 'trachea') {
-          const input = document.getElementById('input-trachea');
-          const cur = Number.isFinite(state.trachea) && state.trachea > 0 ? state.trachea : 0;
-          const next = Math.min(30, Math.max(1.0, Math.round((cur + delta) * 100) / 100));
-          state.trachea = next;
-          input.value = formatInputNum(next);
-          render();
-        }
+      const target = btn.dataset.stepTarget;
+      const delta = parseFloat(btn.dataset.step);
+
+      btn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        stopStepHold();
+        applyStep(target, delta);
+        stepHoldTimer = setTimeout(() => {
+          stepRepeatTimer = setInterval(() => {
+            applyStep(target, delta);
+          }, 90);
+        }, 1000);
+      });
+
+      btn.addEventListener('pointerup', stopStepHold);
+      btn.addEventListener('pointercancel', stopStepHold);
+      btn.addEventListener('pointerleave', stopStepHold);
+
+      btn.addEventListener('click', (e) => {
+        if (e.detail === 0) applyStep(target, delta);
       });
     });
 
-    document.addEventListener('click', (e) => {
+    function clearOneShotPressed() {
+      document.querySelectorAll('.one-shot-btn.is-pressed').forEach(el => {
+        el.classList.remove('is-pressed');
+        el.blur();
+      });
+    }
+
+    document.addEventListener('pointerdown', (e) => {
       const btn = e.target.closest('.one-shot-btn');
       if (!btn) return;
       btn.classList.add('is-pressed');
-      clearTimeout(btn._pressTimer);
-      btn._pressTimer = setTimeout(() => {
-        btn.classList.remove('is-pressed');
-        btn.blur();
-      }, 150);
+    });
+
+    document.addEventListener('pointerup', clearOneShotPressed);
+    document.addEventListener('pointercancel', clearOneShotPressed);
+    window.addEventListener('blur', () => {
+      stopStepHold();
+      clearOneShotPressed();
+    });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.one-shot-btn');
+      if (btn) btn.blur();
     });
 
     document.getElementById('input-hr').addEventListener('input', (e) => {
