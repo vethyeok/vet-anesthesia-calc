@@ -400,7 +400,7 @@
   <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 dark:bg-[#241D18]/95 backdrop-blur border-b border-[#E8DFD1] dark:border-[#3B2F27]">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-5 h-12 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <button id="btn-mode-toggle" type="button" class="w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer" title="마취 모드 (클릭하여 전처치 모드로 전환)" aria-label="전처치/마취 모드 전환">
+        <button id="btn-mode-toggle" type="button" class="w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer" title="마취 모드 (클릭하여 약물 모드로 전환)" aria-label="약물/마취 모드 전환">
           <!-- Image 1: Anesthesia Mode (ECG Waveform) -->
           <svg id="icon-mode-anesthesia" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <path d="M2.5 12h4.7l1.6 2.9 2.4-9.1 2.6 12.4 2-6.4 1.2 0.2h4.5" />
@@ -1064,8 +1064,8 @@
         </div>
       </section>
 
-      <!-- Anesthesia: Vasopressor / Inotrope CRI Reference -->
-      <section id="section-cri-ref" class="order-7 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <!-- Drug Mode: Vasopressor / Inotrope CRI Reference -->
+      <section id="section-cri-ref" class="hidden order-7 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#9C4A3A] shrink-0"></span>
@@ -2060,10 +2060,10 @@
       const iconPremed = document.getElementById('icon-mode-premed');
       if (isPremed) {
         modeBtn.className = 'w-8 h-8 rounded-xl bg-[#FAF6F0] dark:bg-[#2C231D] text-[#7C5233] dark:text-[#E6C7A8] border-[1.8px] border-[#7C5233] dark:border-[#B5835A] flex items-center justify-center shrink-0 transition cursor-pointer';
-        modeBtn.title = '전처치 모드 (클릭하여 마취 모드로 전환)';
+        modeBtn.title = '약물 모드 (클릭하여 마취 모드로 전환)';
       } else {
         modeBtn.className = 'w-8 h-8 rounded-xl bg-[#7C5233] text-[#FFFDF9] border-[1.8px] border-[#7C5233] flex items-center justify-center shrink-0 transition cursor-pointer';
-        modeBtn.title = '마취 모드 (클릭하여 전처치 모드로 전환)';
+        modeBtn.title = '마취 모드 (클릭하여 약물 모드로 전환)';
       }
       iconAnesthesia.classList.toggle('hidden', isPremed);
       iconPremed.classList.toggle('hidden', !isPremed);
@@ -2074,14 +2074,14 @@
       document.getElementById('section-hr').classList.toggle('hidden', isPremed);
       document.getElementById('section-drugs').classList.toggle('hidden', isPremed);
       document.getElementById('section-cpcr').classList.toggle('hidden', isPremed);
-      document.getElementById('section-cri-ref').classList.toggle('hidden', isPremed);
 
-      // Premedication mode sections
+      // Drug mode sections
       document.getElementById('section-premed-abx').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-anti').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-cri').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-sed').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-ind').classList.toggle('hidden', !isPremed);
+      document.getElementById('section-cri-ref').classList.toggle('hidden', !isPremed);
 
       renderWeightPresets();
       renderDoseButtons();
@@ -2250,7 +2250,7 @@
 
       if (state.mode === 'premed') {
         const lines = [
-          `[전처치 · 유도 요약] ${spLabel} ${Number.isFinite(w) ? formatInputNum(w) + 'kg' : '체중 미입력'}`,
+          `[약물 요약] ${spLabel} ${Number.isFinite(w) ? formatInputNum(w) + 'kg' : '체중 미입력'}`,
           '',
           '■ 항생제 (IV)',
           `- Cefazolin (${state.cefazolinDose} mpk): ${formatVol((w * state.cefazolinDose) / 200)}`,
@@ -2539,7 +2539,7 @@
       const nextMode = state.mode === 'anesthesia' ? 'premed' : 'anesthesia';
       setMode(nextMode);
       e.currentTarget.blur();
-      showToast(nextMode === 'premed' ? '전처치 모드로 전환되었습니다.' : '마취 모드로 전환되었습니다.');
+      showToast(nextMode === 'premed' ? '약물 모드로 전환되었습니다.' : '마취 모드로 전환되었습니다.');
     });
 
     document.getElementById('input-weight').addEventListener('input', (e) => {
