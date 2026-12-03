@@ -832,18 +832,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Premed: CRI (In Development) -->
-      <section id="section-premed-cri" class="hidden order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
-        <div class="flex items-center gap-1.5 mb-1.5">
-          <span class="w-1.5 h-3.5 rounded-full bg-[#7C5233] shrink-0"></span>
-          <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">CRI</h2>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFE7DC] dark:bg-[#332922] text-[#7D6859] dark:text-[#B39F8E]">개발 중</span>
-        </div>
-        <div class="rounded-lg border border-dashed border-[#D8C9B6] dark:border-[#4A3B31] bg-[#F7F1E8]/70 dark:bg-[#2B221B]/60 py-4 px-3 text-center">
-          <p class="text-xs font-semibold text-[#7D6859] dark:text-[#B39F8E]">CRI 계산 기능은 개발 중입니다.</p>
-        </div>
-      </section>
     </div>
 
     <!-- Right Column on Desktop: Sections 3, 4 (or 6) -->
@@ -1064,56 +1052,125 @@
         </div>
       </section>
 
-      <!-- Drug Mode: Vasopressor / Inotrope CRI Reference -->
-      <section id="section-cri-ref" class="hidden order-7 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <!-- Drug Mode: Vasopressor / Inotrope CRI Calculator -->
+      <section id="section-cri-ref" class="hidden order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-3.5 rounded-full bg-[#9C4A3A] shrink-0"></span>
-            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">혈압상승제 · 강심제 CRI 참고</h2>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">혈압상승제 · 강심제 CRI</h2>
           </div>
-          <span class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">전용 라인 · 시린지 펌프</span>
+          <span id="cri-duration-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFE7DC] dark:bg-[#332922] text-[#665244] dark:text-[#D4C4B4] tabular-nums">주입 50.0 hr</span>
         </div>
 
+        <!-- CRI Fluid Volume & Rate Inputs -->
+        <div class="grid grid-cols-2 gap-1.5 mb-2">
+          <!-- Bag / Syringe Volume -->
+          <div class="bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 py-1.5 border border-[#E6DCCE] dark:border-[#3D3129]">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label for="input-cri-vol" class="text-[10.5px] font-bold text-[#7D6859] dark:text-[#B39F8E] shrink-0">수액 용량</label>
+              <div class="flex gap-1">
+                <button type="button" data-cri-vol="50" class="cri-vol-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums border border-[#E3D8C8] dark:border-[#42352C] bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] cursor-pointer">50</button>
+                <button type="button" data-cri-vol="100" class="cri-vol-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums border border-[#E3D8C8] dark:border-[#42352C] bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] cursor-pointer">100</button>
+                <button type="button" data-cri-vol="250" class="cri-vol-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums border border-[#E3D8C8] dark:border-[#42352C] bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] cursor-pointer">250</button>
+              </div>
+            </div>
+            <div class="relative flex items-center">
+              <input id="input-cri-vol" type="number" inputmode="decimal" step="1" min="1" max="2000" value="50" placeholder="50"
+                class="w-full rounded-md bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 py-0.5 pr-8 text-sm font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#9C4A3A]" />
+              <span class="absolute right-2 text-[11px] font-bold text-[#9A8575]">mL</span>
+            </div>
+          </div>
+
+          <!-- Infusion Rate (mL/hr, NOT per kg) -->
+          <div class="bg-[#F5EFE6] dark:bg-[#2C231D] rounded-lg px-2 py-1.5 border border-[#E6DCCE] dark:border-[#3D3129]">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label for="input-cri-rate" class="text-[10.5px] font-bold text-[#7D6859] dark:text-[#B39F8E] shrink-0">수액 속도 <span class="font-normal text-[9.5px]">(총량)</span></label>
+              <div class="flex gap-1">
+                <button type="button" data-cri-rate="1" class="cri-rate-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums border border-[#E3D8C8] dark:border-[#42352C] bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] cursor-pointer">1</button>
+                <button type="button" data-cri-rate="2" class="cri-rate-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums border border-[#E3D8C8] dark:border-[#42352C] bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] cursor-pointer">2</button>
+                <button type="button" data-cri-rate="5" class="cri-rate-btn one-shot-btn px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums border border-[#E3D8C8] dark:border-[#42352C] bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] cursor-pointer">5</button>
+              </div>
+            </div>
+            <div class="relative flex items-center">
+              <input id="input-cri-rate" type="number" inputmode="decimal" step="0.1" min="0.1" max="500" value="1" placeholder="1"
+                class="w-full rounded-md bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 py-0.5 pr-12 text-sm font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#9C4A3A]" />
+              <span class="absolute right-2 text-[10.5px] font-bold text-[#9A8575]">mL/hr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 CRI Drug Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-          <!-- Dobutamine -->
+          <!-- Dobutamine (50 mg/mL) -->
           <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dobutamine</h3>
-              <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">12.5 mg/mL</span>
-                <button type="button" data-drug-help="dobutamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Dobutamine 약물 정보">?</button>
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dobutamine</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">50 mg/mL</span>
+                  <button type="button" data-drug-help="dobutamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Dobutamine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1" id="cri-dobutamine-btns"></div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="cri-dobutamine-ml" class="text-base font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">1.50 mL</div>
+                <div id="cri-dobutamine-mg" class="text-[9.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">75.00 mg (5 µg/kg/m)</div>
               </div>
             </div>
-            <div id="cri-dobutamine-dose" class="text-[11px] font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-snug">2–10 µg/kg/min</div>
-            <div class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] mt-0.5">선택적 β1 강심제</div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] text-[#7D6859] dark:text-[#B39F8E]" id="cri-dobutamine-note">개 5 µg/kg/min 기본</div>
           </div>
 
-          <!-- Dopamine -->
+          <!-- Dopamine (40 mg/mL) -->
           <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dopamine</h3>
-              <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">40 mg/mL</span>
-                <button type="button" data-drug-help="dopamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Dopamine 약물 정보">?</button>
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dopamine</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">40 mg/mL</span>
+                  <button type="button" data-drug-help="dopamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Dopamine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1">
+                <button type="button" data-cri-drug="dopamine" data-dose="5" class="cri-dose-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums">5</button>
+                <button type="button" data-cri-drug="dopamine" data-dose="10" class="cri-dose-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums">10</button>
+                <button type="button" data-cri-drug="dopamine" data-dose="15" class="cri-dose-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums">15</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="cri-dopamine-ml" class="text-base font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">1.88 mL</div>
+                <div id="cri-dopamine-mg" class="text-[9.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">75.00 mg (5 µg/kg/m)</div>
               </div>
             </div>
-            <div id="cri-dopamine-dose" class="text-[11px] font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-snug">5–15 µg/kg/min</div>
-            <div class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] mt-0.5">용량 의존 DA/β/α</div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] text-[#7D6859] dark:text-[#B39F8E]">5 µg/kg/min 기본 (DA/β/α)</div>
           </div>
 
-          <!-- Norepinephrine -->
+          <!-- Norepinephrine (2 mg/mL) -->
           <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Norepinephrine</h3>
-              <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">1 mg/mL</span>
-                <button type="button" data-drug-help="norepinephrine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Norepinephrine 약물 정보">?</button>
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Norepinephrine</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">2 mg/mL</span>
+                  <button type="button" data-drug-help="norepinephrine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Norepinephrine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-0.5 mb-1">
+                <button type="button" data-cri-drug="norepi" data-dose="0.1" class="cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums">0.1</button>
+                <button type="button" data-cri-drug="norepi" data-dose="0.5" class="cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums">0.5</button>
+                <button type="button" data-cri-drug="norepi" data-dose="1" class="cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums">1</button>
+                <button type="button" data-cri-drug="norepi" data-dose="2" class="cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums">2</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="cri-norepi-ml" class="text-base font-extrabold text-[#8F2F23] dark:text-[#F0A395] tabular-nums leading-tight whitespace-nowrap">0.75 mL</div>
+                <div id="cri-norepi-mg" class="text-[9.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">1.50 mg (0.1 µg/kg/m)</div>
               </div>
             </div>
-            <div id="cri-norepi-dose" class="text-[11px] font-extrabold text-[#8F2F23] dark:text-[#F0A395] tabular-nums leading-snug">0.05–2.0 µg/kg/min</div>
-            <div class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] mt-0.5">1차 α1 승압제</div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] text-[#7D6859] dark:text-[#B39F8E]">0.1 µg/kg/min 기본 (α1)</div>
           </div>
         </div>
+
+        <p class="mt-1.5 text-[10px] text-[#7D6859] dark:text-[#B39F8E] leading-snug">
+          혼합 시 수액에서 <strong>계산된 약물 용량만큼 먼저 제거</strong>한 뒤 첨가하세요. (단위: µg/kg/min)
+        </p>
       </section>
 
       <!-- Premed: Sedatives & Analgesics (진정 · 진통제) -->
@@ -1313,6 +1370,11 @@
     const PROPOFOL_PRESETS = {
       dog: { doses: [4, 5, 6], defaultDose: 5, min: 5, max: 6, label: '개 5–6 mpk' },
       cat: { doses: [2, 4, 6, 8], defaultDose: 4, min: 2, max: 8, label: '고양이 2–8 mpk' }
+    };
+
+    const CRI_DOBUTAMINE_PRESETS = {
+      dog: { doses: [2.5, 5, 10], defaultDose: 5, note: '개 5 µg/kg/min 기본' },
+      cat: { doses: [1, 2.5, 5], defaultDose: 2.5, note: '고양이 2.5 기본 (5↑ 발작주의)' }
     };
 
     const DRUG_HELP_DATA = {
@@ -1541,7 +1603,7 @@
           "id": "dobutamine",
           "name": "Dobutamine (CRI)",
           "category": "강심제 (선택적 β1 효능제)",
-          "conc": "12.5 mg/mL",
+          "conc": "50 mg/mL",
           "dogDose": "2–10 µg/kg/min CRI (최대 20)",
           "catDose": "1–5 µg/kg/min CRI (5 이상 발작 주의)",
           "route": "IV CRI (전용 라인/시린지 펌프)",
@@ -1567,7 +1629,7 @@
           "id": "norepinephrine",
           "name": "Norepinephrine (CRI)",
           "category": "1차 승압제 (강력한 α1 + 경도 β1 효능제)",
-          "conc": "1 mg/mL",
+          "conc": "2 mg/mL",
           "dogDose": "0.05–2.0 µg/kg/min CRI",
           "catDose": "0.05–2.0 µg/kg/min CRI",
           "route": "IV CRI (중심정맥 또는 전용 말초 라인)",
@@ -1600,6 +1662,11 @@
       xylazineDose: 0.5,
       propofolDose: 5,
       ketamineDose: 3,
+      criVol: 50,
+      criRate: 1,
+      criDobutamineDose: 5,
+      criDopamineDose: 5,
+      criNorepiDose: 0.1,
       fluidProfile: 'basic',
       fluidFold: 1,
       showTable: false,
@@ -2037,12 +2104,77 @@
     }
 
     function renderCriRef() {
-      const isCat = state.species === 'cat';
-      document.getElementById('cri-dobutamine-dose').textContent = isCat
-        ? '1–5 µg/kg/min (발작 주의)'
-        : '2–10 µg/kg/min (최대 20)';
-      document.getElementById('cri-dopamine-dose').textContent = '5–15 µg/kg/min CRI';
-      document.getElementById('cri-norepi-dose').textContent = '0.05–2.0 µg/kg/min CRI';
+      const w = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : NaN;
+      const vol = Number.isFinite(state.criVol) && state.criVol > 0 ? state.criVol : NaN;
+      const rate = Number.isFinite(state.criRate) && state.criRate > 0 ? state.criRate : NaN;
+      const durationHr = Number.isFinite(vol) && Number.isFinite(rate) ? vol / rate : NaN;
+
+      document.getElementById('cri-duration-badge').textContent = Number.isFinite(durationHr)
+        ? `주입 ${durationHr.toFixed(1)} hr`
+        : '용량·속도 입력';
+
+      // Dobutamine species-specific preset buttons
+      const dobCfg = CRI_DOBUTAMINE_PRESETS[state.species];
+      const dobWrap = document.getElementById('cri-dobutamine-btns');
+      dobWrap.innerHTML = dobCfg.doses.map(d => {
+        const active = Math.abs(state.criDobutamineDose - d) < 1e-6;
+        return `
+          <button type="button" data-cri-drug="dobutamine" data-dose="${d}"
+            class="cri-dob-btn py-0.5 rounded text-[10.5px] font-bold border transition cursor-pointer tabular-nums ${
+              active
+                ? 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]'
+                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+            }">
+            ${d}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('cri-dobutamine-note').textContent = dobCfg.note;
+
+      // Dopamine & Norepinephrine preset buttons
+      document.querySelectorAll('.cri-dose-btn').forEach(btn => {
+        const drug = btn.dataset.criDrug;
+        const dose = parseFloat(btn.dataset.dose);
+        let active = false;
+        let activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+        if (drug === 'dopamine') {
+          active = Math.abs(state.criDopamineDose - dose) < 1e-6;
+        } else if (drug === 'norepi') {
+          active = Math.abs(state.criNorepiDose - dose) < 1e-6;
+          activeCls = 'bg-[#9C4A3A] text-[#FFFDF9] border-[#9C4A3A]';
+        }
+        btn.className = `cri-dose-btn py-0.5 rounded text-[10px] font-bold border transition cursor-pointer tabular-nums ${
+          active
+            ? activeCls
+            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+        }`;
+      });
+
+      // Formula: total mg = (w * dose_ug_kg_min * 60 / 1000) * (vol / rate) = 0.06 * w * dose * vol / rate
+      const calcCri = (dose, conc) => {
+        if (!Number.isFinite(w) || !Number.isFinite(durationHr)) return { mg: NaN, ml: NaN };
+        const mg = 0.06 * w * dose * durationHr;
+        const ml = mg / conc;
+        return { mg, ml };
+      };
+
+      const dob = calcCri(state.criDobutamineDose, 50);
+      document.getElementById('cri-dobutamine-ml').textContent = formatVol(dob.ml);
+      document.getElementById('cri-dobutamine-mg').textContent = Number.isFinite(dob.mg)
+        ? `${formatMg(dob.mg)} (${state.criDobutamineDose} µg/kg/m)`
+        : '—';
+
+      const dop = calcCri(state.criDopamineDose, 40);
+      document.getElementById('cri-dopamine-ml').textContent = formatVol(dop.ml);
+      document.getElementById('cri-dopamine-mg').textContent = Number.isFinite(dop.mg)
+        ? `${formatMg(dop.mg)} (${state.criDopamineDose} µg/kg/m)`
+        : '—';
+
+      const nor = calcCri(state.criNorepiDose, 2);
+      document.getElementById('cri-norepi-ml').textContent = formatVol(nor.ml);
+      document.getElementById('cri-norepi-mg').textContent = Number.isFinite(nor.mg)
+        ? `${formatMg(nor.mg)} (${state.criNorepiDose} µg/kg/m)`
+        : '—';
     }
 
     function render() {
@@ -2078,7 +2210,6 @@
       // Drug mode sections
       document.getElementById('section-premed-abx').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-anti').classList.toggle('hidden', !isPremed);
-      document.getElementById('section-premed-cri').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-sed').classList.toggle('hidden', !isPremed);
       document.getElementById('section-premed-ind').classList.toggle('hidden', !isPremed);
       document.getElementById('section-cri-ref').classList.toggle('hidden', !isPremed);
@@ -2267,7 +2398,12 @@
           '',
           '■ 마취 유도제 (IV)',
           `- Propofol (${state.propofolDose} mpk): ${formatVol((w * state.propofolDose) / 10)}`,
-          `- Ketamine (${state.ketamineDose} mpk): ${formatVol((w * state.ketamineDose) / 50)}`
+          `- Ketamine (${state.ketamineDose} mpk): ${formatVol((w * state.ketamineDose) / 50)}`,
+          '',
+          `■ CRI (${Number.isFinite(state.criVol) ? state.criVol : '—'}mL · ${Number.isFinite(state.criRate) ? state.criRate : '—'}mL/hr)`,
+          `- Dobutamine (${state.criDobutamineDose} µg/kg/min, 50mg/mL): ${formatVol((0.06 * w * state.criDobutamineDose * state.criVol) / (state.criRate * 50))}`,
+          `- Dopamine (${state.criDopamineDose} µg/kg/min, 40mg/mL): ${formatVol((0.06 * w * state.criDopamineDose * state.criVol) / (state.criRate * 40))}`,
+          `- Norepinephrine (${state.criNorepiDose} µg/kg/min, 2mg/mL): ${formatVol((0.06 * w * state.criNorepiDose * state.criVol) / (state.criRate * 2))}`
         ];
         return lines.join('\n');
       }
@@ -2452,6 +2588,7 @@
         state.species = sp;
         state.lidocaineDose = LIDOCAINE_PRESETS[sp].defaultDose;
         state.propofolDose = PROPOFOL_PRESETS[sp].defaultDose;
+        state.criDobutamineDose = CRI_DOBUTAMINE_PRESETS[sp].defaultDose;
         if (sp === 'cat') {
           state.fluidProfile = 'cat';
         } else if (state.fluidProfile === 'cat') {
@@ -2471,6 +2608,65 @@
     // Event Listeners
     document.getElementById('sp-dog').addEventListener('click', () => setSpecies('dog'));
     document.getElementById('sp-cat').addEventListener('click', () => setSpecies('cat'));
+
+    document.querySelectorAll('.cri-vol-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = parseFloat(btn.dataset.criVol);
+        state.criVol = v;
+        document.getElementById('input-cri-vol').value = String(v);
+        render();
+      });
+    });
+
+    document.getElementById('input-cri-vol').addEventListener('input', (e) => {
+      const clamped = clampTwoDecimals(e.target.value);
+      if (clamped !== e.target.value) e.target.value = clamped;
+      let val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 2000) {
+        val = 2000;
+        e.target.value = '2000';
+      }
+      state.criVol = Number.isFinite(val) && val > 0 ? val : NaN;
+      render();
+    });
+
+    document.querySelectorAll('.cri-rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = parseFloat(btn.dataset.criRate);
+        state.criRate = r;
+        document.getElementById('input-cri-rate').value = String(r);
+        render();
+      });
+    });
+
+    document.getElementById('input-cri-rate').addEventListener('input', (e) => {
+      const clamped = clampTwoDecimals(e.target.value);
+      if (clamped !== e.target.value) e.target.value = clamped;
+      let val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 500) {
+        val = 500;
+        e.target.value = '500';
+      }
+      state.criRate = Number.isFinite(val) && val > 0 ? val : NaN;
+      render();
+    });
+
+    document.getElementById('cri-dobutamine-btns').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cri-dob-btn');
+      if (!btn) return;
+      state.criDobutamineDose = parseFloat(btn.dataset.dose);
+      render();
+    });
+
+    document.querySelectorAll('.cri-dose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const drug = btn.dataset.criDrug;
+        const dose = parseFloat(btn.dataset.dose);
+        if (drug === 'dopamine') state.criDopamineDose = dose;
+        else if (drug === 'norepi') state.criNorepiDose = dose;
+        render();
+      });
+    });
 
     document.addEventListener('click', (e) => {
       const helpBtn = e.target.closest('.drug-help-btn');
@@ -2733,12 +2929,19 @@
       state.xylazineDose = 0.5;
       state.propofolDose = 5;
       state.ketamineDose = 3;
+      state.criVol = 50;
+      state.criRate = 1;
+      state.criDobutamineDose = 5;
+      state.criDopamineDose = 5;
+      state.criNorepiDose = 0.1;
       state.fluidProfile = 'basic';
       state.fluidFold = 1;
       document.getElementById('input-weight').value = '5.0';
       document.getElementById('input-trachea').value = '7.6';
       document.getElementById('input-hr').value = '';
       document.getElementById('input-fluid-fold').value = '1';
+      document.getElementById('input-cri-vol').value = '50';
+      document.getElementById('input-cri-rate').value = '1';
       render();
       closeSettingsModal();
       showToast('기본값으로 초기화되었습니다.');
