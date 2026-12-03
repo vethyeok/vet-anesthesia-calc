@@ -330,6 +330,72 @@
     </div>
   </div>
 
+  <!-- Drug Help Modal -->
+  <div id="drug-help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="drug-help-title">
+    <div class="w-full max-w-md rounded-2xl bg-[#FFFDF9] dark:bg-[#241D18] border border-[#E6DCCE] dark:border-[#3D3129] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#EFE7DC] dark:border-[#362B23] bg-[#F7F1E8] dark:bg-[#2B231D]">
+        <div class="min-w-0 pr-2">
+          <div id="drug-help-category" class="text-[10px] font-bold text-[#7C5233] dark:text-[#E6C7A8] truncate"></div>
+          <h3 id="drug-help-title" class="text-sm font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">약물 정보</h3>
+        </div>
+        <button id="btn-drug-help-x" type="button" class="one-shot-btn w-7 h-7 rounded-lg flex items-center justify-center text-[#7D6859] shrink-0 cursor-pointer" aria-label="닫기">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-2.5 max-h-[68vh] overflow-y-auto text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-lg bg-[#F7F1E8] dark:bg-[#2B231D] border border-[#E6DCCE] dark:border-[#3D3129] px-2.5 py-1.5">
+            <div class="text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E]">제형 농도</div>
+            <div id="drug-help-conc" class="font-bold text-[#2C211B] dark:text-[#F5EFE6] mt-0.5 tabular-nums"></div>
+          </div>
+          <div class="rounded-lg bg-[#F7F1E8] dark:bg-[#2B231D] border border-[#E6DCCE] dark:border-[#3D3129] px-2.5 py-1.5">
+            <div class="text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E]">투여 경로</div>
+            <div id="drug-help-route" class="font-bold text-[#2C211B] dark:text-[#F5EFE6] mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-[#F5EFE6] dark:bg-[#2C231D] border border-[#E6DCCE] dark:border-[#3D3129] p-2.5 space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#EFE3D4] dark:bg-[#3D2C20] text-[#6B4423] dark:text-[#E6C7A8] shrink-0">개</span>
+            <span id="drug-help-dog-dose" class="text-[11px] font-semibold text-[#2C211B] dark:text-[#F5EFE6] text-right leading-snug"></span>
+          </div>
+          <div class="flex items-start justify-between gap-2 pt-1 border-t border-[#E6DCCE] dark:border-[#3A2E26]">
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#EFE3D4] dark:bg-[#3D2C20] text-[#6B4423] dark:text-[#E6C7A8] shrink-0">고양이</span>
+            <span id="drug-help-cat-dose" class="text-[11px] font-semibold text-[#2C211B] dark:text-[#F5EFE6] text-right leading-snug"></span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div>
+            <div class="text-[11px] font-extrabold text-[#6B4423] dark:text-[#E6C7A8] mb-0.5">기전</div>
+            <p id="drug-help-mechanism" class="text-[#3A2C23] dark:text-[#EAE0D5] leading-relaxed"></p>
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold text-[#6B4423] dark:text-[#E6C7A8] mb-0.5">적응증</div>
+            <p id="drug-help-indication" class="text-[#3A2C23] dark:text-[#EAE0D5] leading-relaxed"></p>
+          </div>
+          <div class="rounded-lg bg-[#FAF0EB] dark:bg-[#2A1C18] border border-[#E5C5B8] dark:border-[#523028] p-2.5">
+            <div class="text-[11px] font-extrabold text-[#8F2F23] dark:text-[#F0A395] mb-0.5">주의사항</div>
+            <p id="drug-help-caution" class="text-[#5C241C] dark:text-[#F2C7BE] leading-relaxed"></p>
+          </div>
+          <div class="rounded-lg bg-[#F1F5EF] dark:bg-[#1E281D] border border-[#C8D8C4] dark:border-[#324530] px-2.5 py-2 flex items-start justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-[#3D5E3A] dark:text-[#9DC499] shrink-0">길항제</span>
+            <span id="drug-help-reversal" class="text-[11px] font-semibold text-[#284226] dark:text-[#D7EAD4] text-right leading-snug"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 pb-4">
+        <button id="btn-drug-help-close" type="button" class="one-shot-btn w-full inline-flex items-center justify-center py-2.5 rounded-xl text-xs font-bold bg-[#EFE7DC] text-[#4F3D31] dark:bg-[#332922] dark:text-[#D9CBBE] transition cursor-pointer">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Compact Header -->
   <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 dark:bg-[#241D18]/95 backdrop-blur border-b border-[#E8DFD1] dark:border-[#3B2F27]">
     <div class="max-w-6xl mx-auto px-2.5 sm:px-5 h-12 flex items-center justify-between gap-1.5">
@@ -464,7 +530,7 @@
               </span>
             </div>
             <div class="relative flex items-center flex-1 max-w-[170px] md:max-w-none lg:max-w-[190px]">
-              <input id="input-hr" type="number" step="1" min="10" max="350" value="" placeholder="모니터링 HR"
+              <input id="input-hr" type="number" step="1" min="10" max="300" value="" placeholder="모니터링 HR"
                 class="w-full rounded-lg bg-[#FFFDF9] dark:bg-[#241D18] border border-[#D8C9B6] dark:border-[#4D3E33] px-2 py-0.5 sm:py-1 pr-9 text-sm sm:text-base font-extrabold tabular-nums text-[#2C211B] dark:text-[#F5EFE6] focus:outline-none focus:ring-2 focus:ring-[#8C5A3C]" />
               <span class="absolute right-2 text-[11px] font-bold text-[#9A8575]">bpm</span>
             </div>
@@ -473,7 +539,7 @@
       </section>
 
       <!-- 2. Compact ETT Size Selector Section -->
-      <section class="order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+      <section id="section-ett" class="order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="w-1.5 h-3.5 rounded-full bg-[#6B4423] shrink-0"></span>
@@ -647,6 +713,137 @@
           <span id="hr-clinical-note"></span>
         </p>
       </section>
+
+      <!-- Premed: Antibiotics -->
+      <section id="section-premed-abx" class="hidden order-2 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 rounded-full bg-[#4E7696] shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">항생제</h2>
+          </div>
+          <span class="text-[10.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">예방적 항생제 (IV)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <!-- Cefazolin -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Cefazolin</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">200 mg/mL</span>
+                  <button type="button" data-drug-help="cefazolin" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Cefazolin 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1 mb-1">
+                <button type="button" data-premed-drug="cefazolin" data-dose="25" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">25</button>
+                <button type="button" data-premed-drug="cefazolin" data-dose="30" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">30</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-cefazolin-ml" class="text-base sm:text-lg font-extrabold text-[#395B75] dark:text-[#9ABBD4] tabular-nums leading-tight whitespace-nowrap">0.63 mL</div>
+                <div id="premed-cefazolin-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">125.00 mg (25 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1">
+              <span>25–30 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">IV 천천히</strong>
+            </div>
+          </div>
+
+          <!-- AMC -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">AMC</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">200 mg/mL</span>
+                  <button type="button" data-drug-help="amc" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="AMC 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1">
+                <button type="button" data-premed-drug="amc" data-dose="12.5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">12.5</button>
+                <button type="button" data-premed-drug="amc" data-dose="15" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">15</button>
+                <button type="button" data-premed-drug="amc" data-dose="18" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">18</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-amc-ml" class="text-base sm:text-lg font-extrabold text-[#395B75] dark:text-[#9ABBD4] tabular-nums leading-tight whitespace-nowrap">0.31 mL</div>
+                <div id="premed-amc-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">62.50 mg (12.5 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1">
+              <span>12.5–18 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">IV 천천히</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Premed: Antiemetic & Anticholinergic (서맥, 부정맥, 유연 등) -->
+      <section id="section-premed-anti" class="hidden order-3 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 rounded-full bg-[#5A7254] shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">서맥 · 항구토 · 유연</h2>
+          </div>
+          <span class="text-[10.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">항구토 · 항콜린 전처치</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <!-- Maropitant -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Maropitant</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">10 mg/mL</span>
+                  <button type="button" data-drug-help="maropitant" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Maropitant 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-maropitant-ml" class="text-base sm:text-lg font-extrabold text-[#3D5E3A] dark:text-[#9DC499] tabular-nums leading-tight whitespace-nowrap">0.50 mL</div>
+                <div id="premed-maropitant-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">5.00 mg (1 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1">
+              <span>1 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">IV (1–2분) / SC</strong>
+            </div>
+          </div>
+
+          <!-- Atropine (Premed SC) -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Atropine</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.5 mg/mL</span>
+                  <button type="button" data-drug-help="atropine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Atropine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1.5 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-atropine-ml" class="text-base sm:text-lg font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">0.20 mL</div>
+                <div id="premed-atropine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">0.100 mg (0.02 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1">
+              <span>0.02 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">SC</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Premed: CRI (In Development) -->
+      <section id="section-premed-cri" class="hidden order-6 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center gap-1.5 mb-1.5">
+          <span class="w-1.5 h-3.5 rounded-full bg-[#7C5233] shrink-0"></span>
+          <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">CRI</h2>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFE7DC] dark:bg-[#332922] text-[#7D6859] dark:text-[#B39F8E]">개발 중</span>
+        </div>
+        <div class="rounded-lg border border-dashed border-[#D8C9B6] dark:border-[#4A3B31] bg-[#F7F1E8]/70 dark:bg-[#2B221B]/60 py-4 px-3 text-center">
+          <p class="text-xs font-semibold text-[#7D6859] dark:text-[#B39F8E]">CRI 계산 기능은 개발 중입니다.</p>
+        </div>
+      </section>
     </div>
 
     <!-- Right Column on Desktop: Sections 3, 4 (or 6) -->
@@ -669,7 +866,10 @@
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Atropine</h3>
-              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.5 mg/mL</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.5 mg/mL</span>
+                <button type="button" data-drug-help="atropine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Atropine 약물 정보">?</button>
+              </div>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1" id="atropine-dose-btns">
               <button type="button" data-drug="atropine" data-dose="0.02" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.02</button>
@@ -694,8 +894,11 @@
         <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
-              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Glycopyrrolate</h3>
-              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.2 mg/mL</span>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Glycopyrrolate</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.2 mg/mL</span>
+                <button type="button" data-drug-help="glycopyrrolate" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Glycopyrrolate 약물 정보">?</button>
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-1 mb-1" id="glyco-dose-btns">
               <button type="button" data-drug="glyco" data-dose="0.005" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.005</button>
@@ -720,7 +923,10 @@
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
               <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Ephedrine</h3>
-              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">0.4 mg/mL</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">0.4 mg/mL</span>
+                <button type="button" data-drug-help="ephedrine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Ephedrine 약물 정보">?</button>
+              </div>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1" id="ephedrine-dose-btns">
               <button type="button" data-drug="ephedrine" data-dose="0.06" class="dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer">0.06</button>
@@ -745,8 +951,11 @@
         <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-1 mb-1">
-              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">2% Lidocaine</h3>
-              <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap shrink-0">20 mg/mL</span>
+              <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">2% Lidocaine</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">20 mg/mL</span>
+                <button type="button" data-drug-help="lidocaine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Lidocaine 약물 정보">?</button>
+              </div>
             </div>
             <div class="grid grid-cols-3 gap-1 mb-1" id="lidocaine-dose-btns"></div>
             <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
@@ -784,7 +993,10 @@
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395]">Epinephrine (Low dose)</h3>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2]">0.01 mg/kg</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2]">0.01 mg/kg</span>
+                  <button type="button" data-drug-help="epinephrine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Epinephrine 약물 정보">?</button>
+                </div>
               </div>
               <div class="grid grid-cols-2 gap-1.5 text-center">
                 <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1 px-1.5">
@@ -813,7 +1025,10 @@
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] whitespace-nowrap">Atropine</h3>
-                <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap shrink-0">0.04 mpk</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap">0.04 mpk</span>
+                  <button type="button" data-drug-help="atropine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Atropine 약물 정보">?</button>
+                </div>
               </div>
               <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1 px-1.5 text-center">
                 <div class="text-[8.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap">0.5 mg/mL (0.08 mL/kg)</div>
@@ -831,7 +1046,10 @@
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <h3 class="text-[11px] sm:text-xs font-extrabold text-[#8F2F23] dark:text-[#F0A395] whitespace-nowrap">Vasopressin</h3>
-                <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap shrink-0">0.8 U/kg</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] whitespace-nowrap">0.8 U/kg</span>
+                  <button type="button" data-drug-help="vasopressin" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#F4E1D9] dark:bg-[#47251E] text-[#8F2F23] dark:text-[#F0B0A2] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Vasopressin 약물 정보">?</button>
+                </div>
               </div>
               <div class="rounded-md bg-[#FBF3EF] dark:bg-[#31201B] border border-[#E8CEC3] dark:border-[#52322A] py-1 px-1.5 text-center">
                 <div class="text-[8.5px] sm:text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E] whitespace-nowrap">20 U/mL (0.04 mL/kg)</div>
@@ -846,15 +1064,207 @@
         </div>
       </section>
 
-      <!-- 6. Premedication Section (In Development) -->
-      <section id="section-premed" class="hidden order-7 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2.5 sm:p-3">
-        <div class="flex items-center gap-1.5 mb-2">
-          <span class="w-1.5 h-3.5 rounded-full bg-[#7C5233] shrink-0"></span>
-          <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">전처치</h2>
+      <!-- Anesthesia: Vasopressor / Inotrope CRI Reference -->
+      <section id="section-cri-ref" class="order-7 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 rounded-full bg-[#9C4A3A] shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">혈압상승제 · 강심제 CRI 참고</h2>
+          </div>
+          <span class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">전용 라인 · 시린지 펌프</span>
         </div>
-        <div class="rounded-xl border border-dashed border-[#D8C9B6] dark:border-[#4A3B31] bg-[#F7F1E8]/70 dark:bg-[#2B221B]/60 py-8 px-4 text-center space-y-1">
-          <p class="text-sm font-bold text-[#6B4423] dark:text-[#E6C7A8]">개발 중입니다</p>
-          <p class="text-xs text-[#7D6859] dark:text-[#B39F8E]">전처치 섹션 내용이 곧 업데이트될 예정입니다.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+          <!-- Dobutamine -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dobutamine</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">12.5 mg/mL</span>
+                <button type="button" data-drug-help="dobutamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Dobutamine 약물 정보">?</button>
+              </div>
+            </div>
+            <div id="cri-dobutamine-dose" class="text-[11px] font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-snug">2–10 µg/kg/min</div>
+            <div class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] mt-0.5">선택적 β1 강심제</div>
+          </div>
+
+          <!-- Dopamine -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Dopamine</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">40 mg/mL</span>
+                <button type="button" data-drug-help="dopamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Dopamine 약물 정보">?</button>
+              </div>
+            </div>
+            <div id="cri-dopamine-dose" class="text-[11px] font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-snug">5–15 µg/kg/min</div>
+            <div class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] mt-0.5">용량 의존 DA/β/α</div>
+          </div>
+
+          <!-- Norepinephrine -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <h3 class="text-[11px] font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Norepinephrine</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[9px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC]">1 mg/mL</span>
+                <button type="button" data-drug-help="norepinephrine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Norepinephrine 약물 정보">?</button>
+              </div>
+            </div>
+            <div id="cri-norepi-dose" class="text-[11px] font-extrabold text-[#8F2F23] dark:text-[#F0A395] tabular-nums leading-snug">0.05–2.0 µg/kg/min</div>
+            <div class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] mt-0.5">1차 α1 승압제</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Premed: Sedatives & Analgesics (진정 · 진통제) -->
+      <section id="section-premed-sed" class="hidden order-4 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 rounded-full bg-[#8C5A3C] shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">진정 · 진통제</h2>
+          </div>
+          <span id="premed-weight-tag" class="text-[10.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums">기준 체중: 5.0 kg (개)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <!-- Butorphanol -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Butorphanol</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">1 mg/mL</span>
+                  <button type="button" data-drug-help="butorphanol" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Butorphanol 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1 mb-1">
+                <button type="button" data-premed-drug="butorphanol" data-dose="0.1" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.1</button>
+                <button type="button" data-premed-drug="butorphanol" data-dose="0.2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.2</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-butorphanol-ml" class="text-base sm:text-lg font-extrabold text-[#7C5233] dark:text-[#E3B78E] tabular-nums leading-tight whitespace-nowrap">1.00 mL</div>
+                <div id="premed-butorphanol-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">1.00 mg (0.2 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1">
+              <span>0.1–0.2 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">IV·IM·SC</strong>
+            </div>
+          </div>
+
+          <!-- Midazolam -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Midazolam</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">1 mg/mL</span>
+                  <button type="button" data-drug-help="midazolam" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Midazolam 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1 mb-1">
+                <button type="button" data-premed-drug="midazolam" data-dose="0.1" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.1</button>
+                <button type="button" data-premed-drug="midazolam" data-dose="0.2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.2</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-midazolam-ml" class="text-base sm:text-lg font-extrabold text-[#5C4033] dark:text-[#D5B295] tabular-nums leading-tight whitespace-nowrap">1.00 mL</div>
+                <div id="premed-midazolam-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">1.00 mg (0.2 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1">
+              <span>0.1–0.2 mpk</span>
+              <strong class="text-[#4F3D31] dark:text-[#E5D9CC]">IV·IM</strong>
+            </div>
+          </div>
+
+          <!-- Xylazine -->
+          <div class="col-span-2 rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="flex items-baseline gap-1.5 min-w-0">
+                  <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] whitespace-nowrap">Xylazine (Rompun 2%)</h3>
+                  <span class="text-[9.5px] text-[#7D6859] dark:text-[#B39F8E] truncate">HCl 23.32 = base 20 mg/mL</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">20 mg/mL</span>
+                  <button type="button" data-drug-help="xylazine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Xylazine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1" id="xylazine-dose-btns">
+                <button type="button" data-premed-drug="xylazine" data-dose="0.5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">0.5 (IV)</button>
+                <button type="button" data-premed-drug="xylazine" data-dose="1" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">1.0 (IV)</button>
+                <button type="button" data-premed-drug="xylazine" data-dose="1.5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">1.5 (IM)</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-2 border border-[#E3D8C8] dark:border-[#42352C] flex items-center justify-between gap-2">
+                <div class="text-left">
+                  <div class="text-[10px] font-bold text-[#7D6859] dark:text-[#B39F8E]" id="premed-xylazine-range-note">IV 0.5–1.0 mpk (base 20 mg/mL 기준)</div>
+                  <div id="premed-xylazine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums">2.50 mg (0.5 mpk)</div>
+                </div>
+                <div id="premed-xylazine-ml" class="text-base sm:text-lg font-extrabold text-[#B4533C] dark:text-[#E8927C] tabular-nums whitespace-nowrap">0.13 mL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Premed: Induction Agents (마취 유도제) -->
+      <section id="section-premed-ind" class="hidden order-5 bg-[#FFFDF9] dark:bg-[#241D18] rounded-xl border border-[#E6DCCE] dark:border-[#3A2E26] shadow-sm p-2 sm:p-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-3.5 rounded-full bg-[#A67022] shrink-0"></span>
+            <h2 class="text-xs sm:text-sm font-bold text-[#2C211B] dark:text-[#F5EFE6]">마취 유도제</h2>
+          </div>
+          <span class="text-[10.5px] font-semibold text-[#7D6859] dark:text-[#B39F8E]">효과 보며 천천히 적정 (IV)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <!-- Propofol -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Propofol</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">10 mg/mL</span>
+                  <button type="button" data-drug-help="propofol" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Propofol 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1" id="propofol-dose-btns"></div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-propofol-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">2.50 mL</div>
+                <div id="premed-propofol-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">25.00 mg (5 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1 tabular-nums">
+              <span id="premed-propofol-range-label">개 5–6 mpk</span>
+              <strong id="premed-propofol-range" class="text-[#4F3D31] dark:text-[#E5D9CC]">2.50–3.00 mL</strong>
+            </div>
+          </div>
+
+          <!-- Ketamine -->
+          <div class="rounded-lg border border-[#E3D8C8] dark:border-[#42352C] bg-[#F7F1E8]/80 dark:bg-[#2B231D]/80 p-1.5 sm:p-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <h3 class="text-[11px] sm:text-xs font-extrabold text-[#2C211B] dark:text-[#F5EFE6] truncate">Ketamine</h3>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[8.5px] sm:text-[10px] font-semibold px-1 py-0.5 rounded bg-[#E9DFD3] dark:bg-[#3B2F27] text-[#4F3D31] dark:text-[#E5D9CC] whitespace-nowrap">50 mg/mL</span>
+                  <button type="button" data-drug-help="ketamine" class="drug-help-btn one-shot-btn w-4 h-4 rounded-full bg-[#E6DCCE] dark:bg-[#46362B] text-[#6B4423] dark:text-[#E6C7A8] text-[10px] font-extrabold flex items-center justify-center cursor-pointer" title="Ketamine 약물 정보">?</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1 mb-1">
+                <button type="button" data-premed-drug="ketamine" data-dose="2" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">2</button>
+                <button type="button" data-premed-drug="ketamine" data-dose="3" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">3</button>
+                <button type="button" data-premed-drug="ketamine" data-dose="5" class="premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums">5</button>
+              </div>
+              <div class="bg-[#FFFDF9] dark:bg-[#241D18] rounded-md py-1 px-1.5 border border-[#E3D8C8] dark:border-[#42352C] text-center">
+                <div id="premed-ketamine-ml" class="text-base sm:text-lg font-extrabold text-[#A67022] dark:text-[#E5B869] tabular-nums leading-tight whitespace-nowrap">0.30 mL</div>
+                <div id="premed-ketamine-mg" class="text-[10px] font-semibold text-[#7D6859] dark:text-[#B39F8E] tabular-nums truncate">15.00 mg (3 mpk)</div>
+              </div>
+            </div>
+            <div class="mt-1 pt-1 border-t border-[#E8DFD2] dark:border-[#3D3129] text-[9px] sm:text-[10px] text-[#7D6859] dark:text-[#B39F8E] flex items-center justify-between gap-1 tabular-nums">
+              <span>2–5 mpk IV</span>
+              <strong id="premed-ketamine-range" class="text-[#4F3D31] dark:text-[#E5D9CC]">0.20–0.50 mL</strong>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -900,6 +1310,279 @@
       cat: { label: '고양이', factor: 0.7, baseMlKg: 1.75 }
     };
 
+    const PROPOFOL_PRESETS = {
+      dog: { doses: [4, 5, 6], defaultDose: 5, min: 5, max: 6, label: '개 5–6 mpk' },
+      cat: { doses: [2, 4, 6, 8], defaultDose: 4, min: 2, max: 8, label: '고양이 2–8 mpk' }
+    };
+
+    const DRUG_HELP_DATA = {
+      "antibiotics": [
+        {
+          "id": "cefazolin",
+          "name": "Cefazolin",
+          "category": "항생제 (1세대 세팔로스포린)",
+          "conc": "200 mg/mL",
+          "concVal": 200,
+          "dogDose": "25–30 mg/kg",
+          "catDose": "25–30 mg/kg",
+          "defaultDose": { "dog": 25, "cat": 25 },
+          "route": "IV (천천히)",
+          "mechanism": "세균 세포벽 합성을 억제하는 살균성 1세대 세팔로스포린 항생제.",
+          "indication": "수술 전 예방적 항생제(피부 절개 30–60분 전 투여, 수술이 길어지면 90–120분마다 재투여).",
+          "caution": "신장 배설 약물로 신부전 환자 주의. 베타락탐계 과민반응 병력 확인.",
+          "reversal": "없음"
+        },
+        {
+          "id": "amc",
+          "name": "AMC (Amoxicillin-Clavulanate)",
+          "category": "항생제 (광범위 페니실린 복합제)",
+          "conc": "200 mg/mL",
+          "concVal": 200,
+          "dogDose": "12.5–18 mg/kg",
+          "catDose": "12.5–18 mg/kg",
+          "defaultDose": { "dog": 12.5, "cat": 12.5 },
+          "route": "IV (천천히)",
+          "mechanism": "Amoxicillin의 세포벽 합성 억제 + Clavulanate의 베타락타마제 효소 억제로 광범위 항균 작용.",
+          "indication": "구강·위장관·비뇨기·오염창 수술 등 혐기성균/그람음성균 커버가 필요한 수술 전처치.",
+          "caution": "빠른 IV 투여 시 구토나 혈관 자극 가능. 희석 후 천천히 투여.",
+          "reversal": "없음"
+        }
+      ],
+      "antiemetic_anticholinergic": [
+        {
+          "id": "maropitant",
+          "name": "Maropitant (Cerenia)",
+          "category": "항구토제 (NK-1 수용체 길항제)",
+          "conc": "10 mg/mL",
+          "concVal": 10,
+          "dogDose": "1 mg/kg",
+          "catDose": "1 mg/kg",
+          "defaultDose": { "dog": 1, "cat": 1 },
+          "route": "IV (1–2분간 천천히) / SC",
+          "mechanism": "중추·말초 NK-1 수용체에서 Substance P 결합을 차단해 구토 반사를 억제하며 내장 진통 보조 효과 제공.",
+          "indication": "마취 전처치(오피오이드·Alpha-2 유발 구토 예방), 흡입마취제 MAC 감소 보조, 술후 오심 예방.",
+          "caution": "빠른 IV 투여 시 일시적 저혈압 유발 가능(반드시 1–2분 이상 서서히 투여). 간 대사 약물로 간부전 주의.",
+          "reversal": "없음"
+        },
+        {
+          "id": "atropine",
+          "name": "Atropine",
+          "category": "항콜린제 (부교감신경 차단제)",
+          "conc": "0.5 mg/mL",
+          "concVal": 0.5,
+          "dogDose": "전처치 0.02 mg/kg SC / 서맥 0.02–0.04 mg/kg IV·IM·SC / CPCR 0.04 mg/kg IV·IO",
+          "catDose": "전처치 0.02 mg/kg SC / 서맥 0.02–0.04 mg/kg IV·IM·SC / CPCR 0.04 mg/kg IV·IO",
+          "defaultDose": { "dog": 0.02, "cat": 0.02 },
+          "route": "SC / IV / IM / IO",
+          "mechanism": "무스카린성 아세틸콜린 수용체를 경쟁적으로 차단해 미주신경 긴장 감소 및 심박수 증가, 타액·기관지 분비 억제.",
+          "indication": "고미주신경 긴장(안과·위장관·단두종), 유연 억제, 응급 서맥, CPCR(2024 RECOVER: 초기 1회 권고).",
+          "caution": "과도한 빈맥으로 심근 산소 소비량 증가 가능. 고혈압 동반 서맥(Alpha-2 투여 직후)에는 투여 지양. 산동 유발(녹내장 주의).",
+          "reversal": "없음"
+        },
+        {
+          "id": "glycopyrrolate",
+          "name": "Glycopyrrolate",
+          "category": "항콜린제 (부교감신경 차단제)",
+          "conc": "0.2 mg/mL",
+          "concVal": 0.2,
+          "dogDose": "0.005–0.01 mg/kg",
+          "catDose": "0.005–0.01 mg/kg",
+          "defaultDose": { "dog": 0.01, "cat": 0.01 },
+          "route": "IV / IM / SC",
+          "mechanism": "Atropine과 동일한 무스카린 수용체 차단제이나 혈액뇌장벽(BBB)을 통과하지 않아 중추 부작용이 적고 작용 시간이 김.",
+          "indication": "마취 중 서맥 교정, 타액 분비 억제(Atropine 대비 빈맥 유발 위험이 낮아 심질환 환자에 유리).",
+          "caution": "발현 시간이 Atropine보다 다소 느림(IV 1–2분). 투여 직후 일시적 역설적 서맥/AV block 관찰될 수 있음.",
+          "reversal": "없음"
+        }
+      ],
+      "sedative_analgesic": [
+        {
+          "id": "butorphanol",
+          "name": "Butorphanol",
+          "category": "진정·진통제 (κ-agonist / μ-antagonist 오피오이드)",
+          "conc": "1 mg/mL",
+          "concVal": 1,
+          "dogDose": "0.1–0.2 mg/kg",
+          "catDose": "0.1–0.2 mg/kg",
+          "defaultDose": { "dog": 0.2, "cat": 0.2 },
+          "route": "IV / IM / SC",
+          "mechanism": "카파(κ) 수용체 작용 및 뮤(μ) 수용체 길항 작용으로 경도~중등도 내장 진통과 우수한 진정 효과 제공.",
+          "indication": "전처치 진정, 경미한 시술 진통, 진해(기침 억제). 진정제(Midazolam·Alpha-2)와 병용 시 시너지.",
+          "caution": "진통 강도가 약하고 지속시간이 짧음(1–2시간, 천장효과 존재). 중등도 이상 수술 통증에는 순수 μ-agonist 고려.",
+          "reversal": "Naloxone (0.01–0.04 mg/kg IV)"
+        },
+        {
+          "id": "midazolam",
+          "name": "Midazolam",
+          "category": "진정·근이완제 (벤조디아제핀)",
+          "conc": "1 mg/mL",
+          "concVal": 1,
+          "dogDose": "0.1–0.2 mg/kg",
+          "catDose": "0.1–0.2 mg/kg",
+          "defaultDose": { "dog": 0.2, "cat": 0.2 },
+          "route": "IV / IM",
+          "mechanism": "GABA-A 수용체 작용을 증강해 항불안, 근육 이완, 항경련 효과 제공. 심폐 억제가 매우 적음.",
+          "indication": "노령·심질환·중환자 전처치, Propofol·Ketamine 유도 용량 절감(Co-induction), 발작 처치.",
+          "caution": "건강한 젊은 개·고양이에게 단독 투여 시 역설적 흥분(paradoxical excitement) 유발 가능 → 오피오이드와 병용 권장.",
+          "reversal": "Flumazenil (0.01–0.02 mg/kg IV)"
+        },
+        {
+          "id": "xylazine",
+          "name": "Xylazine (Rompun 2%)",
+          "category": "진정·진통·근이완제 (α2-아드레날린 효능제)",
+          "conc": "23.32 mg/mL HCl (= 20 mg/mL base)",
+          "concVal": 20,
+          "dogDose": "0.5–1.0 mg/kg IV / 1.0–2.0 mg/kg IM·SC",
+          "catDose": "0.5–1.0 mg/kg IV / 0.5–1.1 mg/kg IM (단독 최대 2.0)",
+          "defaultDose": { "dog": 0.5, "cat": 0.5 },
+          "route": "IV / IM / SC",
+          "mechanism": "중추 α2 수용체 자극으로 노르에피네프린 분비를 억제해 강력한 진정·진통·근이완 유발.",
+          "indication": "건강한 환자의 깊은 진정 및 전처치, Ketamine 병용 마취. (고양이 최토 목적 0.44–1 mg/kg IM)",
+          "caution": "현저한 서맥·AV block, 초기 혈관수축(고혈압) 후 저혈압, 심박출량 저하, 구토(특히 고양이), 고혈당 유발. 심폐질환·노령·쇼크 환자 금기.",
+          "reversal": "Yohimbine (0.1–0.2 mg/kg IV) 또는 Atipamezole"
+        }
+      ],
+      "induction": [
+        {
+          "id": "propofol",
+          "name": "Propofol",
+          "category": "정맥 마취 유도제",
+          "conc": "10 mg/mL",
+          "concVal": 10,
+          "dogDose": "5–6 mg/kg (전처치 시 2–4 mg/kg로 감량)",
+          "catDose": "2–8 mg/kg (효과 보며 적정)",
+          "defaultDose": { "dog": 5, "cat": 4 },
+          "route": "IV (효과를 보며 60–90초간 천천히 적정)",
+          "mechanism": "GABA-A 수용체 활성화로 빠르고 부드러운 의식 소실 유도, 재분포로 회복이 신속함.",
+          "indication": "기관 삽관을 위한 마취 유도, 단시간 시술, TIVA 유지.",
+          "caution": "용량 의존적 무호흡(호흡 억제) 및 혈관 확장으로 인한 저혈압 유발 → 반드시 천천히 적정 투여. 진통 효과 없음. 고양이는 반복 투여 시 Heinz body 빈혈·회복 지연 주의.",
+          "reversal": "없음"
+        },
+        {
+          "id": "ketamine",
+          "name": "Ketamine",
+          "category": "해리성 마취제 (NMDA 수용체 길항제)",
+          "conc": "50 mg/mL",
+          "concVal": 50,
+          "dogDose": "2–5 mg/kg IV (병용) / 5–10 mg/kg IM",
+          "catDose": "2–5 mg/kg IV (병용) / 5–10 mg/kg IM",
+          "defaultDose": { "dog": 3, "cat": 3 },
+          "route": "IV / IM",
+          "mechanism": "NMDA 수용체 차단을 통한 해리성 마취 및 체성 진통 제공. 교감신경 자극으로 심박수·혈압 유지.",
+          "indication": "저혈압 위험 환자 유도(Midazolam/Diazepam 병용), 비협조적 고양이 IM 진정(Alpha-2 병용), 진통 보조.",
+          "caution": "단독 투여 시 근육 강직·회복기 섬망 유발. 심박수·심근 산소요구량 증가(HCM 고양이·빈맥성 부정맥 주의). 뇌압(ICP)·안압(IOP) 상승 및 타액 분비 증가. 개는 간 대사, 고양이는 신장 배설(신부전 주의).",
+          "reversal": "없음"
+        }
+      ],
+      "emergency_cpcr": [
+        {
+          "id": "ephedrine",
+          "name": "Ephedrine",
+          "category": "승압제 (α/β 교감신경 흥분제)",
+          "conc": "0.4 mg/mL 희석 (0.06 mpk = 0.15 mL/kg)",
+          "concVal": 0.4,
+          "dogDose": "0.06 mg/kg (범위 0.05–0.2 mg/kg)",
+          "catDose": "0.06 mg/kg (범위 0.05–0.2 mg/kg)",
+          "defaultDose": { "dog": 0.06, "cat": 0.06 },
+          "route": "IV (천천히)",
+          "mechanism": "직접 α/β 수용체 자극 및 노르에피네프린 유리 촉진으로 심근 수축력·심박수 증가 및 말초 혈관 수축.",
+          "indication": "마취 중 흡입마취제 유발 저혈압(MAP < 60 mmHg) 단기 교정.",
+          "caution": "반복 투여 시 내성(tachyphylaxis) 발생 가능(효과 감소 시 CRI 승압제 전환). 빈맥·부정맥 주의.",
+          "reversal": "없음"
+        },
+        {
+          "id": "lidocaine",
+          "name": "2% Lidocaine",
+          "category": "항부정맥제 (Class Ib Na+ 채널 차단제)",
+          "conc": "20 mg/mL",
+          "concVal": 20,
+          "dogDose": "2 mg/kg IV (범위 2–4, 누적 최대 8 mg/kg)",
+          "catDose": "0.25–0.5 mg/kg IV (고양이 독성 민감, 매우 서서히)",
+          "defaultDose": { "dog": 2, "cat": 0.5 },
+          "route": "IV (30–60초간 서서히)",
+          "mechanism": "심근 Na+ 채널 차단으로 심실성 이소성 흥분 억제 및 부정맥 안정화.",
+          "indication": "마취 중 다형성 VPC, R-on-T, 심실빈맥(VTach > 160 bpm 또는 저혈압 동반 시), 개 전신 진통 보조.",
+          "caution": "고양이는 신경·심장 독성에 매우 민감(발작·서맥·저혈압). 빠른 IV 시 저혈압 유발. 심실 이탈박동(escape beat)에는 절대 금기.",
+          "reversal": "독성 시 Intralipid (ILE) 고려"
+        },
+        {
+          "id": "epinephrine",
+          "name": "Epinephrine (CPCR Low dose)",
+          "category": "CPCR 승압제 (α/β 아드레날린 효능제)",
+          "conc": "1 mg/mL 원액 (10배 희석 시 0.1 mg/mL)",
+          "concVal": 0.1,
+          "dogDose": "0.01 mg/kg IV/IO (3–5분 간격, 매 2주기)",
+          "catDose": "0.01 mg/kg IV/IO (3–5분 간격, 매 2주기)",
+          "defaultDose": { "dog": 0.01, "cat": 0.01 },
+          "route": "IV / IO",
+          "mechanism": "α1 수용체 자극을 통한 말초 혈관 수축으로 관상동맥·뇌 관류압 상승(CPR의 주 목표).",
+          "indication": "심정지(Asystole, PEA, VF/pVT) 시 CPCR 표준 승압제.",
+          "caution": "2024 RECOVER 가이드라인에서 고용량(0.1 mg/kg) 폐기(심근 산소 소비 급증·부정맥·생존 퇴원율 악화). 원액(0.01 mL/kg)과 10배 희석(0.1 mL/kg) 혼동 절대 주의.",
+          "reversal": "없음"
+        },
+        {
+          "id": "vasopressin",
+          "name": "Vasopressin",
+          "category": "CPCR 비아드레날린성 승압제 (V1 효능제)",
+          "conc": "20 U/mL",
+          "concVal": 20,
+          "dogDose": "0.8 U/kg IV/IO",
+          "catDose": "0.8 U/kg IV/IO",
+          "defaultDose": { "dog": 0.8, "cat": 0.8 },
+          "route": "IV / IO",
+          "mechanism": "혈관 평활근 V1 수용체에 직접 작용해 강력한 말초 혈관 수축 유발(베타 심근 자극 없음).",
+          "indication": "CPCR 시 제세동 불필요 리듬 또는 Epinephrine 대체/교대 투여.",
+          "caution": "심한 산증(Acidosis) 환경에서도 에피네프린보다 혈관 수축 효과가 잘 유지되는 장점.",
+          "reversal": "없음"
+        }
+      ],
+      "vasopressor_cri": [
+        {
+          "id": "dobutamine",
+          "name": "Dobutamine (CRI)",
+          "category": "강심제 (선택적 β1 효능제)",
+          "conc": "12.5 mg/mL",
+          "dogDose": "2–10 µg/kg/min CRI (최대 20)",
+          "catDose": "1–5 µg/kg/min CRI (5 이상 발작 주의)",
+          "route": "IV CRI (전용 라인/시린지 펌프)",
+          "mechanism": "β1 수용체 선택적 자극으로 심근 수축력(inotropy)과 심박출량을 증가시키며 말초 혈관 저항 변화는 적음.",
+          "indication": "심근 수축력 저하(DCM, 심부전 등)로 인한 저혈압 및 저심박출량 교정.",
+          "caution": "고양이는 5 µg/kg/min 이상에서 발작(seizure) 위험. 빈맥·심실성 부정맥 모니터링 필수. 혈관 외 유출 주의.",
+          "reversal": "반감기 약 2분(주입 중단 시 신속 소실)"
+        },
+        {
+          "id": "dopamine",
+          "name": "Dopamine (CRI)",
+          "category": "강심·승압제 (용량 의존적 DA/β/α 효능제)",
+          "conc": "40 mg/mL",
+          "dogDose": "5–15 µg/kg/min CRI",
+          "catDose": "5–15 µg/kg/min CRI",
+          "route": "IV CRI (전용 라인/시린지 펌프)",
+          "mechanism": "용량 의존적 작용: 1–3 µg/kg/min(DA), 4–10 µg/kg/min(β1 강심·심박수 증가), 10–15 µg/kg/min(α1+β 혈관수축·승압).",
+          "indication": "수액 반응이 없는 마취 중 저혈압(심근 수축력 저하 및 혈관 확장 동반 시).",
+          "caution": "고용량에서 빈맥·부정맥·과도한 말초 혈관수축 유발 가능. 알칼리성 수액(중탄산나트륨 등)과 혼합 금기. 혈관 외 유출 시 조직 괴사 주의.",
+          "reversal": "반감기 약 2분(주입 중단 시 신속 소실)"
+        },
+        {
+          "id": "norepinephrine",
+          "name": "Norepinephrine (CRI)",
+          "category": "1차 승압제 (강력한 α1 + 경도 β1 효능제)",
+          "conc": "1 mg/mL",
+          "dogDose": "0.05–2.0 µg/kg/min CRI",
+          "catDose": "0.05–2.0 µg/kg/min CRI",
+          "route": "IV CRI (중심정맥 또는 전용 말초 라인)",
+          "mechanism": "강력한 α1 말초 혈관 수축(SVR 상승) + 경도의 β1 심근 수축력 보조로 빈맥 유발이 적으면서 혈압을 효과적으로 상승.",
+          "indication": "혈관 확장성 쇼크(패혈성 쇼크, 심한 흡입마취제 혈관확장) 및 불응성 저혈압의 1차 선택 승압제.",
+          "caution": "투여 전 충분한 수액 소생(혈량 보충) 선행 필수. 과도한 혈관 수축 시 신장·말초 관류 저하 및 반사성 서맥 가능. 혈관 외 유출 시 심한 조직 괴사(Phentolamine 국소 처치).",
+          "reversal": "반감기 약 2분(주입 중단 시 신속 소실)"
+        }
+      ]
+    };
+
+    const DRUG_HELP_BY_ID = Object.values(DRUG_HELP_DATA)
+      .flat()
+      .reduce((acc, item) => { acc[item.id] = item; return acc; }, {});
+
     const state = {
       species: 'dog',
       mode: 'anesthesia',
@@ -910,6 +1593,13 @@
       glycoDose: 0.01,
       ephedrineDose: 0.06,
       lidocaineDose: 2,
+      cefazolinDose: 25,
+      amcDose: 12.5,
+      butorphanolDose: 0.2,
+      midazolamDose: 0.2,
+      xylazineDose: 0.5,
+      propofolDose: 5,
+      ketamineDose: 3,
       fluidProfile: 'basic',
       fluidFold: 1,
       showTable: false,
@@ -1209,6 +1899,152 @@
         : '—';
     }
 
+    function renderPropofolButtons() {
+      const wrap = document.getElementById('propofol-dose-btns');
+      const cfg = PROPOFOL_PRESETS[state.species];
+      const cols = cfg.doses.length === 4 ? 'grid-cols-4' : 'grid-cols-3';
+      wrap.className = `grid ${cols} gap-1 mb-1`;
+      wrap.innerHTML = cfg.doses.map(d => {
+        const active = Math.abs(state.propofolDose - d) < 1e-6;
+        return `
+          <button type="button" data-premed-drug="propofol" data-dose="${d}"
+            class="propofol-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+              active
+                ? 'bg-[#A67022] text-[#FFFDF9] border-[#A67022]'
+                : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+            }">
+            ${d}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPremed() {
+      const w = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : NaN;
+      const spLabel = state.species === 'dog' ? '개' : '고양이';
+      document.getElementById('premed-weight-tag').textContent = Number.isFinite(w)
+        ? `기준 체중: ${formatInputNum(w)} kg (${spLabel})`
+        : '체중 입력 필요';
+
+      // Style premed preset buttons
+      document.querySelectorAll('.premed-dose-btn').forEach(btn => {
+        const drug = btn.dataset.premedDrug;
+        const dose = parseFloat(btn.dataset.dose);
+        let active = false;
+        let activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+
+        if (drug === 'cefazolin') {
+          active = Math.abs(state.cefazolinDose - dose) < 1e-6;
+          activeCls = 'bg-[#4E7696] text-[#FFFDF9] border-[#4E7696]';
+        } else if (drug === 'amc') {
+          active = Math.abs(state.amcDose - dose) < 1e-6;
+          activeCls = 'bg-[#4E7696] text-[#FFFDF9] border-[#4E7696]';
+        } else if (drug === 'butorphanol') {
+          active = Math.abs(state.butorphanolDose - dose) < 1e-6;
+          activeCls = 'bg-[#7C5233] text-[#FFFDF9] border-[#7C5233]';
+        } else if (drug === 'midazolam') {
+          active = Math.abs(state.midazolamDose - dose) < 1e-6;
+          activeCls = 'bg-[#5C4033] text-[#FFFDF9] border-[#5C4033]';
+        } else if (drug === 'xylazine') {
+          active = Math.abs(state.xylazineDose - dose) < 1e-6;
+          activeCls = 'bg-[#B4533C] text-[#FFFDF9] border-[#B4533C]';
+        } else if (drug === 'ketamine') {
+          active = Math.abs(state.ketamineDose - dose) < 1e-6;
+          activeCls = 'bg-[#A67022] text-[#FFFDF9] border-[#A67022]';
+        }
+
+        btn.className = `premed-dose-btn py-0.5 rounded text-[11px] font-bold border transition cursor-pointer tabular-nums ${
+          active
+            ? activeCls
+            : 'bg-[#FFFDF9] dark:bg-[#241D18] text-[#665244] dark:text-[#D4C4B4] border-[#E3D8C8] dark:border-[#42352C]'
+        }`;
+      });
+      renderPropofolButtons();
+
+      // Cefazolin (200 mg/mL)
+      const cefMg = w * state.cefazolinDose;
+      document.getElementById('premed-cefazolin-ml').textContent = formatVol(cefMg / 200);
+      document.getElementById('premed-cefazolin-mg').textContent = Number.isFinite(cefMg)
+        ? `${formatMg(cefMg)} (${state.cefazolinDose} mpk)`
+        : '—';
+
+      // AMC (200 mg/mL)
+      const amcMg = w * state.amcDose;
+      document.getElementById('premed-amc-ml').textContent = formatVol(amcMg / 200);
+      document.getElementById('premed-amc-mg').textContent = Number.isFinite(amcMg)
+        ? `${formatMg(amcMg)} (${state.amcDose} mpk)`
+        : '—';
+
+      // Maropitant (10 mg/mL, 1 mpk)
+      const maroMg = w * 1;
+      document.getElementById('premed-maropitant-ml').textContent = formatVol(maroMg / 10);
+      document.getElementById('premed-maropitant-mg').textContent = Number.isFinite(maroMg)
+        ? `${formatMg(maroMg)} (1 mpk)`
+        : '—';
+
+      // Atropine Premed (0.5 mg/mL, 0.02 mpk SC)
+      const preAtroMg = w * 0.02;
+      document.getElementById('premed-atropine-ml').textContent = formatVol(preAtroMg / 0.5);
+      document.getElementById('premed-atropine-mg').textContent = Number.isFinite(preAtroMg)
+        ? `${formatMg(preAtroMg)} (0.02 mpk)`
+        : '—';
+
+      // Butorphanol (1 mg/mL)
+      const butMg = w * state.butorphanolDose;
+      document.getElementById('premed-butorphanol-ml').textContent = formatVol(butMg / 1);
+      document.getElementById('premed-butorphanol-mg').textContent = Number.isFinite(butMg)
+        ? `${formatMg(butMg)} (${state.butorphanolDose} mpk)`
+        : '—';
+
+      // Midazolam (1 mg/mL)
+      const midMg = w * state.midazolamDose;
+      document.getElementById('premed-midazolam-ml').textContent = formatVol(midMg / 1);
+      document.getElementById('premed-midazolam-mg').textContent = Number.isFinite(midMg)
+        ? `${formatMg(midMg)} (${state.midazolamDose} mpk)`
+        : '—';
+
+      // Xylazine (23.32 mg/mL HCl = 20 mg/mL base -> calculate by 20 mg/mL)
+      const xylMg = w * state.xylazineDose;
+      document.getElementById('premed-xylazine-ml').textContent = formatVol(xylMg / 20);
+      document.getElementById('premed-xylazine-mg').textContent = Number.isFinite(xylMg)
+        ? `${formatMg(xylMg)} (${state.xylazineDose} mpk)`
+        : '—';
+      document.getElementById('premed-xylazine-range-note').textContent = state.species === 'dog'
+        ? '개 IV 0.5–1.0 / IM 1.0–2.0 mpk (base 20 mg/mL 기준)'
+        : '고양이 IV 0.5–1.0 / IM 0.5–1.1 mpk (base 20 mg/mL 기준)';
+
+      // Propofol (10 mg/mL)
+      const propCfg = PROPOFOL_PRESETS[state.species];
+      const propMg = w * state.propofolDose;
+      document.getElementById('premed-propofol-ml').textContent = formatVol(propMg / 10);
+      document.getElementById('premed-propofol-mg').textContent = Number.isFinite(propMg)
+        ? `${formatMg(propMg)} (${state.propofolDose} mpk)`
+        : '—';
+      document.getElementById('premed-propofol-range-label').textContent = propCfg.label;
+      document.getElementById('premed-propofol-range').textContent = Number.isFinite(w)
+        ? formatRangeMl((w * propCfg.min) / 10, (w * propCfg.max) / 10)
+        : '—';
+
+      // Ketamine (50 mg/mL)
+      const ketMg = w * state.ketamineDose;
+      document.getElementById('premed-ketamine-ml').textContent = formatVol(ketMg / 50);
+      document.getElementById('premed-ketamine-mg').textContent = Number.isFinite(ketMg)
+        ? `${formatMg(ketMg)} (${state.ketamineDose} mpk)`
+        : '—';
+      document.getElementById('premed-ketamine-range').textContent = Number.isFinite(w)
+        ? formatRangeMl((w * 2) / 50, (w * 5) / 50)
+        : '—';
+    }
+
+    function renderCriRef() {
+      const isCat = state.species === 'cat';
+      document.getElementById('cri-dobutamine-dose').textContent = isCat
+        ? '1–5 µg/kg/min (발작 주의)'
+        : '2–10 µg/kg/min (최대 20)';
+      document.getElementById('cri-dopamine-dose').textContent = '5–15 µg/kg/min CRI';
+      document.getElementById('cri-norepi-dose').textContent = '0.05–2.0 µg/kg/min CRI';
+    }
+
     function render() {
       // 1. Species & Mode toggle styling
       const spDog = document.getElementById('sp-dog');
@@ -1232,14 +2068,26 @@
       iconAnesthesia.classList.toggle('hidden', isPremed);
       iconPremed.classList.toggle('hidden', !isPremed);
 
+      // Anesthesia mode sections
+      document.getElementById('section-ett').classList.toggle('hidden', isPremed);
+      document.getElementById('section-fluid').classList.toggle('hidden', isPremed);
+      document.getElementById('section-hr').classList.toggle('hidden', isPremed);
       document.getElementById('section-drugs').classList.toggle('hidden', isPremed);
       document.getElementById('section-cpcr').classList.toggle('hidden', isPremed);
-      document.getElementById('section-hr').classList.toggle('hidden', isPremed);
-      document.getElementById('section-premed').classList.toggle('hidden', !isPremed);
+      document.getElementById('section-cri-ref').classList.toggle('hidden', isPremed);
+
+      // Premedication mode sections
+      document.getElementById('section-premed-abx').classList.toggle('hidden', !isPremed);
+      document.getElementById('section-premed-anti').classList.toggle('hidden', !isPremed);
+      document.getElementById('section-premed-cri').classList.toggle('hidden', !isPremed);
+      document.getElementById('section-premed-sed').classList.toggle('hidden', !isPremed);
+      document.getElementById('section-premed-ind').classList.toggle('hidden', !isPremed);
 
       renderWeightPresets();
       renderDoseButtons();
       renderFluid();
+      renderPremed();
+      renderCriRef();
 
       // 2. ETT calculation
       const validTrachea = Number.isFinite(state.trachea) && state.trachea > 0;
@@ -1398,6 +2246,32 @@
     function buildSummaryText() {
       const w = Number.isFinite(state.weight) && state.weight > 0 ? state.weight : NaN;
       const t = Number.isFinite(state.trachea) && state.trachea > 0 ? state.trachea : NaN;
+      const spLabel = state.species === 'dog' ? '개' : '고양이';
+
+      if (state.mode === 'premed') {
+        const lines = [
+          `[전처치 · 유도 요약] ${spLabel} ${Number.isFinite(w) ? formatInputNum(w) + 'kg' : '체중 미입력'}`,
+          '',
+          '■ 항생제 (IV)',
+          `- Cefazolin (${state.cefazolinDose} mpk): ${formatVol((w * state.cefazolinDose) / 200)}`,
+          `- AMC (${state.amcDose} mpk): ${formatVol((w * state.amcDose) / 200)}`,
+          '',
+          '■ 서맥 · 항구토 · 유연',
+          `- Maropitant (1 mpk): ${formatVol(w / 10)}`,
+          `- Atropine (0.02 mpk SC): ${formatVol((w * 0.02) / 0.5)}`,
+          '',
+          '■ 진정 · 진통제',
+          `- Butorphanol (${state.butorphanolDose} mpk): ${formatVol(w * state.butorphanolDose)}`,
+          `- Midazolam (${state.midazolamDose} mpk): ${formatVol(w * state.midazolamDose)}`,
+          `- Xylazine (${state.xylazineDose} mpk, base 20 mg/mL): ${formatVol((w * state.xylazineDose) / 20)}`,
+          '',
+          '■ 마취 유도제 (IV)',
+          `- Propofol (${state.propofolDose} mpk): ${formatVol((w * state.propofolDose) / 10)}`,
+          `- Ketamine (${state.ketamineDose} mpk): ${formatVol((w * state.ketamineDose) / 50)}`
+        ];
+        return lines.join('\n');
+      }
+
       const targetOd = Number.isFinite(t) ? t * 0.8 : NaN;
       const m = findClosestTube(targetOd, 'murphy');
       const a = findClosestTube(targetOd, 'armored');
@@ -1549,10 +2423,35 @@
       modal.classList.remove('flex');
     }
 
+    function openDrugHelpModal(drugId) {
+      const info = DRUG_HELP_BY_ID[drugId];
+      if (!info) return;
+      document.getElementById('drug-help-category').textContent = info.category;
+      document.getElementById('drug-help-title').textContent = info.name;
+      document.getElementById('drug-help-conc').textContent = info.conc;
+      document.getElementById('drug-help-route').textContent = info.route;
+      document.getElementById('drug-help-dog-dose').textContent = info.dogDose;
+      document.getElementById('drug-help-cat-dose').textContent = info.catDose;
+      document.getElementById('drug-help-mechanism').textContent = info.mechanism;
+      document.getElementById('drug-help-indication').textContent = info.indication;
+      document.getElementById('drug-help-caution').textContent = info.caution;
+      document.getElementById('drug-help-reversal').textContent = info.reversal;
+      const modal = document.getElementById('drug-help-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDrugHelpModal() {
+      const modal = document.getElementById('drug-help-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function setSpecies(sp) {
       if (state.species !== sp) {
         state.species = sp;
         state.lidocaineDose = LIDOCAINE_PRESETS[sp].defaultDose;
+        state.propofolDose = PROPOFOL_PRESETS[sp].defaultDose;
         if (sp === 'cat') {
           state.fluidProfile = 'cat';
         } else if (state.fluidProfile === 'cat') {
@@ -1572,6 +2471,41 @@
     // Event Listeners
     document.getElementById('sp-dog').addEventListener('click', () => setSpecies('dog'));
     document.getElementById('sp-cat').addEventListener('click', () => setSpecies('cat'));
+
+    document.addEventListener('click', (e) => {
+      const helpBtn = e.target.closest('.drug-help-btn');
+      if (helpBtn) {
+        openDrugHelpModal(helpBtn.dataset.drugHelp);
+        return;
+      }
+    });
+
+    document.getElementById('btn-drug-help-close').addEventListener('click', closeDrugHelpModal);
+    document.getElementById('btn-drug-help-x').addEventListener('click', closeDrugHelpModal);
+    document.getElementById('drug-help-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'drug-help-modal') closeDrugHelpModal();
+    });
+
+    document.querySelectorAll('.premed-dose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const drug = btn.dataset.premedDrug;
+        const dose = parseFloat(btn.dataset.dose);
+        if (drug === 'cefazolin') state.cefazolinDose = dose;
+        else if (drug === 'amc') state.amcDose = dose;
+        else if (drug === 'butorphanol') state.butorphanolDose = dose;
+        else if (drug === 'midazolam') state.midazolamDose = dose;
+        else if (drug === 'xylazine') state.xylazineDose = dose;
+        else if (drug === 'ketamine') state.ketamineDose = dose;
+        render();
+      });
+    });
+
+    document.getElementById('propofol-dose-btns').addEventListener('click', (e) => {
+      const btn = e.target.closest('.propofol-btn');
+      if (!btn) return;
+      state.propofolDose = parseFloat(btn.dataset.dose);
+      render();
+    });
 
     document.querySelectorAll('.fluid-profile-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1713,7 +2647,12 @@
     });
 
     document.getElementById('input-hr').addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
+      let val = parseFloat(e.target.value);
+      if (Number.isFinite(val) && val > 300) {
+        val = 300;
+        e.target.value = '300';
+        showToast('심박수는 최대 300 bpm까지 입력할 수 있습니다.');
+      }
       state.currentHr = Number.isFinite(val) && val > 0 ? val : null;
       render();
     });
@@ -1773,6 +2712,7 @@
       if (e.key === 'Escape') {
         closeSummaryModal();
         closeSettingsModal();
+        closeDrugHelpModal();
         closeInstallModal();
       }
     });
@@ -1786,6 +2726,13 @@
       state.glycoDose = 0.01;
       state.ephedrineDose = 0.06;
       state.lidocaineDose = 2;
+      state.cefazolinDose = 25;
+      state.amcDose = 12.5;
+      state.butorphanolDose = 0.2;
+      state.midazolamDose = 0.2;
+      state.xylazineDose = 0.5;
+      state.propofolDose = 5;
+      state.ketamineDose = 3;
       state.fluidProfile = 'basic';
       state.fluidFold = 1;
       document.getElementById('input-weight').value = '5.0';
