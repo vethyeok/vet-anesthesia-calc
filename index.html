@@ -262,7 +262,7 @@
         <pre id="summary-text" class="whitespace-pre-wrap break-words font-sans text-xs sm:text-[13px] leading-relaxed text-[#2C211B] dark:text-[#F5EFE6] bg-[#F6F0E8] dark:bg-[#1A1512] rounded-2xl p-4 max-h-[58vh] overflow-y-auto select-text tabular-nums"></pre>
       </div>
 
-      <div class="grid grid-cols-3 gap-2 px-5 pb-5">
+      <div class="grid grid-cols-2 gap-2.5 px-5 pb-5">
         <button id="btn-summary-copy" type="button" class="one-shot-btn inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full text-xs font-bold bg-[#7C5233] dark:bg-[#8C5A3C] text-[#FFFDF9] transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="9" y="9" width="11" height="11" rx="2" />
@@ -275,9 +275,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
           <span>공유</span>
-        </button>
-        <button id="btn-summary-close" type="button" class="one-shot-btn inline-flex items-center justify-center py-2.5 rounded-full text-xs font-bold bg-[#F6F0E8] text-[#7D6859] dark:bg-[#2B231D] dark:text-[#B8A594] transition cursor-pointer">
-          <span>닫기</span>
         </button>
       </div>
     </div>
@@ -432,10 +429,13 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button id="btn-summary" type="button" class="one-shot-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#4A3222] dark:text-[#E6C7A8] transition cursor-pointer" title="요약 복사" aria-label="요약 복사">
-          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <button id="btn-summary" type="button" class="one-shot-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#4A3222] dark:text-[#E6C7A8] transition cursor-pointer" title="요약 빠른 복사" aria-label="요약 빠른 복사">
+          <svg id="icon-header-copy" class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
             <rect x="9" y="9" width="11" height="11" rx="2" />
             <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+          </svg>
+          <svg id="icon-header-copy-ok" class="w-[19px] h-[19px] hidden text-[#3D5E3A] dark:text-[#9DC499]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" />
           </svg>
         </button>
 
@@ -2966,10 +2966,23 @@
         : '전체 ETT ID/OD 기준표 펼치기 (SNU 마취학 가이드)';
     });
 
-    document.getElementById('btn-summary').addEventListener('click', openSummaryModal);
+    let headerCopyTimer = null;
+    document.getElementById('btn-summary').addEventListener('click', () => {
+      copyTextToClipboard(buildSummaryText());
+      const icCopy = document.getElementById('icon-header-copy');
+      const icOk = document.getElementById('icon-header-copy-ok');
+      if (icCopy && icOk) {
+        icCopy.classList.add('hidden');
+        icOk.classList.remove('hidden');
+        clearTimeout(headerCopyTimer);
+        headerCopyTimer = setTimeout(() => {
+          icOk.classList.add('hidden');
+          icCopy.classList.remove('hidden');
+        }, 1200);
+      }
+    });
     document.getElementById('btn-summary-copy').addEventListener('click', copySummary);
     document.getElementById('btn-summary-share').addEventListener('click', shareSummary);
-    document.getElementById('btn-summary-close').addEventListener('click', closeSummaryModal);
     document.getElementById('btn-summary-x').addEventListener('click', closeSummaryModal);
     document.getElementById('summary-modal').addEventListener('click', (e) => {
       if (e.target.id === 'summary-modal') closeSummaryModal();
